@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#060911" id="meta-theme-color">
+  <title>Aequora Sync — Official System Architecture & API Platform</title>
+  <meta name="description" content="Official technical portal, 36 system architecture specifications, 66 workspace crates API reference, and interactive protocol simulator for Aequora Sync in Rust.">
+  
+  <!-- Preconnect and Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Markdown Renderer -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="top-header">
+    <div class="reading-progress-track">
+      <div class="reading-progress-fill" id="reading-progress-bar"></div>
+    </div>
+
+    <div class="header-left">
+      <button class="mobile-menu-toggle action-btn" id="mobile-menu-toggle" aria-label="Toggle Menu">
+        ☰
+      </button>
+
+      <a href="#/" class="brand" aria-label="Aequora Sync Portal Home">
+        <div class="brand-icon-logo">A</div>
+        <div class="brand-title-wrap">
+          <span class="brand-name">Aequora</span>
+          <span class="brand-badge">Sync</span>
+        </div>
+        <span class="brand-version-pill">v0.1.0</span>
+      </a>
+    </div>
+
+    <nav class="header-nav" aria-label="Main Navigation">
+      <a href="#/" class="nav-item active" data-tab="overview">Overview</a>
+      <a href="#/arch/part-01" class="nav-item" data-tab="arch">Architecture (36)</a>
+      <a href="#/crates" class="nav-item" data-tab="crates">Crates & APIs (66)</a>
+      <a href="#/simulator" class="nav-item" data-tab="simulator">Simulator</a>
+      <a href="#/guides" class="nav-item" data-tab="guides">Guides</a>
+      <a href="#/invariants" class="nav-item" data-tab="invariants">Invariants</a>
+    </nav>
+
+    <div class="header-right">
+      <button class="search-trigger-btn" id="search-trigger-btn" aria-label="Open Search">
+        <span style="font-size:0.9rem;">🔍</span>
+        <span class="search-btn-text">Search specs, crates...</span>
+        <span class="search-kbd">⌘K</span>
+      </button>
+
+      <button class="action-btn" id="theme-toggle-btn" title="Toggle Theme" aria-label="Toggle Theme">
+        <span id="theme-icon">☀️</span>
+      </button>
+
+      <a href="https://github.com/irshadali5/aequora" target="_blank" rel="noopener noreferrer" class="action-btn" title="GitHub Repository" aria-label="GitHub Repository">
+        <svg height="17" width="17" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Site Layout Container -->
+  <div class="site-layout" id="app-container">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar-left" id="sidebar-left" aria-label="Specifications Navigation">
+      <nav id="sidebar-nav"></nav>
+    </aside>
+
+    <!-- Main Content Dynamic Viewer -->
+    <main class="main-content" id="main-content" tabindex="-1">
+      <!-- Injected dynamically by app.js router -->
+    </main>
+
+    <!-- Right Table of Contents Sidebar -->
+    <aside class="sidebar-right-toc" id="sidebar-right-toc" aria-label="Table of Contents">
+      <div class="toc-title">
+        <span>📑</span>
+        <span>On This Page</span>
+      </div>
+      <ul class="toc-list" id="toc-list"></ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal Dialog (Cmd+K) -->
+  <div class="search-modal-backdrop" id="search-modal-backdrop">
+    <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search Documentation">
+      <div class="search-input-header">
+        <span style="font-size:1.1rem;color:var(--primary-cyan);">🔍</span>
+        <input type="text" id="search-modal-input" placeholder="Search 36 specs, 66 crates, 238 invariants, and guides..." autocomplete="off">
+        <button class="action-btn" id="search-modal-close" aria-label="Close Search">✕</button>
+      </div>
+      <div class="search-results-list" id="search-results-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Data and Application Scripts -->
+  <script src="data_specs.js"></script>
+  <script src="data_crates.js"></script>
+  <script src="data_invariants.js"></script>
+  <script src="data_guides.js"></script>
+  <script src="simulator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
