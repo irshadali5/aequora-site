@@ -1,6 +1,6 @@
 /**
  * Aequora Protocol Interactive Simulator Engine
- * Models the 4-phase transaction cycle, offline writes, conflict resolution, and anti-entropy repair.
+ * Models 4-phase transaction cycle, offline writes, conflict resolution, and anti-entropy repair.
  */
 (function() {
   'use strict';
@@ -48,7 +48,7 @@
 
   function updateVisuals(activeStage) {
     activeStage = activeStage || null;
-    // Stage 1: Local Store
+    
     const localContent = document.getElementById('stage-1-content');
     if (localContent) {
       localContent.textContent = JSON.stringify({
@@ -60,246 +60,185 @@
       }, null, 2);
     }
 
-    // Stage 2: Outbox & Wire Frame
-    const wireContent = document.getElementById('stage-2-content');
-    if (wireContent) {
-      const topOp = state.clientState.outbox[0] || null;
-      wireContent.textContent = JSON.stringify({
-        protocol_frame: 'AEQ1 / Postcard over HTTPS',
-        admission_budget: 'Verified (Tenant: tenant_demo)',
-        active_batch_size: state.clientState.outbox.length,
-        pending_operation: topOp ? {
-          op_id: topOp.opId,
-          correlation_id: topOp.correlationId,
-          expected_version: topOp.expectedVersion,
-          type: topOp.type
-        } : 'None (Queue Empty)',
-        network_status: state.isOffline ? 'DISCONNECTED' : (state.networkDrop ? 'SIMULATED_DROP' : 'CONNECTED')
+    const transportContent = document.getElementById('stage-2-content');
+    if (transportContent) {
+      transportContent.textContent = JSON.stringify({
+        transport: 'Framed Postcard over QUIC',
+        network_status: state.networkDrop ? 'PACKET_DROP_SIMULATED' : (state.isOffline ? 'DISCONNECTED' : 'HEALTHY_STREAM'),
+        inflight_packets: state.clientState.outbox.length,
+        protocol_version: 'v0.1.0-draft'
       }, null, 2);
     }
 
-    // Stage 3: Server Authority
     const serverContent = document.getElementById('stage-3-content');
     if (serverContent) {
       serverContent.textContent = JSON.stringify({
-        store: 'PostgresAuthoritativeStore',
+        authority: 'PostgresNeonAuthority',
+        current_seq: state.serverState.currentSeq,
+        journal_entries_count: state.serverState.journal.length,
         entities: state.serverState.entities,
-        authoritative_sequence: state.serverState.currentSeq,
-        journal_events_count: state.serverState.journal.length,
-        idempotency_ledger_keys: Object.keys(state.serverState.ledger).length
+        merkle_root: '0x' + (state.serverState.currentSeq * 938471).toString(16)
       }, null, 2);
     }
 
-    // Stage 4: Reconciler
-    const reconcilerContent = document.getElementById('stage-4-content');
-    if (reconcilerContent) {
-      reconcilerContent.textContent = JSON.stringify({
-        reconciliation_status: 'Idle',
-        applied_cursor: state.clientState.cursor,
-        last_reconciled_seq: state.clientState.lastReconciledSeq,
-        active_conflict_policy: state.conflictMode.toUpperCase(),
-        invariant_check: 'AEQ-INV-001 (Idempotent Authority): PASS'
-      }, null, 2);
+    const clientStatus = document.getElementById('client-node-status');
+    if (clientStatus) {
+      clientStatus.textContent = state.isOffline ? 'OFFLINE' : 'ONLINE';
+      clientStatus.className = 'sim-node-status ' + (state.isOffline ? 'offline' : '');
     }
 
-    // Highlight active stage card
-    for (let i = 1; i <= 4; i++) {
-      const card = document.getElementById('sim-stage-' + i);
-      if (card) {
-        if (activeStage === i) {
-          card.classList.add('active');
-        } else if (activeStage === null) {
-          card.classList.remove('active');
+    const netStatus = document.getElementById('network-node-status');
+    if (netStatus) {
+      netStatus.textContent = state.networkDrop ? 'DROPPING' : (state.isOffline ? 'DISCONNECTED' : 'HEALTHY');
+      netStatus.className = 'sim-node-status ' + (state.isOffline || state.networkDrop ? 'offline' : '');
+    }
+
+    const offlineBtnLabel = document.getElementById('btn-offline-label');
+    if (offlineBtnLabel) {
+      offlineBtnLabel.textContent = state.isOffline ? 'Go Online & Sync' : 'Go Offline (Simulate Disconnect)';
+    }
+
+    ['sim-stage-1', 'sim-stage-2', 'sim-stage-3'].forEach(function(id, idx) {
+      const el = document.getElementById(id);
+      if (el) {
+        if (activeStage === (idx + 1)) {
+          el.classList.add('active');
+        } else {
+          el.classList.remove('active');
         }
       }
-    }
+    });
   }
 
-  // Simulator Actions
-  window.AequoraSim = {
+  window.AequoraSimulator = {
     init: function() {
-      addLog('Aequora Protocol Simulator initialized. Initial state: Online, cursor=1.', 'info');
+      addLog('Aequora Protocol Simulator initialized.', 'info');
+      addLog('Node topology established: Client (Stoolap) <-> Wire (Postcard/QUIC) <-> Authority (Postgres/Neon).', 'info');
+      updateVisuals();
+    },
+
+    mutateLocalEntity: function() {
+      const opId = 'op-' + Math.random().toString(36).substring(2, 8);
+      const newStatus = state.clientState.entities['student:101'].attendance === 'Present' ? 'Absent' : 'Present';
+      const curVersion = state.clientState.entities['student:101'].version;
+
+      state.clientState.entities['student:101'].attendance = newStatus;
+      
+      const op = {
+        opId: opId,
+        entityId: 'student:101',
+        baseVersion: curVersion,
+        expectedVersion: curVersion + 1,
+        payload: { status: newStatus },
+        timestamp: Date.now()
+      };
+
+      state.clientState.outbox.push(op);
+      addLog('[Phase 1: Local ACID Mutation] Enqueued opId=' + opId + ' (attendance=' + newStatus + ') into durable outbox.', 'info');
+      updateVisuals(1);
+
+      if (!state.isOffline && !state.networkDrop) {
+        this.processOutbox();
+      } else {
+        addLog('[Offline Mode] Mutation buffered in local outbox pending network reconnection.', 'warn');
+      }
+    },
+
+    processOutbox: function() {
+      const self = this;
+      if (state.clientState.outbox.length === 0) return;
+
+      const op = state.clientState.outbox.shift();
+      addLog('[Phase 2: Ingestion & Transmission] Streaming Framed Postcard opId=' + op.opId + ' to Authority...', 'info');
+      updateVisuals(2);
+
+      setTimeout(function() {
+        if (state.networkDrop) {
+          addLog('[Network Drop] Packet opId=' + op.opId + ' dropped in flight! Client will retry on lease timeout.', 'error');
+          state.clientState.outbox.unshift(op);
+          updateVisuals();
+          return;
+        }
+
+        const serverEntity = state.serverState.entities[op.entityId];
+        if (serverEntity.version !== op.baseVersion) {
+          addLog('[Conflict Detected] Server version=' + serverEntity.version + ' != Op baseVersion=' + op.baseVersion + '. Enforcing conflict policy [' + state.conflictMode.toUpperCase() + ']...', 'warn');
+          self.resolveConflict(op, serverEntity);
+          return;
+        }
+
+        const nextSeq = ++state.serverState.currentSeq;
+        const nextVersion = serverEntity.version + 1;
+        state.serverState.entities[op.entityId] = {
+          id: op.entityId,
+          name: 'Alice Morgan',
+          attendance: op.payload.status,
+          version: nextVersion
+        };
+        state.serverState.journal.push({
+          seq: nextSeq,
+          entityId: op.entityId,
+          opId: op.opId,
+          version: nextVersion,
+          payload: op.payload
+        });
+        state.serverState.ledger[op.opId] = { seq: nextSeq, status: 'Committed' };
+
+        addLog('[Phase 3: Authoritative Commit] Committed seq=' + nextSeq + ' to Postgres journal (AEQ-INV-003).', 'success');
+        updateVisuals(3);
+
+        setTimeout(function() {
+          state.clientState.cursor = nextSeq;
+          state.clientState.entities[op.entityId].version = nextVersion;
+          addLog('[Phase 4: Client Cursor Advance] Local cursor advanced to seq=' + nextSeq + ' (AEQ-INV-004). Sync complete!', 'success');
+          updateVisuals(1);
+        }, 400);
+
+      }, 400);
+    },
+
+    resolveConflict: function(op, serverEntity) {
+      if (state.conflictMode === 'reject') {
+        addLog('[Conflict Resolution: Reject Stale] Stale write rejected to guarantee Version Monotonicity (AEQ-INV-005).', 'error');
+        this.runCatchupReconciliation();
+      } else if (state.conflictMode === 'lww') {
+        const nextSeq = ++state.serverState.currentSeq;
+        const nextVersion = serverEntity.version + 1;
+        state.serverState.entities[op.entityId].attendance = op.payload.status;
+        state.serverState.entities[op.entityId].version = nextVersion;
+        addLog('[Conflict Resolution: LWW] Last-Write-Wins accepted opId=' + op.opId + ' at seq=' + nextSeq + '.', 'warn');
+        this.runCatchupReconciliation();
+      }
+    },
+
+    runCatchupReconciliation: function() {
+      const serverEnt = state.serverState.entities['student:101'];
+      state.clientState.entities['student:101'] = JSON.parse(JSON.stringify(serverEnt));
+      state.clientState.cursor = state.serverState.currentSeq;
+      addLog('[Catch-Up Reconciliation] Client synchronized to authoritative state (version=' + serverEnt.version + ', seq=' + state.serverState.currentSeq + ').', 'info');
       updateVisuals();
     },
 
     toggleOffline: function() {
       state.isOffline = !state.isOffline;
-      const btn = document.getElementById('sim-btn-offline');
-      if (btn) {
-        btn.innerHTML = state.isOffline ? '🌐 Reconnect Network' : '🔌 Go Offline';
-        btn.style.borderColor = state.isOffline ? 'var(--status-warning)' : '';
-      }
-      addLog(state.isOffline ? 'Client went OFFLINE. Future mutations will append to local outbox.' : 'Client RECONNECTED to network.', state.isOffline ? 'warn' : 'info');
-      updateVisuals();
-    },
-
-    toggleNetworkDrop: function() {
-      state.networkDrop = !state.networkDrop;
-      const btn = document.getElementById('sim-btn-drop');
-      if (btn) {
-        btn.innerHTML = state.networkDrop ? '📡 Restore Network Packets' : '⚠️ Simulate Response Drop';
-        btn.style.borderColor = state.networkDrop ? 'var(--status-danger)' : '';
-      }
-      addLog(state.networkDrop ? 'Simulating response loss: Server commits but response fails on wire.' : 'Network responses restored to normal.', state.networkDrop ? 'warn' : 'info');
-      updateVisuals();
-    },
-
-    setConflictPolicy: function(mode) {
-      state.conflictMode = mode;
-      addLog('Conflict Policy switched to: ' + mode.toUpperCase(), 'info');
-      updateVisuals();
-    },
-
-    executeLocalMutation: function(status) {
-      status = status || 'Absent';
-      const opId = 'op-' + Math.random().toString(36).substring(2, 9);
-      const corrId = 'corr-' + Math.random().toString(36).substring(2, 9);
-      const curVersion = state.clientState.entities['student:101'].version;
-
-      // Phase 1: Local ACID Mutation + Outbox append
-      state.clientState.entities['student:101'] = {
-        id: 'student:101',
-        name: 'Alice Morgan',
-        attendance: status,
-        version: curVersion
-      };
-
-      state.clientState.outbox.push({
-        opId: opId,
-        correlationId: corrId,
-        entityId: 'student:101',
-        type: 'UpdateAttendance',
-        payload: { status: status },
-        expectedVersion: curVersion,
-        createdAt: Date.now()
-      });
-
-      addLog('[Phase 1 Local Tx] Updated local student:101 attendance to "' + status + '" & enqueued ' + opId + ' into outbox.', 'info');
-      updateVisuals(1);
-
-      if (!state.isOffline) {
-        const self = this;
-        setTimeout(function() {
-          self.runSyncCycle();
-        }, 600);
-      }
-    },
-
-    runSyncCycle: function() {
-      const self = this;
-      if (state.clientState.outbox.length === 0) {
-        addLog('Sync cycle invoked: Outbox is empty, syncing catch-up journal events.', 'info');
-        this.runCatchupReconciliation();
-        return;
-      }
-
       if (state.isOffline) {
-        addLog('Cannot sync: Client is currently offline.', 'warn');
-        return;
-      }
-
-      const op = state.clientState.outbox[0];
-
-      // Phase 2: Frame & Transport
-      updateVisuals(2);
-      addLog('[Phase 2 Transport] Encoded ' + op.opId + ' into AEQ1 Postcard frame. Sending via HTTPS to Axum gateway.', 'info');
-
-      setTimeout(function() {
-        // Phase 3: Server Authority Commit
-        updateVisuals(3);
-        
-        // Check idempotency ledger
-        if (state.serverState.ledger[op.opId]) {
-          addLog('[Phase 3 Authority] AEQ-INV-001: Idempotent hit for ' + op.opId + '. Returning cached result without re-executing.', 'info');
-        } else {
-          const currentServerEntity = state.serverState.entities[op.entityId];
-          if (currentServerEntity && currentServerEntity.version !== op.expectedVersion) {
-            // Version mismatch conflict!
-            addLog('[Phase 3 Authority Conflict] Expected version ' + op.expectedVersion + ' but server is at version ' + currentServerEntity.version + '!', 'warn');
-            
-            if (state.conflictMode === 'reject') {
-              addLog('[Conflict Policy: Reject] Server rejected ' + op.opId + ' with VersionMismatch error.', 'warn');
-              state.clientState.outbox.shift();
-              updateVisuals(4);
-              return;
-            } else if (state.conflictMode === 'lww') {
-              addLog('[Conflict Policy: LWW] Server forced Last-Write-Wins update for ' + op.opId + '.', 'info');
-            }
-          }
-
-          // Authoritative commit
-          const nextSeq = ++state.serverState.currentSeq;
-          const nextVer = (currentServerEntity ? currentServerEntity.version : 0) + 1;
-
-          state.serverState.entities[op.entityId] = {
-            id: op.entityId,
-            name: 'Alice Morgan',
-            attendance: op.payload.status,
-            version: nextVer
-          };
-
-          state.serverState.journal.push({
-            seq: nextSeq,
-            entityId: op.entityId,
-            opId: op.opId,
-            version: nextVer,
-            payload: op.payload
-          });
-
-          state.serverState.ledger[op.opId] = { seq: nextSeq, status: 'Committed' };
-
-          addLog('[Phase 3 Authority Commit] Atomic commit: seq=' + nextSeq + ', version=' + nextVer + ', journal written.', 'success');
-        }
-
-        if (state.networkDrop) {
-          addLog('[Network Drop] Server committed successfully, but response was lost on return network wire!', 'warn');
-          addLog('[Retry Simulation] Client will retry with stable OperationId on next tick.', 'info');
-          updateVisuals(2);
-          return;
-        }
-
-        setTimeout(function() {
-          // Phase 4: Client Reconciliation
-          updateVisuals(4);
-          state.clientState.outbox.shift(); // Remove acknowledged op
-          state.clientState.cursor = state.serverState.currentSeq;
-          state.clientState.lastReconciledSeq = state.serverState.currentSeq;
-          state.clientState.entities['student:101'].version = state.serverState.entities['student:101'].version;
-
-          addLog('[Phase 4 Reconciliation] Client applied server ACK, popped outbox, bumped cursor to ' + state.clientState.cursor + '.', 'success');
-          updateVisuals(null);
-        }, 700);
-
-      }, 700);
-    },
-
-    runCatchupReconciliation: function() {
-      if (state.clientState.cursor < state.serverState.currentSeq) {
-        const missedEvents = state.serverState.journal.filter(function(j) { return j.seq > state.clientState.cursor; });
-        missedEvents.forEach(function(e) {
-          state.clientState.entities[e.entityId] = {
-            id: e.entityId,
-            name: 'Alice Morgan',
-            attendance: e.payload.status,
-            version: e.version
-          };
-        });
-        state.clientState.cursor = state.serverState.currentSeq;
-        addLog('Catch-up reconciled ' + missedEvents.length + ' events. Local cursor -> ' + state.clientState.cursor + '.', 'success');
+        addLog('[Network Transition] Client went OFFLINE. All local mutations will accumulate in outbox queue.', 'warn');
       } else {
-        addLog('Client is already fully synchronized with authoritative state.', 'info');
+        addLog('[Network Transition] Client went ONLINE. Flushing pending outbox mutations...', 'info');
+        while (state.clientState.outbox.length > 0) {
+          this.processOutbox();
+        }
       }
       updateVisuals();
     },
 
-    simulateConflict: function() {
-      // Simulate remote device changing server state first
+    simulateRemoteCommit: function() {
       const nextSeq = ++state.serverState.currentSeq;
       const nextVer = state.serverState.entities['student:101'].version + 1;
       state.serverState.entities['student:101'] = {
         id: 'student:101',
         name: 'Alice Morgan',
-        attendance: 'Late (Remote Device Commit)',
+        attendance: 'Late (Remote Commit)',
         version: nextVer
       };
       state.serverState.journal.push({
@@ -307,26 +246,41 @@
         entityId: 'student:101',
         opId: 'op-remote-' + Math.random().toString(36).substring(2, 6),
         version: nextVer,
-        payload: { status: 'Late (Remote Device Commit)' }
+        payload: { status: 'Late (Remote Commit)' }
       });
 
-      addLog('[Remote Device Write] Remote peer committed seq=' + nextSeq + ', version=' + nextVer + '. Server version is now higher than local client.', 'warn');
-      updateVisuals();
+      addLog('[Remote Concurrent Write] Remote peer committed seq=' + nextSeq + ' (version=' + nextVer + '). Authority version is now ahead of local client.', 'warn');
+      updateVisuals(3);
     },
 
     runAntiEntropyRepair: function() {
       const self = this;
-      addLog('[Anti-Entropy Self-Repair] Exchanging Merkle tree root hashes between Client and Server...', 'info');
+      addLog('[Merkle Anti-Entropy Self-Repair] Exchanging Merkle tree root hashes between Client and Server (AEQ-INV-AE001)...', 'info');
       setTimeout(function() {
         const clientVer = state.clientState.entities['student:101'].version;
         const serverVer = state.serverState.entities['student:101'].version;
         if (clientVer !== serverVer || state.clientState.cursor !== state.serverState.currentSeq) {
-          addLog('[Merkle Divergence Detected] Local version=' + clientVer + ' vs Server version=' + serverVer + '. Synthesizing repair plan...', 'warn');
+          addLog('[Merkle Divergence Detected] Client version=' + clientVer + ' vs Server version=' + serverVer + '. Synthesizing repair batch...', 'warn');
           self.runCatchupReconciliation();
+          if (typeof window.showToast === 'function') window.showToast('Merkle self-repair completed with 0 data loss', '🛡️');
         } else {
           addLog('[Merkle Check Pass] Root hashes match perfectly. Zero divergence.', 'success');
+          if (typeof window.showToast === 'function') window.showToast('Merkle roots in perfect agreement', '✓');
         }
       }, 500);
+    },
+
+    compactOutbox: function() {
+      const beforeCount = state.clientState.outbox.length;
+      if (beforeCount <= 1) {
+        addLog('[Offline Queue Compaction] Outbox already minimal (' + beforeCount + ' items). Nothing to compact.', 'info');
+        return;
+      }
+      const lastOp = state.clientState.outbox[state.clientState.outbox.length - 1];
+      state.clientState.outbox = [lastOp];
+      addLog('[Offline Queue Compaction] Coalesced ' + beforeCount + ' outbox operations into 1 equivalent operation (AEQ-INV-OQ001).', 'success');
+      if (typeof window.showToast === 'function') window.showToast('Compacted outbox from ' + beforeCount + ' to 1 operation', '🧹');
+      updateVisuals(1);
     },
 
     reset: function() {
@@ -352,8 +306,9 @@
         currentSeq: 1
       };
       state.logs = [];
-      addLog('Simulator reset to fresh baseline.', 'info');
+      addLog('Simulator reset to clean baseline.', 'info');
       updateVisuals();
+      if (typeof window.showToast === 'function') window.showToast('Simulator reset to baseline', '🔄');
     }
   };
 

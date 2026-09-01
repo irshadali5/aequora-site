@@ -1,0 +1,13 @@
+{
+  "name": "aequora-site",
+  "version": "0.1.0",
+  "description": "Official Aequora Sync System Architecture & API Developer Platform",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run server.js",
+    "start": "bun run server.js",
+    "test": "bun test",
+    "check": "bun test && bun run lint.js"
+  }
+}

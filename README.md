@@ -4,20 +4,36 @@ The official technical portal, architecture documentation, API reference, and in
 
 ## Highlights & Features
 
-- **36 System Architecture Specifications**: Full specs across 8 architectural tiers (Parts 01–36) with markdown rendering, diagrams, and invariant tags.
-- **66 Workspace Crates API Matrix**: Full public API catalog across all 66 modular crates with trait signatures, public structs, enums, and dependencies.
-- **Interactive Protocol Simulator**: 4-phase transaction cycle simulator (Local ACID write, AEQ1 Postcard framing, Authoritative commit, and Client reconciliation) with offline testing, packet drop simulation, and Merkle anti-entropy repair.
-- **238 Formal Correctness Invariants**: Searchable registry (`AEQ-INV-001` through `AEQ-INV-238`).
-- **Full Guides & Tutorials**: Step-by-step School ERP tutorial, custom database storage adapter guide, ACID crash recovery playbook, and chaos testing insights.
+- **50 System Architecture Specifications**: Full specifications across 12 architectural tiers (Parts 01–50) with markdown rendering, diagrams, and invariant tags.
+- **90 Workspace Crates API Matrix**: Full public API catalog across all 90 modular crates with trait signatures, public structs, enums, and dependencies.
+- **346 Normative Invariants**: Formal correctness invariant registry (`AEQ-INV-001` through `AEQ-INV-346`) with model assertions, property tests, and diagnostic counter mappings.
+- **8 Comprehensive Guides & Tutorials**: Multi-tenant School ERP offline sync, ACID crash recovery, custom database storage adapters, 100k-node chaos simulation insights, and public Rust SDK stability contracts.
+- **Interactive Protocol Simulator**: 4-phase transaction cycle simulator (Local ACID write, Framed Postcard wire codec, Authoritative commit, and Client reconciliation) with offline queuing, packet drop simulation, and Merkle anti-entropy self-repair.
 - **Ultra-Fast Fuzzy Search**: Instant modal search with `Cmd+K` / `Ctrl+K`.
-- **Sleek Dual Theme**: Glassmorphic dark and light theme options.
+- **Mobile-First & Desktop UI**: Smooth off-canvas drawer, responsive fluid typography, floating TOC sheet, and dual dark/light themes.
 
-## Quick Start / Local Preview
+## Tooling & Runtime
 
-To preview locally using Python:
+This project uses **[Bun](https://bun.sh)** strictly for all development, serving, and testing.
+
+### Local Development Server
+
+Run the Bun static server:
 
 ```bash
-python3 -m http.server 3000 --directory /home/irshad/Projects/aequora-site
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your web browser.
+Open [http://localhost:8088](http://localhost:8088) in your browser.
+
+### Run Integrity Tests
+
+```bash
+bun test
+```
+
+### Syntax & Lint Checks
+
+```bash
+bun run check
+```

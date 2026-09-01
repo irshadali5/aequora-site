@@ -5,1665 +5,3805 @@ window.AEQUORA_INVARIANTS_DATA = [
     "number": 1,
     "name": "IdempotentAuthority",
     "description": "One operation identifier produces at most one authoritative logical effect.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Formal Correctness & State Transitions",
+    "modelAssertion": "check_idempotentauthority",
+    "propertyTest": "prop_idempotentauthority",
+    "adapterTest": "test_idempotentauthority_compliance",
+    "diagnostic": "diag_idempotentauthority_counter"
   },
   {
     "code": "AEQ-INV-002",
     "number": 2,
     "name": "LocalIntentAtomicity",
     "description": "A committed local synchronizable mutation has durable outbox intent and vice versa.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Formal Correctness & State Transitions",
+    "modelAssertion": "check_localintentatomicity",
+    "propertyTest": "prop_localintentatomicity",
+    "adapterTest": "test_localintentatomicity_compliance",
+    "diagnostic": "diag_localintentatomicity_counter"
   },
   {
     "code": "AEQ-INV-003",
     "number": 3,
     "name": "AuthoritativePublicationAtomicity",
     "description": "Accepted authority state, journal publication, and ledger result commit atomically.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Formal Correctness & State Transitions",
+    "modelAssertion": "check_authoritativepublicationatomicity",
+    "propertyTest": "prop_authoritativepublicationatomicity",
+    "adapterTest": "test_authoritativepublicationatomicity_compliance",
+    "diagnostic": "diag_authoritativepublicationatomicity_counter"
   },
   {
     "code": "AEQ-INV-004",
     "number": 4,
     "name": "CursorSafety",
     "description": "A cursor advances only after all required preceding events are durably applied.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Formal Correctness & State Transitions",
+    "modelAssertion": "check_cursorsafety",
+    "propertyTest": "prop_cursorsafety",
+    "adapterTest": "test_cursorsafety_compliance",
+    "diagnostic": "diag_cursorsafety_counter"
   },
   {
     "code": "AEQ-INV-005",
     "number": 5,
     "name": "VersionMonotonicity",
     "description": "An authoritative entity version never decreases.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Formal Correctness & State Transitions",
+    "modelAssertion": "check_versionmonotonicity",
+    "propertyTest": "prop_versionmonotonicity",
+    "adapterTest": "test_versionmonotonicity_compliance",
+    "diagnostic": "diag_versionmonotonicity_counter"
   },
   {
     "code": "AEQ-INV-006",
     "number": 6,
     "name": "NoUnauthorizedCommit",
     "description": "An unauthorized operation never becomes authoritative.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Formal Correctness & State Transitions",
+    "modelAssertion": "check_nounauthorizedcommit",
+    "propertyTest": "prop_nounauthorizedcommit",
+    "adapterTest": "test_nounauthorizedcommit_compliance",
+    "diagnostic": "diag_nounauthorizedcommit_counter"
   },
   {
     "code": "AEQ-INV-007",
     "number": 7,
     "name": "RetryPreservation",
     "description": "Retrying an operation cannot create an additional logical effect.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Formal Correctness & State Transitions",
+    "modelAssertion": "check_retrypreservation",
+    "propertyTest": "prop_retrypreservation",
+    "adapterTest": "test_retrypreservation_compliance",
+    "diagnostic": "diag_retrypreservation_counter"
   },
   {
     "code": "AEQ-INV-008",
     "number": 8,
     "name": "ReconciliationIdempotency",
     "description": "Applying the same authoritative event repeatedly has one logical effect.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Formal Correctness & State Transitions",
+    "modelAssertion": "check_reconciliationidempotency",
+    "propertyTest": "prop_reconciliationidempotency",
+    "adapterTest": "test_reconciliationidempotency_compliance",
+    "diagnostic": "diag_reconciliationidempotency_counter"
   },
   {
     "code": "AEQ-INV-009",
     "number": 9,
     "name": "TombstoneSafety",
     "description": "A stale update cannot silently resurrect a tombstoned entity.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Formal Correctness & State Transitions",
+    "modelAssertion": "check_tombstonesafety",
+    "propertyTest": "prop_tombstonesafety",
+    "adapterTest": "test_tombstonesafety_compliance",
+    "diagnostic": "diag_tombstonesafety_counter"
   },
   {
     "code": "AEQ-INV-010",
     "number": 10,
     "name": "TimelineSafety",
     "description": "A cursor cannot cross incompatible authority epochs.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Formal Correctness & State Transitions",
+    "modelAssertion": "check_timelinesafety",
+    "propertyTest": "prop_timelinesafety",
+    "adapterTest": "test_timelinesafety_compliance",
+    "diagnostic": "diag_timelinesafety_counter"
   },
   {
-    "code": "AEQ-INV-011",
+    "code": "AEQ-INV-C001",
     "number": 11,
     "name": "UniqueEventIdentity",
     "description": "Every authoritative event has one stable identity.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_uniqueeventidentity",
+    "propertyTest": "prop_uniqueeventidentity",
+    "adapterTest": "test_uniqueeventidentity_compliance",
+    "diagnostic": "diag_uniqueeventidentity_counter"
   },
   {
-    "code": "AEQ-INV-012",
+    "code": "AEQ-INV-C002",
     "number": 12,
     "name": "EventCorrelation",
     "description": "Every authoritative event belongs to exactly one correlation chain.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_eventcorrelation",
+    "propertyTest": "prop_eventcorrelation",
+    "adapterTest": "test_eventcorrelation_compliance",
+    "diagnostic": "diag_eventcorrelation_counter"
   },
   {
-    "code": "AEQ-INV-013",
+    "code": "AEQ-INV-C003",
     "number": 13,
     "name": "RetryLineagePreservation",
     "description": "A retry cannot alter the original operation lineage.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_retrylineagepreservation",
+    "propertyTest": "prop_retrylineagepreservation",
+    "adapterTest": "test_retrylineagepreservation_compliance",
+    "diagnostic": "diag_retrylineagepreservation_counter"
   },
   {
-    "code": "AEQ-INV-014",
+    "code": "AEQ-INV-C004",
     "number": 14,
     "name": "DerivedLineagePreservation",
     "description": "A derived event or job retains its parent's correlation chain.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_derivedlineagepreservation",
+    "propertyTest": "prop_derivedlineagepreservation",
+    "adapterTest": "test_derivedlineagepreservation_compliance",
+    "diagnostic": "diag_derivedlineagepreservation_counter"
   },
   {
-    "code": "AEQ-INV-015",
+    "code": "AEQ-INV-C005",
     "number": 15,
     "name": "TenantLineageSafety",
     "description": "Correlation queries and lineage records never cross tenant boundaries.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_tenantlineagesafety",
+    "propertyTest": "prop_tenantlineagesafety",
+    "adapterTest": "test_tenantlineagesafety_compliance",
+    "diagnostic": "diag_tenantlineagesafety_counter"
   },
   {
-    "code": "AEQ-INV-016",
+    "code": "AEQ-INV-C006",
     "number": 16,
     "name": "CausalityAcyclic",
     "description": "Direct causal ancestry is acyclic.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_causalityacyclic",
+    "propertyTest": "prop_causalityacyclic",
+    "adapterTest": "test_causalityacyclic_compliance",
+    "diagnostic": "diag_causalityacyclic_counter"
   },
   {
-    "code": "AEQ-INV-017",
+    "code": "AEQ-INV-AE001",
     "number": 17,
     "name": "AntiEntropyRootAgreement",
     "description": "Compatible matching roots detect no divergence in the covered scope.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_antientropyrootagreement",
+    "propertyTest": "prop_antientropyrootagreement",
+    "adapterTest": "test_antientropyrootagreement_compliance",
+    "diagnostic": "diag_antientropyrootagreement_counter"
   },
   {
-    "code": "AEQ-INV-018",
+    "code": "AEQ-INV-AE002",
     "number": 18,
     "name": "RepairAuthoritySafety",
     "description": "Replica repair cannot mutate authoritative state from client data.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_repairauthoritysafety",
+    "propertyTest": "prop_repairauthoritysafety",
+    "adapterTest": "test_repairauthoritysafety_compliance",
+    "diagnostic": "diag_repairauthoritysafety_counter"
   },
   {
-    "code": "AEQ-INV-019",
+    "code": "AEQ-INV-AE003",
     "number": 19,
     "name": "RepairIntentPreservation",
     "description": "Repair retains exact pending operation intent.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_repairintentpreservation",
+    "propertyTest": "prop_repairintentpreservation",
+    "adapterTest": "test_repairintentpreservation_compliance",
+    "diagnostic": "diag_repairintentpreservation_counter"
   },
   {
-    "code": "AEQ-INV-020",
+    "code": "AEQ-INV-AE004",
     "number": 20,
     "name": "SameVersionDigestSafety",
     "description": "Same-version canonical mismatch is an integrity anomaly.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_sameversiondigestsafety",
+    "propertyTest": "prop_sameversiondigestsafety",
+    "adapterTest": "test_sameversiondigestsafety_compliance",
+    "diagnostic": "diag_sameversiondigestsafety_counter"
   },
   {
-    "code": "AEQ-INV-021",
+    "code": "AEQ-INV-AE005",
     "number": 21,
     "name": "IntegrityCursorIsolation",
     "description": "Integrity verification never advances normal synchronization progress.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_integritycursorisolation",
+    "propertyTest": "prop_integritycursorisolation",
+    "adapterTest": "test_integritycursorisolation_compliance",
+    "diagnostic": "diag_integritycursorisolation_counter"
   },
   {
-    "code": "AEQ-INV-022",
+    "code": "AEQ-INV-OQ001",
     "number": 22,
     "name": "QueueSemanticEquivalence",
     "description": "Declared compaction preserves observable application semantics.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_queuesemanticequivalence",
+    "propertyTest": "prop_queuesemanticequivalence",
+    "adapterTest": "test_queuesemanticequivalence_compliance",
+    "diagnostic": "diag_queuesemanticequivalence_counter"
   },
   {
-    "code": "AEQ-INV-023",
+    "code": "AEQ-INV-OQ002",
     "number": 23,
     "name": "DeliveredPayloadImmutability",
     "description": "Possibly delivered operation identities retain an immutable semantic envelope.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_deliveredpayloadimmutability",
+    "propertyTest": "prop_deliveredpayloadimmutability",
+    "adapterTest": "test_deliveredpayloadimmutability_compliance",
+    "diagnostic": "diag_deliveredpayloadimmutability_counter"
   },
   {
-    "code": "AEQ-INV-024",
+    "code": "AEQ-INV-OQ003",
     "number": 24,
     "name": "QueueDependencySafety",
     "description": "Compaction cannot remove an operation still required by an active dependency.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_queuedependencysafety",
+    "propertyTest": "prop_queuedependencysafety",
+    "adapterTest": "test_queuedependencysafety_compliance",
+    "diagnostic": "diag_queuedependencysafety_counter"
   },
   {
-    "code": "AEQ-INV-025",
+    "code": "AEQ-INV-OQ004",
     "number": 25,
     "name": "QueueIntentPreservation",
     "description": "Storage optimization alone cannot discard pending user intent.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_queueintentpreservation",
+    "propertyTest": "prop_queueintentpreservation",
+    "adapterTest": "test_queueintentpreservation_compliance",
+    "diagnostic": "diag_queueintentpreservation_counter"
   },
   {
-    "code": "AEQ-INV-026",
+    "code": "AEQ-INV-OQ005",
     "number": 26,
     "name": "RebaseIdentitySafety",
     "description": "Rebase retains identity only when semantic intent is unchanged.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_rebaseidentitysafety",
+    "propertyTest": "prop_rebaseidentitysafety",
+    "adapterTest": "test_rebaseidentitysafety_compliance",
+    "diagnostic": "diag_rebaseidentitysafety_counter"
   },
   {
-    "code": "AEQ-INV-027",
+    "code": "AEQ-INV-OQ006",
     "number": 27,
     "name": "SensitiveOperationSafety",
     "description": "Sensitive operations remain noncompactable without explicit certification.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_sensitiveoperationsafety",
+    "propertyTest": "prop_sensitiveoperationsafety",
+    "adapterTest": "test_sensitiveoperationsafety_compliance",
+    "diagnostic": "diag_sensitiveoperationsafety_counter"
   },
   {
-    "code": "AEQ-INV-028",
+    "code": "AEQ-INV-LC001",
     "number": 28,
     "name": "LocalFenceUniqueness",
     "description": "Only one fencing epoch is current for a persistent local store.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_localfenceuniqueness",
+    "propertyTest": "prop_localfenceuniqueness",
+    "adapterTest": "test_localfenceuniqueness_compliance",
+    "diagnostic": "diag_localfenceuniqueness_counter"
   },
   {
-    "code": "AEQ-INV-029",
+    "code": "AEQ-INV-LC002",
     "number": 29,
     "name": "StaleLeaderCommitSafety",
     "description": "Stale leaders cannot commit leader-exclusive local state.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_staleleadercommitsafety",
+    "propertyTest": "prop_staleleadercommitsafety",
+    "adapterTest": "test_staleleadercommitsafety_compliance",
+    "diagnostic": "diag_staleleadercommitsafety_counter"
   },
   {
-    "code": "AEQ-INV-030",
+    "code": "AEQ-INV-LC003",
     "number": 30,
     "name": "FollowerMutationSafety",
     "description": "Domain mutation plus outbox append remains follower-safe.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_followermutationsafety",
+    "propertyTest": "prop_followermutationsafety",
+    "adapterTest": "test_followermutationsafety_compliance",
+    "diagnostic": "diag_followermutationsafety_counter"
   },
   {
-    "code": "AEQ-INV-031",
+    "code": "AEQ-INV-LC004",
     "number": 31,
     "name": "LocalLeadershipLiveness",
     "description": "An eligible follower can take over after lease expiry.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_localleadershipliveness",
+    "propertyTest": "prop_localleadershipliveness",
+    "adapterTest": "test_localleadershipliveness_compliance",
+    "diagnostic": "diag_localleadershipliveness_counter"
   },
   {
-    "code": "AEQ-INV-032",
+    "code": "AEQ-INV-LC005",
     "number": 32,
     "name": "LeadershipIntentPreservation",
     "description": "Leadership changes preserve pending semantic intent.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_leadershipintentpreservation",
+    "propertyTest": "prop_leadershipintentpreservation",
+    "adapterTest": "test_leadershipintentpreservation_compliance",
+    "diagnostic": "diag_leadershipintentpreservation_counter"
   },
   {
-    "code": "AEQ-INV-033",
+    "code": "AEQ-INV-LC006",
     "number": 33,
     "name": "StoreGenerationSafety",
     "description": "Store generation changes invalidate earlier coordinator assumptions.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_storegenerationsafety",
+    "propertyTest": "prop_storegenerationsafety",
+    "adapterTest": "test_storegenerationsafety_compliance",
+    "diagnostic": "diag_storegenerationsafety_counter"
   },
   {
-    "code": "AEQ-INV-034",
+    "code": "AEQ-INV-QOS001",
     "number": 34,
     "name": "QosSemanticSafety",
     "description": "Scheduling cannot alter operation identity, payload, or dependencies.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_qossemanticsafety",
+    "propertyTest": "prop_qossemanticsafety",
+    "adapterTest": "test_qossemanticsafety_compliance",
+    "diagnostic": "diag_qossemanticsafety_counter"
   },
   {
-    "code": "AEQ-INV-035",
+    "code": "AEQ-INV-QOS002",
     "number": 35,
     "name": "QosIntentPreservation",
     "description": "Deferred work remains durable and retryable.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_qosintentpreservation",
+    "propertyTest": "prop_qosintentpreservation",
+    "adapterTest": "test_qosintentpreservation_compliance",
+    "diagnostic": "diag_qosintentpreservation_counter"
   },
   {
-    "code": "AEQ-INV-036",
+    "code": "AEQ-INV-QOS003",
     "number": 36,
     "name": "QosBatchBounds",
     "description": "Scheduler batches never exceed local hard limits.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_qosbatchbounds",
+    "propertyTest": "prop_qosbatchbounds",
+    "adapterTest": "test_qosbatchbounds_compliance",
+    "diagnostic": "diag_qosbatchbounds_counter"
   },
   {
-    "code": "AEQ-INV-037",
+    "code": "AEQ-INV-QOS004",
     "number": 37,
     "name": "QosStarvationFreedom",
     "description": "Weighted fairness and aging prevent permanent eligible-work starvation.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_qosstarvationfreedom",
+    "propertyTest": "prop_qosstarvationfreedom",
+    "adapterTest": "test_qosstarvationfreedom_compliance",
+    "diagnostic": "diag_qosstarvationfreedom_counter"
   },
   {
-    "code": "AEQ-INV-038",
+    "code": "AEQ-INV-QOS005",
     "number": 38,
     "name": "QosServerHintSafety",
     "description": "Server load hints can reduce work but cannot discard it.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_qosserverhintsafety",
+    "propertyTest": "prop_qosserverhintsafety",
+    "adapterTest": "test_qosserverhintsafety_compliance",
+    "diagnostic": "diag_qosserverhintsafety_counter"
   },
   {
-    "code": "AEQ-INV-039",
+    "code": "AEQ-INV-QOS006",
     "number": 39,
     "name": "QosLeadershipRetrySafety",
     "description": "Leadership changes preserve durable retry timing and identities.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_qosleadershipretrysafety",
+    "propertyTest": "prop_qosleadershipretrysafety",
+    "adapterTest": "test_qosleadershipretrysafety_compliance",
+    "diagnostic": "diag_qosleadershipretrysafety_counter"
   },
   {
-    "code": "AEQ-INV-040",
+    "code": "AEQ-INV-SCP001",
     "number": 40,
     "name": "ScopeCursorBinding",
     "description": "A scope cursor is valid only for one exact identity, version, and generation.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_scopecursorbinding",
+    "propertyTest": "prop_scopecursorbinding",
+    "adapterTest": "test_scopecursorbinding_compliance",
+    "diagnostic": "diag_scopecursorbinding_counter"
   },
   {
-    "code": "AEQ-INV-041",
+    "code": "AEQ-INV-SCP002",
     "number": 41,
     "name": "ScopeAuthorizationSafety",
     "description": "Authorized resolution and projection cannot expose out-of-scope data.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_scopeauthorizationsafety",
+    "propertyTest": "prop_scopeauthorizationsafety",
+    "adapterTest": "test_scopeauthorizationsafety_compliance",
+    "diagnostic": "diag_scopeauthorizationsafety_counter"
   },
   {
-    "code": "AEQ-INV-042",
+    "code": "AEQ-INV-SCP003",
     "number": 42,
     "name": "ScopeContractionSafety",
     "description": "Contraction deactivates removed membership before the new version is active.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_scopecontractionsafety",
+    "propertyTest": "prop_scopecontractionsafety",
+    "adapterTest": "test_scopecontractionsafety_compliance",
+    "diagnostic": "diag_scopecontractionsafety_counter"
   },
   {
-    "code": "AEQ-INV-043",
+    "code": "AEQ-INV-SCP004",
     "number": 43,
     "name": "ScopeRemovalDistinction",
     "description": "Scope-local removal never asserts authoritative domain deletion.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_scoperemovaldistinction",
+    "propertyTest": "prop_scoperemovaldistinction",
+    "adapterTest": "test_scoperemovaldistinction_compliance",
+    "diagnostic": "diag_scoperemovaldistinction_counter"
   },
   {
-    "code": "AEQ-INV-044",
+    "code": "AEQ-INV-SCP005",
     "number": 44,
     "name": "ScopeSharedMembershipSafety",
     "description": "Removing one membership cannot erase an entity referenced by another active scope.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_scopesharedmembershipsafety",
+    "propertyTest": "prop_scopesharedmembershipsafety",
+    "adapterTest": "test_scopesharedmembershipsafety_compliance",
+    "diagnostic": "diag_scopesharedmembershipsafety_counter"
   },
   {
-    "code": "AEQ-INV-045",
+    "code": "AEQ-INV-SCP006",
     "number": 45,
     "name": "ScopeRevokedIntentSafety",
     "description": "Revoked pending intent cannot remain eligible for transmission.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_scoperevokedintentsafety",
+    "propertyTest": "prop_scoperevokedintentsafety",
+    "adapterTest": "test_scoperevokedintentsafety_compliance",
+    "diagnostic": "diag_scoperevokedintentsafety_counter"
   },
   {
-    "code": "AEQ-INV-046",
+    "code": "AEQ-INV-SCP007",
     "number": 46,
     "name": "ScopeExpansionAtomicity",
     "description": "Expansion data cannot become active before its bootstrap is complete.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_scopeexpansionatomicity",
+    "propertyTest": "prop_scopeexpansionatomicity",
+    "adapterTest": "test_scopeexpansionatomicity_compliance",
+    "diagnostic": "diag_scopeexpansionatomicity_counter"
   },
   {
-    "code": "AEQ-INV-047",
+    "code": "AEQ-INV-LIVE001",
     "number": 47,
     "name": "LiveHintLossSafety",
     "description": "Durable convergence never depends on live hint delivery.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_livehintlosssafety",
+    "propertyTest": "prop_livehintlosssafety",
+    "adapterTest": "test_livehintlosssafety_compliance",
+    "diagnostic": "diag_livehintlosssafety_counter"
   },
   {
-    "code": "AEQ-INV-048",
+    "code": "AEQ-INV-LIVE002",
     "number": 48,
     "name": "LiveNoStateMutation",
     "description": "A live hint cannot directly mutate cursor or replica state.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_livenostatemutation",
+    "propertyTest": "prop_livenostatemutation",
+    "adapterTest": "test_livenostatemutation_compliance",
+    "diagnostic": "diag_livenostatemutation_counter"
   },
   {
-    "code": "AEQ-INV-049",
+    "code": "AEQ-INV-LIVE003",
     "number": 49,
     "name": "LiveScopeIsolation",
     "description": "Live fan-out never intentionally crosses an unauthorized scope boundary.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_livescopeisolation",
+    "propertyTest": "prop_livescopeisolation",
+    "adapterTest": "test_livescopeisolation_compliance",
+    "diagnostic": "diag_livescopeisolation_counter"
   },
   {
-    "code": "AEQ-INV-050",
+    "code": "AEQ-INV-LIVE004",
     "number": 50,
     "name": "LiveBackpressureBound",
     "description": "Every slow-consumer hint queue has a hard bound.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_livebackpressurebound",
+    "propertyTest": "prop_livebackpressurebound",
+    "adapterTest": "test_livebackpressurebound_compliance",
+    "diagnostic": "diag_livebackpressurebound_counter"
   },
   {
-    "code": "AEQ-INV-051",
+    "code": "AEQ-INV-LIVE005",
     "number": 51,
     "name": "LiveLeadershipCatchUp",
     "description": "Leadership handoff uses immediate durable catch-up instead of hint replay.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_liveleadershipcatchup",
+    "propertyTest": "prop_liveleadershipcatchup",
+    "adapterTest": "test_liveleadershipcatchup_compliance",
+    "diagnostic": "diag_liveleadershipcatchup_counter"
   },
   {
-    "code": "AEQ-INV-052",
+    "code": "AEQ-INV-IMP001",
     "number": 52,
     "name": "ImportIdentityDeterminism",
     "description": "Retry maps one source record to one stable target identity.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_importidentitydeterminism",
+    "propertyTest": "prop_importidentitydeterminism",
+    "adapterTest": "test_importidentitydeterminism_compliance",
+    "diagnostic": "diag_importidentitydeterminism_counter"
   },
   {
-    "code": "AEQ-INV-053",
+    "code": "AEQ-INV-IMP002",
     "number": 53,
     "name": "ImportCheckpointSafety",
     "description": "Checkpoints never advance beyond atomically committed target data.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_importcheckpointsafety",
+    "propertyTest": "prop_importcheckpointsafety",
+    "adapterTest": "test_importcheckpointsafety_compliance",
+    "diagnostic": "diag_importcheckpointsafety_counter"
   },
   {
-    "code": "AEQ-INV-054",
+    "code": "AEQ-INV-IMP003",
     "number": 54,
     "name": "ImportCutoverVerification",
     "description": "Cutover cannot occur before every required verification succeeds.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_importcutoververification",
+    "propertyTest": "prop_importcutoververification",
+    "adapterTest": "test_importcutoververification_compliance",
+    "diagnostic": "diag_importcutoververification_counter"
   },
   {
-    "code": "AEQ-INV-055",
+    "code": "AEQ-INV-IMP004",
     "number": 55,
     "name": "ImportBaselineSafety",
     "description": "Baseline seeding does not fabricate per-row synchronization history.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_importbaselinesafety",
+    "propertyTest": "prop_importbaselinesafety",
+    "adapterTest": "test_importbaselinesafety_compliance",
+    "diagnostic": "diag_importbaselinesafety_counter"
   },
   {
-    "code": "AEQ-INV-056",
+    "code": "AEQ-INV-IMP005",
     "number": 56,
     "name": "ImportJournalVisibility",
     "description": "Post-activation imported authority changes remain journal-visible.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_importjournalvisibility",
+    "propertyTest": "prop_importjournalvisibility",
+    "adapterTest": "test_importjournalvisibility_compliance",
+    "diagnostic": "diag_importjournalvisibility_counter"
   },
   {
-    "code": "AEQ-INV-057",
+    "code": "AEQ-INV-IMP006",
     "number": 57,
     "name": "ImportQuarantineSafety",
     "description": "Quarantined records cannot count silently as successful imports.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_importquarantinesafety",
+    "propertyTest": "prop_importquarantinesafety",
+    "adapterTest": "test_importquarantinesafety_compliance",
+    "diagnostic": "diag_importquarantinesafety_counter"
   },
   {
-    "code": "AEQ-INV-058",
+    "code": "AEQ-INV-BS001",
     "number": 58,
     "name": "BootstrapCursorActivationSafety",
     "description": "A bootstrap cursor activates only with its complete durable generation.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_bootstrapcursoractivationsafety",
+    "propertyTest": "prop_bootstrapcursoractivationsafety",
+    "adapterTest": "test_bootstrapcursoractivationsafety_compliance",
+    "diagnostic": "diag_bootstrapcursoractivationsafety_counter"
   },
   {
-    "code": "AEQ-INV-059",
+    "code": "AEQ-INV-BS002",
     "number": 59,
     "name": "BootstrapBoundaryConsistency",
     "description": "Published chunks all belong to one consistent boundary.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_bootstrapboundaryconsistency",
+    "propertyTest": "prop_bootstrapboundaryconsistency",
+    "adapterTest": "test_bootstrapboundaryconsistency_compliance",
+    "diagnostic": "diag_bootstrapboundaryconsistency_counter"
   },
   {
-    "code": "AEQ-INV-060",
+    "code": "AEQ-INV-BS003",
     "number": 60,
     "name": "BootstrapStagingIsolation",
     "description": "Partial staging is never exposed as an active scope.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_bootstrapstagingisolation",
+    "propertyTest": "prop_bootstrapstagingisolation",
+    "adapterTest": "test_bootstrapstagingisolation_compliance",
+    "diagnostic": "diag_bootstrapstagingisolation_counter"
   },
   {
-    "code": "AEQ-INV-061",
+    "code": "AEQ-INV-BS004",
     "number": 61,
     "name": "BootstrapChunkIdempotency",
     "description": "Chunk retry cannot duplicate final entities.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_bootstrapchunkidempotency",
+    "propertyTest": "prop_bootstrapchunkidempotency",
+    "adapterTest": "test_bootstrapchunkidempotency_compliance",
+    "diagnostic": "diag_bootstrapchunkidempotency_counter"
   },
   {
-    "code": "AEQ-INV-062",
+    "code": "AEQ-INV-BS005",
     "number": 62,
     "name": "BootstrapIntentPreservation",
     "description": "Rebootstrap preserves pending local intent.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_bootstrapintentpreservation",
+    "propertyTest": "prop_bootstrapintentpreservation",
+    "adapterTest": "test_bootstrapintentpreservation_compliance",
+    "diagnostic": "diag_bootstrapintentpreservation_counter"
   },
   {
-    "code": "AEQ-INV-063",
+    "code": "AEQ-INV-BS006",
     "number": 63,
     "name": "BootstrapDeltaConvergence",
     "description": "Snapshot plus delta replay converges with continuous replication.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_bootstrapdeltaconvergence",
+    "propertyTest": "prop_bootstrapdeltaconvergence",
+    "adapterTest": "test_bootstrapdeltaconvergence_compliance",
+    "diagnostic": "diag_bootstrapdeltaconvergence_counter"
   },
   {
-    "code": "AEQ-INV-064",
+    "code": "AEQ-INV-PROF001",
     "number": 64,
     "name": "ProfileOperationCompatibility",
     "description": "Operation semantics must remain compatible with their aggregate profile.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_profileoperationcompatibility",
+    "propertyTest": "prop_profileoperationcompatibility",
+    "adapterTest": "test_profileoperationcompatibility_compliance",
+    "diagnostic": "diag_profileoperationcompatibility_counter"
   },
   {
-    "code": "AEQ-INV-065",
+    "code": "AEQ-INV-PROF002",
     "number": 65,
     "name": "ProfileCapabilitySafety",
     "description": "An adapter must prove every capability required by a registered profile.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_profilecapabilitysafety",
+    "propertyTest": "prop_profilecapabilitysafety",
+    "adapterTest": "test_profilecapabilitysafety_compliance",
+    "diagnostic": "diag_profilecapabilitysafety_counter"
   },
   {
-    "code": "AEQ-INV-066",
+    "code": "AEQ-INV-PROF003",
     "number": 66,
     "name": "ProfileImmutableAppendOnly",
     "description": "Immutable append-only aggregates cannot lose or rewrite accepted intent.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_profileimmutableappendonly",
+    "propertyTest": "prop_profileimmutableappendonly",
+    "adapterTest": "test_profileimmutableappendonly_compliance",
+    "diagnostic": "diag_profileimmutableappendonly_counter"
   },
   {
-    "code": "AEQ-INV-067",
+    "code": "AEQ-INV-PROF004",
     "number": 67,
     "name": "ProfileStrongAggregateAtomicity",
     "description": "Strong aggregates require atomic aggregate commits and compare-and-swap.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_profilestrongaggregateatomicity",
+    "propertyTest": "prop_profilestrongaggregateatomicity",
+    "adapterTest": "test_profilestrongaggregateatomicity_compliance",
+    "diagnostic": "diag_profilestrongaggregateatomicity_counter"
   },
   {
-    "code": "AEQ-INV-068",
+    "code": "AEQ-INV-PROF005",
     "number": 68,
     "name": "ProfileDerivedAuthoritySafety",
     "description": "Derived projections are never accepted as client authority.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_profilederivedauthoritysafety",
+    "propertyTest": "prop_profilederivedauthoritysafety",
+    "adapterTest": "test_profilederivedauthoritysafety_compliance",
+    "diagnostic": "diag_profilederivedauthoritysafety_counter"
   },
   {
-    "code": "AEQ-INV-069",
+    "code": "AEQ-INV-PROF006",
     "number": 69,
     "name": "ProfileNoImplicitLastWriterWins",
     "description": "Unknown operations cannot silently fall back to last-writer-wins.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_profilenoimplicitlastwriterwins",
+    "propertyTest": "prop_profilenoimplicitlastwriterwins",
+    "adapterTest": "test_profilenoimplicitlastwriterwins_compliance",
+    "diagnostic": "diag_profilenoimplicitlastwriterwins_counter"
   },
   {
-    "code": "AEQ-INV-070",
+    "code": "AEQ-INV-DET001",
     "number": 70,
     "name": "DeterministicPlanEquivalence",
     "description": "Identical captured decisions produce equivalent canonical plans.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_deterministicplanequivalence",
+    "propertyTest": "prop_deterministicplanequivalence",
+    "adapterTest": "test_deterministicplanequivalence_compliance",
+    "diagnostic": "diag_deterministicplanequivalence_counter"
   },
   {
-    "code": "AEQ-INV-071",
+    "code": "AEQ-INV-DET002",
     "number": 71,
     "name": "DeterministicInputCapture",
     "description": "Domain decisions cannot depend on uncaptured time or randomness.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_deterministicinputcapture",
+    "propertyTest": "prop_deterministicinputcapture",
+    "adapterTest": "test_deterministicinputcapture_compliance",
+    "diagnostic": "diag_deterministicinputcapture_counter"
   },
   {
-    "code": "AEQ-INV-072",
+    "code": "AEQ-INV-DET003",
     "number": 72,
     "name": "ReplaySideEffectIsolation",
     "description": "Replay cannot invoke a real external side effect.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_replaysideeffectisolation",
+    "propertyTest": "prop_replaysideeffectisolation",
+    "adapterTest": "test_replaysideeffectisolation_compliance",
+    "diagnostic": "diag_replaysideeffectisolation_counter"
   },
   {
-    "code": "AEQ-INV-073",
+    "code": "AEQ-INV-DET004",
     "number": 73,
     "name": "ReplayCommittedInputImmutability",
     "description": "A committed operation cannot acquire different execution inputs on retry.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_replaycommittedinputimmutability",
+    "propertyTest": "prop_replaycommittedinputimmutability",
+    "adapterTest": "test_replaycommittedinputimmutability_compliance",
+    "diagnostic": "diag_replaycommittedinputimmutability_counter"
   },
   {
-    "code": "AEQ-INV-074",
+    "code": "AEQ-INV-DET005",
     "number": 74,
     "name": "ReplayHandlerVersionSafety",
     "description": "Handler semantic version changes are explicit and compatibility-tested.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_replayhandlerversionsafety",
+    "propertyTest": "prop_replayhandlerversionsafety",
+    "adapterTest": "test_replayhandlerversionsafety_compliance",
+    "diagnostic": "diag_replayhandlerversionsafety_counter"
   },
   {
-    "code": "AEQ-INV-075",
+    "code": "AEQ-INV-DET006",
     "number": 75,
     "name": "ReplayPolicyVersionSafety",
     "description": "Mutable policy/config affecting decisions is explicitly versioned and captured.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_replaypolicyversionsafety",
+    "propertyTest": "prop_replaypolicyversionsafety",
+    "adapterTest": "test_replaypolicyversionsafety_compliance",
+    "diagnostic": "diag_replaypolicyversionsafety_counter"
   },
   {
-    "code": "AEQ-INV-076",
+    "code": "AEQ-INV-AUD001",
     "number": 76,
     "name": "AuditRequiredAtomicity",
     "description": "Required audit evidence commits with the authoritative mutation.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_auditrequiredatomicity",
+    "propertyTest": "prop_auditrequiredatomicity",
+    "adapterTest": "test_auditrequiredatomicity_compliance",
+    "diagnostic": "diag_auditrequiredatomicity_counter"
   },
   {
-    "code": "AEQ-INV-077",
+    "code": "AEQ-INV-AUD002",
     "number": 77,
     "name": "AuditRetryDeduplication",
     "description": "A transport retry cannot duplicate one logical business audit effect.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_auditretrydeduplication",
+    "propertyTest": "prop_auditretrydeduplication",
+    "adapterTest": "test_auditretrydeduplication_compliance",
+    "diagnostic": "diag_auditretrydeduplication_counter"
   },
   {
-    "code": "AEQ-INV-078",
+    "code": "AEQ-INV-AUD003",
     "number": 78,
     "name": "AuditActorTruthfulness",
     "description": "System and service work cannot be attributed to an invented user.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_auditactortruthfulness",
+    "propertyTest": "prop_auditactortruthfulness",
+    "adapterTest": "test_auditactortruthfulness_compliance",
+    "diagnostic": "diag_auditactortruthfulness_counter"
   },
   {
-    "code": "AEQ-INV-079",
+    "code": "AEQ-INV-AUD004",
     "number": 79,
     "name": "AuditAppendOnlyCorrection",
     "description": "Canonical audit history is append-only and corrections reference prior events.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_auditappendonlycorrection",
+    "propertyTest": "prop_auditappendonlycorrection",
+    "adapterTest": "test_auditappendonlycorrection_compliance",
+    "diagnostic": "diag_auditappendonlycorrection_counter"
   },
   {
-    "code": "AEQ-INV-080",
+    "code": "AEQ-INV-AUD005",
     "number": 80,
     "name": "AuditSensitiveValueSafety",
     "description": "Sensitive values follow an explicit field audit policy.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_auditsensitivevaluesafety",
+    "propertyTest": "prop_auditsensitivevaluesafety",
+    "adapterTest": "test_auditsensitivevaluesafety_compliance",
+    "diagnostic": "diag_auditsensitivevaluesafety_counter"
   },
   {
-    "code": "AEQ-INV-081",
+    "code": "AEQ-INV-AUD006",
     "number": 81,
     "name": "AuditExplanationAuthorization",
     "description": "Explanation queries cannot bypass current authorization.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_auditexplanationauthorization",
+    "propertyTest": "prop_auditexplanationauthorization",
+    "adapterTest": "test_auditexplanationauthorization_compliance",
+    "diagnostic": "diag_auditexplanationauthorization_counter"
   },
   {
-    "code": "AEQ-INV-082",
+    "code": "AEQ-INV-AUD007",
     "number": 82,
     "name": "AuditChainContinuity",
     "description": "Chained audit events reference the prior valid partition hash.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_auditchaincontinuity",
+    "propertyTest": "prop_auditchaincontinuity",
+    "adapterTest": "test_auditchaincontinuity_compliance",
+    "diagnostic": "diag_auditchaincontinuity_counter"
   },
   {
-    "code": "AEQ-INV-083",
+    "code": "AEQ-INV-AUD008",
     "number": 83,
     "name": "AuditTamperDetection",
     "description": "Audit integrity failures surface and are never silently repaired.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_audittamperdetection",
+    "propertyTest": "prop_audittamperdetection",
+    "adapterTest": "test_audittamperdetection_compliance",
+    "diagnostic": "diag_audittamperdetection_counter"
   },
   {
-    "code": "AEQ-INV-084",
+    "code": "AEQ-INV-AUD009",
     "number": 84,
     "name": "AuditFieldProvenanceAccuracy",
     "description": "Authoritative field provenance identifies its latest committed audit/event mutation.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_auditfieldprovenanceaccuracy",
+    "propertyTest": "prop_auditfieldprovenanceaccuracy",
+    "adapterTest": "test_auditfieldprovenanceaccuracy_compliance",
+    "diagnostic": "diag_auditfieldprovenanceaccuracy_counter"
   },
   {
-    "code": "AEQ-INV-085",
+    "code": "AEQ-INV-GOV001",
     "number": 85,
     "name": "GovernanceTombstoneGcSafety",
     "description": "Tombstones remain while a valid retained client can resume before deletion.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_governancetombstonegcsafety",
+    "propertyTest": "prop_governancetombstonegcsafety",
+    "adapterTest": "test_governancetombstonegcsafety_compliance",
+    "diagnostic": "diag_governancetombstonegcsafety_counter"
   },
   {
-    "code": "AEQ-INV-086",
+    "code": "AEQ-INV-GOV002",
     "number": 86,
     "name": "GovernanceJournalFloorSafety",
     "description": "Clients below the journal floor rebootstrap instead of continuing incrementally.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_governancejournalfloorsafety",
+    "propertyTest": "prop_governancejournalfloorsafety",
+    "adapterTest": "test_governancejournalfloorsafety_compliance",
+    "diagnostic": "diag_governancejournalfloorsafety_counter"
   },
   {
-    "code": "AEQ-INV-087",
+    "code": "AEQ-INV-GOV003",
     "number": 87,
     "name": "GovernanceLegalHoldPrecedence",
     "description": "Active holds override normal retention purge.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_governancelegalholdprecedence",
+    "propertyTest": "prop_governancelegalholdprecedence",
+    "adapterTest": "test_governancelegalholdprecedence_compliance",
+    "diagnostic": "diag_governancelegalholdprecedence_counter"
   },
   {
-    "code": "AEQ-INV-088",
+    "code": "AEQ-INV-GOV004",
     "number": 88,
     "name": "GovernanceRequiredEvidenceSafety",
     "description": "Erasure retains or minimizes policy-required evidence explicitly.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_governancerequiredevidencesafety",
+    "propertyTest": "prop_governancerequiredevidencesafety",
+    "adapterTest": "test_governancerequiredevidencesafety_compliance",
+    "diagnostic": "diag_governancerequiredevidencesafety_counter"
   },
   {
-    "code": "AEQ-INV-089",
+    "code": "AEQ-INV-GOV005",
     "number": 89,
     "name": "GovernanceSurfaceCompletion",
     "description": "Completion requires successful verification from every required storage surface.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_governancesurfacecompletion",
+    "propertyTest": "prop_governancesurfacecompletion",
+    "adapterTest": "test_governancesurfacecompletion_compliance",
+    "diagnostic": "diag_governancesurfacecompletion_counter"
   },
   {
-    "code": "AEQ-INV-090",
+    "code": "AEQ-INV-GOV006",
     "number": 90,
     "name": "GovernanceOffboardingWriteFence",
     "description": "Tenant write authority is revoked before destructive offboarding purge.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_governanceoffboardingwritefence",
+    "propertyTest": "prop_governanceoffboardingwritefence",
+    "adapterTest": "test_governanceoffboardingwritefence_compliance",
+    "diagnostic": "diag_governanceoffboardingwritefence_counter"
   },
   {
-    "code": "AEQ-INV-091",
+    "code": "AEQ-INV-GOV007",
     "number": 91,
     "name": "GovernanceRestoreReconciliation",
     "description": "Restore reapplies erasures and revocations before serving traffic.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_governancerestorereconciliation",
+    "propertyTest": "prop_governancerestorereconciliation",
+    "adapterTest": "test_governancerestorereconciliation_compliance",
+    "diagnostic": "diag_governancerestorereconciliation_counter"
   },
   {
-    "code": "AEQ-INV-092",
+    "code": "AEQ-INV-GOV008",
     "number": 92,
     "name": "GovernanceResurrectionSafety",
     "description": "Retired stale clients cannot resurrect physically purged identities.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_governanceresurrectionsafety",
+    "propertyTest": "prop_governanceresurrectionsafety",
+    "adapterTest": "test_governanceresurrectionsafety_compliance",
+    "diagnostic": "diag_governanceresurrectionsafety_counter"
   },
   {
-    "code": "AEQ-INV-093",
+    "code": "AEQ-INV-GOV009",
     "number": 93,
     "name": "GovernanceCopyCoverage",
     "description": "Registered sensitive copies participate in governance plans.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_governancecopycoverage",
+    "propertyTest": "prop_governancecopycoverage",
+    "adapterTest": "test_governancecopycoverage_compliance",
+    "diagnostic": "diag_governancecopycoverage_counter"
   },
   {
-    "code": "AEQ-INV-094",
+    "code": "AEQ-INV-CRYPTO001",
     "number": 94,
     "name": "CryptoArtifactAuthenticity",
     "description": "Signed artifacts verify under a trusted key authorized for their purpose.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_cryptoartifactauthenticity",
+    "propertyTest": "prop_cryptoartifactauthenticity",
+    "adapterTest": "test_cryptoartifactauthenticity_compliance",
+    "diagnostic": "diag_cryptoartifactauthenticity_counter"
   },
   {
-    "code": "AEQ-INV-095",
+    "code": "AEQ-INV-CRYPTO002",
     "number": 95,
     "name": "CryptoTenantBinding",
     "description": "Tenant context is cryptographically bound to signed and encrypted artifacts.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_cryptotenantbinding",
+    "propertyTest": "prop_cryptotenantbinding",
+    "adapterTest": "test_cryptotenantbinding_compliance",
+    "diagnostic": "diag_cryptotenantbinding_counter"
   },
   {
-    "code": "AEQ-INV-096",
+    "code": "AEQ-INV-CRYPTO003",
     "number": 96,
     "name": "CryptoRotationHistory",
     "description": "Rotation preserves historical verification through immutable key identities.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_cryptorotationhistory",
+    "propertyTest": "prop_cryptorotationhistory",
+    "adapterTest": "test_cryptorotationhistory_compliance",
+    "diagnostic": "diag_cryptorotationhistory_counter"
   },
   {
-    "code": "AEQ-INV-097",
+    "code": "AEQ-INV-CRYPTO004",
     "number": 97,
     "name": "CryptoRevocationSafety",
     "description": "Revoked keys cannot create new signatures or ciphertext.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_cryptorevocationsafety",
+    "propertyTest": "prop_cryptorevocationsafety",
+    "adapterTest": "test_cryptorevocationsafety_compliance",
+    "diagnostic": "diag_cryptorevocationsafety_counter"
   },
   {
-    "code": "AEQ-INV-098",
+    "code": "AEQ-INV-CRYPTO005",
     "number": 98,
     "name": "CryptoSecretHandling",
     "description": "Secret key material never enters ordinary serializable evidence.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_cryptosecrethandling",
+    "propertyTest": "prop_cryptosecrethandling",
+    "adapterTest": "test_cryptosecrethandling_compliance",
+    "diagnostic": "diag_cryptosecrethandling_counter"
   },
   {
-    "code": "AEQ-INV-099",
+    "code": "AEQ-INV-CRYPTO006",
     "number": 99,
     "name": "CryptoFailClosed",
     "description": "Required cryptographic verification fails closed.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_cryptofailclosed",
+    "propertyTest": "prop_cryptofailclosed",
+    "adapterTest": "test_cryptofailclosed_compliance",
+    "diagnostic": "diag_cryptofailclosed_counter"
   },
   {
-    "code": "AEQ-INV-100",
+    "code": "AEQ-INV-CRYPTO007",
     "number": 100,
     "name": "CryptoE2eSemanticBoundary",
     "description": "Opaque payloads cannot hide server-side decision fields.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_cryptoe2esemanticboundary",
+    "propertyTest": "prop_cryptoe2esemanticboundary",
+    "adapterTest": "test_cryptoe2esemanticboundary_compliance",
+    "diagnostic": "diag_cryptoe2esemanticboundary_counter"
   },
   {
-    "code": "AEQ-INV-101",
+    "code": "AEQ-INV-CRYPTO008",
     "number": 101,
     "name": "CryptoErasureCompletion",
     "description": "Erasure completion requires destruction of every usable decrypting key copy.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_cryptoerasurecompletion",
+    "propertyTest": "prop_cryptoerasurecompletion",
+    "adapterTest": "test_cryptoerasurecompletion_compliance",
+    "diagnostic": "diag_cryptoerasurecompletion_counter"
   },
   {
-    "code": "AEQ-INV-102",
+    "code": "AEQ-INV-CRYPTO009",
     "number": 102,
     "name": "CryptoSignedOperationImmutability",
     "description": "A possibly delivered operation identity retains one signed semantic payload.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_cryptosignedoperationimmutability",
+    "propertyTest": "prop_cryptosignedoperationimmutability",
+    "adapterTest": "test_cryptosignedoperationimmutability_compliance",
+    "diagnostic": "diag_cryptosignedoperationimmutability_counter"
   },
   {
-    "code": "AEQ-INV-103",
+    "code": "AEQ-INV-AUTH001",
     "number": 103,
     "name": "AuthoritySingleWriter",
     "description": "At most one unfenced authority instance accepts writes for a timeline.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_authoritysinglewriter",
+    "propertyTest": "prop_authoritysinglewriter",
+    "adapterTest": "test_authoritysinglewriter_compliance",
+    "diagnostic": "diag_authoritysinglewriter_counter"
   },
   {
-    "code": "AEQ-INV-104",
+    "code": "AEQ-INV-AUTH002",
     "number": 104,
     "name": "AuthorityCursorEpochBinding",
     "description": "A cursor never crosses authority epochs as incremental continuation.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_authoritycursorepochbinding",
+    "propertyTest": "prop_authoritycursorepochbinding",
+    "adapterTest": "test_authoritycursorepochbinding_compliance",
+    "diagnostic": "diag_authoritycursorepochbinding_counter"
   },
   {
-    "code": "AEQ-INV-105",
+    "code": "AEQ-INV-AUTH003",
     "number": 105,
     "name": "AuthorityDivergenceEpoch",
     "description": "Divergent or restored history receives a new epoch unless continuity is proven.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_authoritydivergenceepoch",
+    "propertyTest": "prop_authoritydivergenceepoch",
+    "adapterTest": "test_authoritydivergenceepoch_compliance",
+    "diagnostic": "diag_authoritydivergenceepoch_counter"
   },
   {
-    "code": "AEQ-INV-106",
+    "code": "AEQ-INV-AUTH004",
     "number": 106,
     "name": "AuthorityRollbackSafety",
     "description": "A client never silently accepts a lower trusted authority epoch.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_authorityrollbacksafety",
+    "propertyTest": "prop_authorityrollbacksafety",
+    "adapterTest": "test_authorityrollbacksafety_compliance",
+    "diagnostic": "diag_authorityrollbacksafety_counter"
   },
   {
-    "code": "AEQ-INV-107",
+    "code": "AEQ-INV-AUTH005",
     "number": 107,
     "name": "AuthorityNoAutomaticForkMerge",
     "description": "Fork detection never automatically merges authoritative histories.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_authoritynoautomaticforkmerge",
+    "propertyTest": "prop_authoritynoautomaticforkmerge",
+    "adapterTest": "test_authoritynoautomaticforkmerge_compliance",
+    "diagnostic": "diag_authoritynoautomaticforkmerge_counter"
   },
   {
-    "code": "AEQ-INV-108",
+    "code": "AEQ-INV-AUTH006",
     "number": 108,
     "name": "AuthorityOperationRecoveryPolicy",
     "description": "Ambiguous old-epoch operations follow explicit recovery policy.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_authorityoperationrecoverypolicy",
+    "propertyTest": "prop_authorityoperationrecoverypolicy",
+    "adapterTest": "test_authorityoperationrecoverypolicy_compliance",
+    "diagnostic": "diag_authorityoperationrecoverypolicy_counter"
   },
   {
-    "code": "AEQ-INV-109",
+    "code": "AEQ-INV-AUTH007",
     "number": 109,
     "name": "AuthorityOldPrimaryFence",
     "description": "A promoted fence prevents the old primary from committing.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_authorityoldprimaryfence",
+    "propertyTest": "prop_authorityoldprimaryfence",
+    "adapterTest": "test_authorityoldprimaryfence_compliance",
+    "diagnostic": "diag_authorityoldprimaryfence_counter"
   },
   {
-    "code": "AEQ-INV-110",
+    "code": "AEQ-INV-AUTH008",
     "number": 110,
     "name": "AuthorityLosslessEpochContinuity",
     "description": "Proven lossless infrastructure failover retains the epoch.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_authoritylosslessepochcontinuity",
+    "propertyTest": "prop_authoritylosslessepochcontinuity",
+    "adapterTest": "test_authoritylosslessepochcontinuity_compliance",
+    "diagnostic": "diag_authoritylosslessepochcontinuity_counter"
   },
   {
-    "code": "AEQ-INV-111",
+    "code": "AEQ-INV-AUTH009",
     "number": 111,
     "name": "AuthorityArtifactEpochBinding",
     "description": "Timeline-dependent artifacts bind to their authority epoch.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_authorityartifactepochbinding",
+    "propertyTest": "prop_authorityartifactepochbinding",
+    "adapterTest": "test_authorityartifactepochbinding_compliance",
+    "diagnostic": "diag_authorityartifactepochbinding_counter"
   },
   {
-    "code": "AEQ-INV-112",
+    "code": "AEQ-INV-REG001",
     "number": 112,
     "name": "RegionSingleWriter",
     "description": "Regional topology never creates another authoritative writer.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_regionsinglewriter",
+    "propertyTest": "prop_regionsinglewriter",
+    "adapterTest": "test_regionsinglewriter_compliance",
+    "diagnostic": "diag_regionsinglewriter_counter"
   },
   {
-    "code": "AEQ-INV-113",
+    "code": "AEQ-INV-REG002",
     "number": 113,
     "name": "RegionAtLeastWatermark",
     "description": "`AtLeast` reads require a current-epoch verified apply watermark.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_regionatleastwatermark",
+    "propertyTest": "prop_regionatleastwatermark",
+    "adapterTest": "test_regionatleastwatermark_compliance",
+    "diagnostic": "diag_regionatleastwatermark_counter"
   },
   {
-    "code": "AEQ-INV-114",
+    "code": "AEQ-INV-REG003",
     "number": 114,
     "name": "RegionSessionMonotonicity",
     "description": "Session reads never intentionally return below the caller watermark.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_regionsessionmonotonicity",
+    "propertyTest": "prop_regionsessionmonotonicity",
+    "adapterTest": "test_regionsessionmonotonicity_compliance",
+    "diagnostic": "diag_regionsessionmonotonicity_counter"
   },
   {
-    "code": "AEQ-INV-115",
+    "code": "AEQ-INV-REG004",
     "number": 115,
     "name": "RegionEpochIsolation",
     "description": "Wrong-epoch replicas and caches are never served as current.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_regionepochisolation",
+    "propertyTest": "prop_regionepochisolation",
+    "adapterTest": "test_regionepochisolation_compliance",
+    "diagnostic": "diag_regionepochisolation_counter"
   },
   {
-    "code": "AEQ-INV-116",
+    "code": "AEQ-INV-REG005",
     "number": 116,
     "name": "RegionFailureAuthoritySafety",
     "description": "Regional infrastructure failure cannot create a write timeline.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_regionfailureauthoritysafety",
+    "propertyTest": "prop_regionfailureauthoritysafety",
+    "adapterTest": "test_regionfailureauthoritysafety_compliance",
+    "diagnostic": "diag_regionfailureauthoritysafety_counter"
   },
   {
-    "code": "AEQ-INV-117",
+    "code": "AEQ-INV-REG006",
     "number": 117,
     "name": "RegionFallbackSafety",
     "description": "Fallback never silently weakens endpoint consistency.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_regionfallbacksafety",
+    "propertyTest": "prop_regionfallbacksafety",
+    "adapterTest": "test_regionfallbacksafety_compliance",
+    "diagnostic": "diag_regionfallbacksafety_counter"
   },
   {
-    "code": "AEQ-INV-118",
+    "code": "AEQ-INV-REG007",
     "number": 118,
     "name": "RegionArtifactIntegrity",
     "description": "Edge transport cannot change artifact authority or integrity.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_regionartifactintegrity",
+    "propertyTest": "prop_regionartifactintegrity",
+    "adapterTest": "test_regionartifactintegrity_compliance",
+    "diagnostic": "diag_regionartifactintegrity_counter"
   },
   {
-    "code": "AEQ-INV-119",
+    "code": "AEQ-INV-REG008",
     "number": 119,
     "name": "RegionResidencyCoverage",
     "description": "Tenant residency constrains every regional placement.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_regionresidencycoverage",
+    "propertyTest": "prop_regionresidencycoverage",
+    "adapterTest": "test_regionresidencycoverage_compliance",
+    "diagnostic": "diag_regionresidencycoverage_counter"
   },
   {
-    "code": "AEQ-INV-120",
+    "code": "AEQ-INV-REG009",
     "number": 120,
     "name": "RegionGovernanceCoverage",
     "description": "Governance completion includes every required regional copy.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_regiongovernancecoverage",
+    "propertyTest": "prop_regiongovernancecoverage",
+    "adapterTest": "test_regiongovernancecoverage_compliance",
+    "diagnostic": "diag_regiongovernancecoverage_counter"
   },
   {
-    "code": "AEQ-INV-121",
+    "code": "AEQ-INV-LOAD001",
     "number": 121,
     "name": "LoadBoundedQueues",
     "description": "Every in-memory work queue has an explicit configured bound.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_loadboundedqueues",
+    "propertyTest": "prop_loadboundedqueues",
+    "adapterTest": "test_loadboundedqueues_compliance",
+    "diagnostic": "diag_loadboundedqueues_counter"
   },
   {
-    "code": "AEQ-INV-122",
+    "code": "AEQ-INV-LOAD002",
     "number": 122,
     "name": "LoadPreMutationRejection",
     "description": "Overload rejection happens before authoritative mutation.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_loadpremutationrejection",
+    "propertyTest": "prop_loadpremutationrejection",
+    "adapterTest": "test_loadpremutationrejection_compliance",
+    "diagnostic": "diag_loadpremutationrejection_counter"
   },
   {
-    "code": "AEQ-INV-123",
+    "code": "AEQ-INV-LOAD003",
     "number": 123,
     "name": "LoadTenantFairness",
     "description": "Tenant fairness preserves globally reserved opportunity.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_loadtenantfairness",
+    "propertyTest": "prop_loadtenantfairness",
+    "adapterTest": "test_loadtenantfairness_compliance",
+    "diagnostic": "diag_loadtenantfairness_counter"
   },
   {
-    "code": "AEQ-INV-124",
+    "code": "AEQ-INV-LOAD004",
     "number": 124,
     "name": "LoadSlowClientBound",
     "description": "Slow live clients cannot consume unbounded memory.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_loadslowclientbound",
+    "propertyTest": "prop_loadslowclientbound",
+    "adapterTest": "test_loadslowclientbound_compliance",
+    "diagnostic": "diag_loadslowclientbound_counter"
   },
   {
-    "code": "AEQ-INV-125",
+    "code": "AEQ-INV-LOAD005",
     "number": 125,
     "name": "LoadPriorityStarvationSafety",
     "description": "Bulk and maintenance cannot permanently starve higher-value work.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_loadprioritystarvationsafety",
+    "propertyTest": "prop_loadprioritystarvationsafety",
+    "adapterTest": "test_loadprioritystarvationsafety_compliance",
+    "diagnostic": "diag_loadprioritystarvationsafety_counter"
   },
   {
-    "code": "AEQ-INV-126",
+    "code": "AEQ-INV-LOAD006",
     "number": 126,
     "name": "LoadRetryJitterSafety",
     "description": "Retry guidance retains client-side jitter and backoff.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_loadretryjittersafety",
+    "propertyTest": "prop_loadretryjittersafety",
+    "adapterTest": "test_loadretryjittersafety_compliance",
+    "diagnostic": "diag_loadretryjittersafety_counter"
   },
   {
-    "code": "AEQ-INV-127",
+    "code": "AEQ-INV-LOAD007",
     "number": 127,
     "name": "LoadDurableIntentSafety",
     "description": "Required durable work never exists only in an in-memory queue.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_loaddurableintentsafety",
+    "propertyTest": "prop_loaddurableintentsafety",
+    "adapterTest": "test_loaddurableintentsafety_compliance",
+    "diagnostic": "diag_loaddurableintentsafety_counter"
   },
   {
-    "code": "AEQ-INV-128",
+    "code": "AEQ-INV-LOAD008",
     "number": 128,
     "name": "LoadConsistencySafety",
     "description": "Overload never silently weakens consistency.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_loadconsistencysafety",
+    "propertyTest": "prop_loadconsistencysafety",
+    "adapterTest": "test_loadconsistencysafety_compliance",
+    "diagnostic": "diag_loadconsistencysafety_counter"
   },
   {
-    "code": "AEQ-INV-129",
+    "code": "AEQ-INV-LOAD009",
     "number": 129,
     "name": "LoadAdmissionOrdering",
     "description": "Limits are acquired before entering the protected resource domain.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_loadadmissionordering",
+    "propertyTest": "prop_loadadmissionordering",
+    "adapterTest": "test_loadadmissionordering_compliance",
+    "diagnostic": "diag_loadadmissionordering_counter"
   },
   {
-    "code": "AEQ-INV-130",
+    "code": "AEQ-INV-PERF001",
     "number": 130,
     "name": "PerformanceBoundedMemory",
     "description": "Every externally driven collection and queue has explicit item and byte bounds.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_performanceboundedmemory",
+    "propertyTest": "prop_performanceboundedmemory",
+    "adapterTest": "test_performanceboundedmemory_compliance",
+    "diagnostic": "diag_performanceboundedmemory_counter"
   },
   {
-    "code": "AEQ-INV-131",
+    "code": "AEQ-INV-PERF002",
     "number": 131,
     "name": "PerformanceStreamingLargeObjects",
     "description": "Large snapshots, blobs, and exports do not require full in-memory materialization.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_performancestreaminglargeobjects",
+    "propertyTest": "prop_performancestreaminglargeobjects",
+    "adapterTest": "test_performancestreaminglargeobjects_compliance",
+    "diagnostic": "diag_performancestreaminglargeobjects_counter"
   },
   {
-    "code": "AEQ-INV-132",
+    "code": "AEQ-INV-PERF003",
     "number": 132,
     "name": "PerformanceCpuIsolation",
     "description": "CPU-heavy work cannot run unbounded on an asynchronous I/O worker.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_performancecpuisolation",
+    "propertyTest": "prop_performancecpuisolation",
+    "adapterTest": "test_performancecpuisolation_compliance",
+    "diagnostic": "diag_performancecpuisolation_counter"
   },
   {
-    "code": "AEQ-INV-133",
+    "code": "AEQ-INV-PERF004",
     "number": 133,
     "name": "PerformanceCorrectnessPreservation",
     "description": "Performance changes preserve every semantic and durability guarantee.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_performancecorrectnesspreservation",
+    "propertyTest": "prop_performancecorrectnesspreservation",
+    "adapterTest": "test_performancecorrectnesspreservation_compliance",
+    "diagnostic": "diag_performancecorrectnesspreservation_counter"
   },
   {
-    "code": "AEQ-INV-134",
+    "code": "AEQ-INV-PERF005",
     "number": 134,
     "name": "PerformanceImmutableHotState",
     "description": "Hot registries and configuration use immutable versioned snapshots.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_performanceimmutablehotstate",
+    "propertyTest": "prop_performanceimmutablehotstate",
+    "adapterTest": "test_performanceimmutablehotstate_compliance",
+    "diagnostic": "diag_performanceimmutablehotstate_counter"
   },
   {
-    "code": "AEQ-INV-135",
+    "code": "AEQ-INV-PERF006",
     "number": 135,
     "name": "PerformanceReproducibility",
     "description": "Accepted optimization evidence is bound to a reproducible workload and measured phase.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_performancereproducibility",
+    "propertyTest": "prop_performancereproducibility",
+    "adapterTest": "test_performancereproducibility_compliance",
+    "diagnostic": "diag_performancereproducibility_counter"
   },
   {
-    "code": "AEQ-INV-136",
+    "code": "AEQ-INV-PERF007",
     "number": 136,
     "name": "PerformancePagedUiState",
     "description": "Reactive UI state remains a bounded query-derived page rather than a database mirror.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_performancepageduistate",
+    "propertyTest": "prop_performancepageduistate",
+    "adapterTest": "test_performancepageduistate_compliance",
+    "diagnostic": "diag_performancepageduistate_counter"
   },
   {
-    "code": "AEQ-INV-137",
+    "code": "AEQ-INV-PERF008",
     "number": 137,
     "name": "PerformanceBlobReferences",
     "description": "Large binary domain content uses bounded streaming blob references.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_performanceblobreferences",
+    "propertyTest": "prop_performanceblobreferences",
+    "adapterTest": "test_performanceblobreferences_compliance",
+    "diagnostic": "diag_performanceblobreferences_counter"
   },
   {
-    "code": "AEQ-INV-138",
+    "code": "AEQ-INV-PERF009",
     "number": 138,
     "name": "PerformanceEarlyAdmission",
     "description": "Admission and frame limits reject work before expensive allocation or execution.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_performanceearlyadmission",
+    "propertyTest": "prop_performanceearlyadmission",
+    "adapterTest": "test_performanceearlyadmission_compliance",
+    "diagnostic": "diag_performanceearlyadmission_counter"
   },
   {
-    "code": "AEQ-INV-139",
+    "code": "AEQ-INV-CLIENT001",
     "number": 139,
     "name": "ClientIntentPreservation",
     "description": "Resource pressure cannot silently discard unsynchronized durable user intent.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_clientintentpreservation",
+    "propertyTest": "prop_clientintentpreservation",
+    "adapterTest": "test_clientintentpreservation_compliance",
+    "diagnostic": "diag_clientintentpreservation_counter"
   },
   {
-    "code": "AEQ-INV-140",
+    "code": "AEQ-INV-CLIENT002",
     "number": 140,
     "name": "ClientCursorDurability",
     "description": "Client cursors advance only after durable local application.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_clientcursordurability",
+    "propertyTest": "prop_clientcursordurability",
+    "adapterTest": "test_clientcursordurability_compliance",
+    "diagnostic": "diag_clientcursordurability_counter"
   },
   {
-    "code": "AEQ-INV-141",
+    "code": "AEQ-INV-CLIENT003",
     "number": 141,
     "name": "ClientRequiredDirective",
     "description": "Required security/governance directives are never silently ignored.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_clientrequireddirective",
+    "propertyTest": "prop_clientrequireddirective",
+    "adapterTest": "test_clientrequireddirective_compliance",
+    "diagnostic": "diag_clientrequireddirective_counter"
   },
   {
-    "code": "AEQ-INV-142",
+    "code": "AEQ-INV-CLIENT004",
     "number": 142,
     "name": "ClientBoundedLargeObject",
     "description": "Large bootstrap and blob work stays memory-bounded on supported client profiles.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_clientboundedlargeobject",
+    "propertyTest": "prop_clientboundedlargeobject",
+    "adapterTest": "test_clientboundedlargeobject_compliance",
+    "diagnostic": "diag_clientboundedlargeobject_counter"
   },
   {
-    "code": "AEQ-INV-143",
+    "code": "AEQ-INV-CLIENT005",
     "number": 143,
     "name": "ClientCheckpointRecovery",
     "description": "Every background unit leaves restart-recoverable durable state.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_clientcheckpointrecovery",
+    "propertyTest": "prop_clientcheckpointrecovery",
+    "adapterTest": "test_clientcheckpointrecovery_compliance",
+    "diagnostic": "diag_clientcheckpointrecovery_counter"
   },
   {
-    "code": "AEQ-INV-144",
+    "code": "AEQ-INV-CLIENT006",
     "number": 144,
     "name": "ClientPendingBaseEviction",
     "description": "Eviction cannot remove base state pinned by unresolved pending intent.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_clientpendingbaseeviction",
+    "propertyTest": "prop_clientpendingbaseeviction",
+    "adapterTest": "test_clientpendingbaseeviction_compliance",
+    "diagnostic": "diag_clientpendingbaseeviction_counter"
   },
   {
-    "code": "AEQ-INV-145",
+    "code": "AEQ-INV-CLIENT007",
     "number": 145,
     "name": "ClientLocalCommitAtomicity",
     "description": "Local-first success requires atomic domain mutation and outbox commit.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_clientlocalcommitatomicity",
+    "propertyTest": "prop_clientlocalcommitatomicity",
+    "adapterTest": "test_clientlocalcommitatomicity_compliance",
+    "diagnostic": "diag_clientlocalcommitatomicity_counter"
   },
   {
-    "code": "AEQ-INV-146",
+    "code": "AEQ-INV-CLIENT008",
     "number": 146,
     "name": "ClientSemanticParity",
     "description": "Resource profiles change limits and timing, never consistency semantics.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_clientsemanticparity",
+    "propertyTest": "prop_clientsemanticparity",
+    "adapterTest": "test_clientsemanticparity_compliance",
+    "diagnostic": "diag_clientsemanticparity_counter"
   },
   {
-    "code": "AEQ-INV-147",
+    "code": "AEQ-INV-CLIENT009",
     "number": 147,
     "name": "ClientTelemetryPrivacy",
     "description": "Server-visible resource capability is coarse and never authorization evidence.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_clienttelemetryprivacy",
+    "propertyTest": "prop_clienttelemetryprivacy",
+    "adapterTest": "test_clienttelemetryprivacy_compliance",
+    "diagnostic": "diag_clienttelemetryprivacy_counter"
   },
   {
-    "code": "AEQ-INV-148",
+    "code": "AEQ-INV-COMP001",
     "number": 148,
     "name": "CompatExplicitVersionContext",
     "description": "Messages are decoded only with explicit protocol, kind, and payload-version context.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_compatexplicitversioncontext",
+    "propertyTest": "prop_compatexplicitversioncontext",
+    "adapterTest": "test_compatexplicitversioncontext_compliance",
+    "diagnostic": "diag_compatexplicitversioncontext_counter"
   },
   {
-    "code": "AEQ-INV-149",
+    "code": "AEQ-INV-COMP002",
     "number": 149,
     "name": "CompatRequiredCapabilitySafety",
     "description": "Required safety or semantic capabilities never silently downgrade.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_compatrequiredcapabilitysafety",
+    "propertyTest": "prop_compatrequiredcapabilitysafety",
+    "adapterTest": "test_compatrequiredcapabilitysafety_compliance",
+    "diagnostic": "diag_compatrequiredcapabilitysafety_counter"
   },
   {
-    "code": "AEQ-INV-150",
+    "code": "AEQ-INV-COMP003",
     "number": 150,
     "name": "CompatPossiblySentImmutability",
     "description": "Possibly-sent operations retain immutable schema and payload semantics.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_compatpossiblysentimmutability",
+    "propertyTest": "prop_compatpossiblysentimmutability",
+    "adapterTest": "test_compatpossiblysentimmutability_compliance",
+    "diagnostic": "diag_compatpossiblysentimmutability_counter"
   },
   {
-    "code": "AEQ-INV-151",
+    "code": "AEQ-INV-COMP004",
     "number": 151,
     "name": "CompatStableIdReservation",
     "description": "Removed protocol and capability IDs are permanently reserved.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_compatstableidreservation",
+    "propertyTest": "prop_compatstableidreservation",
+    "adapterTest": "test_compatstableidreservation_compliance",
+    "diagnostic": "diag_compatstableidreservation_counter"
   },
   {
-    "code": "AEQ-INV-152",
+    "code": "AEQ-INV-COMP005",
     "number": 152,
     "name": "CompatFleetActivationSafety",
     "description": "Fleet capabilities are complete before a new required feature activates.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_compatfleetactivationsafety",
+    "propertyTest": "prop_compatfleetactivationsafety",
+    "adapterTest": "test_compatfleetactivationsafety_compliance",
+    "diagnostic": "diag_compatfleetactivationsafety_counter"
   },
   {
-    "code": "AEQ-INV-153",
+    "code": "AEQ-INV-COMP006",
     "number": 153,
     "name": "CompatUpgradeIntentPreservation",
     "description": "Upgrade-required state preserves durable local user intent.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_compatupgradeintentpreservation",
+    "propertyTest": "prop_compatupgradeintentpreservation",
+    "adapterTest": "test_compatupgradeintentpreservation_compliance",
+    "diagnostic": "diag_compatupgradeintentpreservation_counter"
   },
   {
-    "code": "AEQ-INV-154",
+    "code": "AEQ-INV-COMP007",
     "number": 154,
     "name": "CompatRetryHorizon",
     "description": "Operation schema support covers the retry horizon or yields explicit recovery.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_compatretryhorizon",
+    "propertyTest": "prop_compatretryhorizon",
+    "adapterTest": "test_compatretryhorizon_compliance",
+    "diagnostic": "diag_compatretryhorizon_counter"
   },
   {
-    "code": "AEQ-INV-155",
+    "code": "AEQ-INV-COMP008",
     "number": 155,
     "name": "CompatAuthorityEpochIndependence",
     "description": "Protocol changes remain independent from authority epoch changes.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_compatauthorityepochindependence",
+    "propertyTest": "prop_compatauthorityepochindependence",
+    "adapterTest": "test_compatauthorityepochindependence_compliance",
+    "diagnostic": "diag_compatauthorityepochindependence_counter"
   },
   {
-    "code": "AEQ-INV-156",
+    "code": "AEQ-INV-COMP009",
     "number": 156,
     "name": "CompatPolicyAuditability",
     "description": "Compatibility policy is versioned, auditable, and fail-closed.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_compatpolicyauditability",
+    "propertyTest": "prop_compatpolicyauditability",
+    "adapterTest": "test_compatpolicyauditability_compliance",
+    "diagnostic": "diag_compatpolicyauditability_counter"
   },
   {
-    "code": "AEQ-INV-157",
+    "code": "AEQ-INV-META001",
     "number": 157,
     "name": "MetadataStoreSchemaDeclaration",
     "description": "Every durable store declares one supported internal metadata schema before operation.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_metadatastoreschemadeclaration",
+    "propertyTest": "prop_metadatastoreschemadeclaration",
+    "adapterTest": "test_metadatastoreschemadeclaration_compliance",
+    "diagnostic": "diag_metadatastoreschemadeclaration_counter"
   },
   {
-    "code": "AEQ-INV-158",
+    "code": "AEQ-INV-META002",
     "number": 158,
     "name": "MetadataLedgerOperationIdentity",
     "description": "Operation ledger identity is unique and semantic payload drift is rejected.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_metadataledgeroperationidentity",
+    "propertyTest": "prop_metadataledgeroperationidentity",
+    "adapterTest": "test_metadataledgeroperationidentity_compliance",
+    "diagnostic": "diag_metadataledgeroperationidentity_counter"
   },
   {
-    "code": "AEQ-INV-159",
+    "code": "AEQ-INV-META003",
     "number": 159,
     "name": "MetadataClientCursorAtomicity",
     "description": "Authoritative client apply and cursor advancement share one local transaction.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_metadataclientcursoratomicity",
+    "propertyTest": "prop_metadataclientcursoratomicity",
+    "adapterTest": "test_metadataclientcursoratomicity_compliance",
+    "diagnostic": "diag_metadataclientcursoratomicity_counter"
   },
   {
-    "code": "AEQ-INV-160",
+    "code": "AEQ-INV-META004",
     "number": 160,
     "name": "MetadataAuthoritativeAtomicity",
     "description": "Required authority metadata commits atomically with its business mutation.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_metadataauthoritativeatomicity",
+    "propertyTest": "prop_metadataauthoritativeatomicity",
+    "adapterTest": "test_metadataauthoritativeatomicity_compliance",
+    "diagnostic": "diag_metadataauthoritativeatomicity_counter"
   },
   {
-    "code": "AEQ-INV-161",
+    "code": "AEQ-INV-META005",
     "number": 161,
     "name": "MetadataSnapshotPublicationSafety",
     "description": "Published snapshots contain only durable verified chunks from one boundary.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_metadatasnapshotpublicationsafety",
+    "propertyTest": "prop_metadatasnapshotpublicationsafety",
+    "adapterTest": "test_metadatasnapshotpublicationsafety_compliance",
+    "diagnostic": "diag_metadatasnapshotpublicationsafety_counter"
   },
   {
-    "code": "AEQ-INV-162",
+    "code": "AEQ-INV-META006",
     "number": 162,
     "name": "MetadataAdapterSemanticEquivalence",
     "description": "Physical adapters preserve logical metadata semantics.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_metadataadaptersemanticequivalence",
+    "propertyTest": "prop_metadataadaptersemanticequivalence",
+    "adapterTest": "test_metadataadaptersemanticequivalence_compliance",
+    "diagnostic": "diag_metadataadaptersemanticequivalence_counter"
   },
   {
-    "code": "AEQ-INV-163",
+    "code": "AEQ-INV-META007",
     "number": 163,
     "name": "MetadataStaleFenceRejection",
     "description": "Stale fencing tokens cannot update durable metadata state.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_metadatastalefencerejection",
+    "propertyTest": "prop_metadatastalefencerejection",
+    "adapterTest": "test_metadatastalefencerejection_compliance",
+    "diagnostic": "diag_metadatastalefencerejection_counter"
   },
   {
-    "code": "AEQ-INV-164",
+    "code": "AEQ-INV-META008",
     "number": 164,
     "name": "MetadataMigrationIntentPreservation",
     "description": "Internal migrations preserve pending intent or leave no partial migration.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_metadatamigrationintentpreservation",
+    "propertyTest": "prop_metadatamigrationintentpreservation",
+    "adapterTest": "test_metadatamigrationintentpreservation_compliance",
+    "diagnostic": "diag_metadatamigrationintentpreservation_counter"
   },
   {
-    "code": "AEQ-INV-165",
+    "code": "AEQ-INV-META009",
     "number": 165,
     "name": "MetadataSecretKeyExclusion",
     "description": "Ordinary metadata records never contain private key material.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_metadatasecretkeyexclusion",
+    "propertyTest": "prop_metadatasecretkeyexclusion",
+    "adapterTest": "test_metadatasecretkeyexclusion_compliance",
+    "diagnostic": "diag_metadatasecretkeyexclusion_counter"
   },
   {
-    "code": "AEQ-INV-166",
+    "code": "AEQ-INV-JOB001",
     "number": 166,
     "name": "JobDurableBeforeExecution",
     "description": "Required asynchronous work is durable before execution can be depended upon.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_jobdurablebeforeexecution",
+    "propertyTest": "prop_jobdurablebeforeexecution",
+    "adapterTest": "test_jobdurablebeforeexecution_compliance",
+    "diagnostic": "diag_jobdurablebeforeexecution_counter"
   },
   {
-    "code": "AEQ-INV-167",
+    "code": "AEQ-INV-JOB002",
     "number": 167,
     "name": "JobCurrentFenceOnly",
     "description": "Only the current fence holder may checkpoint or terminally transition a job.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_jobcurrentfenceonly",
+    "propertyTest": "prop_jobcurrentfenceonly",
+    "adapterTest": "test_jobcurrentfenceonly_compliance",
+    "diagnostic": "diag_jobcurrentfenceonly_counter"
   },
   {
-    "code": "AEQ-INV-168",
+    "code": "AEQ-INV-JOB003",
     "number": 168,
     "name": "JobCommittedSideEffectIntent",
     "description": "Domain-side external effects require a committed immutable intent.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_jobcommittedsideeffectintent",
+    "propertyTest": "prop_jobcommittedsideeffectintent",
+    "adapterTest": "test_jobcommittedsideeffectintent_compliance",
+    "diagnostic": "diag_jobcommittedsideeffectintent_counter"
   },
   {
-    "code": "AEQ-INV-169",
+    "code": "AEQ-INV-JOB004",
     "number": 169,
     "name": "JobAuthoritativeResultOperation",
     "description": "Workers submit business mutations through authoritative domain handlers.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_jobauthoritativeresultoperation",
+    "propertyTest": "prop_jobauthoritativeresultoperation",
+    "adapterTest": "test_jobauthoritativeresultoperation_compliance",
+    "diagnostic": "diag_jobauthoritativeresultoperation_counter"
   },
   {
-    "code": "AEQ-INV-170",
+    "code": "AEQ-INV-JOB005",
     "number": 170,
     "name": "JobExplicitAmbiguityRecovery",
     "description": "Ambiguous provider outcomes follow an explicit recovery policy.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_jobexplicitambiguityrecovery",
+    "propertyTest": "prop_jobexplicitambiguityrecovery",
+    "adapterTest": "test_jobexplicitambiguityrecovery_compliance",
+    "diagnostic": "diag_jobexplicitambiguityrecovery_counter"
   },
   {
-    "code": "AEQ-INV-171",
+    "code": "AEQ-INV-JOB006",
     "number": 171,
     "name": "JobDurableState",
     "description": "Required job and workflow state is never process-memory-only.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_jobdurablestate",
+    "propertyTest": "prop_jobdurablestate",
+    "adapterTest": "test_jobdurablestate_compliance",
+    "diagnostic": "diag_jobdurablestate_counter"
   },
   {
-    "code": "AEQ-INV-172",
+    "code": "AEQ-INV-JOB007",
     "number": 172,
     "name": "JobStaleWorkerRejection",
     "description": "Expired stale workers cannot overwrite a newer claim.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_jobstaleworkerrejection",
+    "propertyTest": "prop_jobstaleworkerrejection",
+    "adapterTest": "test_jobstaleworkerrejection_compliance",
+    "diagnostic": "diag_jobstaleworkerrejection_counter"
   },
   {
-    "code": "AEQ-INV-173",
+    "code": "AEQ-INV-JOB008",
     "number": 173,
     "name": "JobBoundedCheckpoint",
     "description": "Long-running jobs checkpoint bounded progress.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_jobboundedcheckpoint",
+    "propertyTest": "prop_jobboundedcheckpoint",
+    "adapterTest": "test_jobboundedcheckpoint_compliance",
+    "diagnostic": "diag_jobboundedcheckpoint_counter"
   },
   {
-    "code": "AEQ-INV-174",
+    "code": "AEQ-INV-JOB009",
     "number": 174,
     "name": "JobBoundedRetry",
     "description": "Retry scheduling is backed off and cannot hot-loop.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_jobboundedretry",
+    "propertyTest": "prop_jobboundedretry",
+    "adapterTest": "test_jobboundedretry_compliance",
+    "diagnostic": "diag_jobboundedretry_counter"
   },
   {
-    "code": "AEQ-INV-175",
+    "code": "AEQ-INV-ADMIN001",
     "number": 175,
     "name": "AdminNoDomainBypass",
     "description": "Admin mutations cannot bypass the responsible correctness service.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_adminnodomainbypass",
+    "propertyTest": "prop_adminnodomainbypass",
+    "adapterTest": "test_adminnodomainbypass_compliance",
+    "diagnostic": "diag_adminnodomainbypass_counter"
   },
   {
-    "code": "AEQ-INV-176",
+    "code": "AEQ-INV-ADMIN002",
     "number": 176,
     "name": "AdminDurableAttribution",
     "description": "High-risk admin mutations have authenticated durable attribution.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_admindurableattribution",
+    "propertyTest": "prop_admindurableattribution",
+    "adapterTest": "test_admindurableattribution_compliance",
+    "diagnostic": "diag_admindurableattribution_counter"
   },
   {
-    "code": "AEQ-INV-177",
+    "code": "AEQ-INV-ADMIN003",
     "number": 177,
     "name": "AdminPayloadImmutability",
     "description": "An admin idempotency identity cannot change its action payload.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_adminpayloadimmutability",
+    "propertyTest": "prop_adminpayloadimmutability",
+    "adapterTest": "test_adminpayloadimmutability_compliance",
+    "diagnostic": "diag_adminpayloadimmutability_counter"
   },
   {
-    "code": "AEQ-INV-178",
+    "code": "AEQ-INV-ADMIN004",
     "number": 178,
     "name": "AdminReviewedPlanBinding",
     "description": "Destructive execution binds the exact reviewed non-stale plan.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_adminreviewedplanbinding",
+    "propertyTest": "prop_adminreviewedplanbinding",
+    "adapterTest": "test_adminreviewedplanbinding_compliance",
+    "diagnostic": "diag_adminreviewedplanbinding_counter"
   },
   {
-    "code": "AEQ-INV-179",
+    "code": "AEQ-INV-ADMIN005",
     "number": 179,
     "name": "AdminServerAuthorization",
     "description": "Admin authorization is evaluated by the server-side core.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_adminserverauthorization",
+    "propertyTest": "prop_adminserverauthorization",
+    "adapterTest": "test_adminserverauthorization_compliance",
+    "diagnostic": "diag_adminserverauthorization_counter"
   },
   {
-    "code": "AEQ-INV-180",
+    "code": "AEQ-INV-ADMIN006",
     "number": 180,
     "name": "AdminPrivateKeyExclusion",
     "description": "Admin responses never expose private cryptographic key material.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_adminprivatekeyexclusion",
+    "propertyTest": "prop_adminprivatekeyexclusion",
+    "adapterTest": "test_adminprivatekeyexclusion_compliance",
+    "diagnostic": "diag_adminprivatekeyexclusion_counter"
   },
   {
-    "code": "AEQ-INV-181",
+    "code": "AEQ-INV-ADMIN007",
     "number": 181,
     "name": "AdminOverrideSeparation",
     "description": "Force operations remain distinct and more strongly guarded.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_adminoverrideseparation",
+    "propertyTest": "prop_adminoverrideseparation",
+    "adapterTest": "test_adminoverrideseparation_compliance",
+    "diagnostic": "diag_adminoverrideseparation_counter"
   },
   {
-    "code": "AEQ-INV-182",
+    "code": "AEQ-INV-ADMIN008",
     "number": 182,
     "name": "AdminDataPlaneIndependence",
     "description": "Data-plane correctness does not depend on control-plane availability.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_admindataplaneindependence",
+    "propertyTest": "prop_admindataplaneindependence",
+    "adapterTest": "test_admindataplaneindependence_compliance",
+    "diagnostic": "diag_admindataplaneindependence_counter"
   },
   {
-    "code": "AEQ-INV-183",
+    "code": "AEQ-INV-ADMIN009",
     "number": 183,
     "name": "AdminVerifiedCompletion",
     "description": "High-risk completion requires verified postconditions.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_adminverifiedcompletion",
+    "propertyTest": "prop_adminverifiedcompletion",
+    "adapterTest": "test_adminverifiedcompletion_compliance",
+    "diagnostic": "diag_adminverifiedcompletion_counter"
   },
   {
-    "code": "AEQ-INV-184",
+    "code": "AEQ-INV-DIAG001",
     "number": 184,
     "name": "DiagnosticNonAuthoritative",
     "description": "Diagnostic evidence never becomes authoritative business state.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_diagnosticnonauthoritative",
+    "propertyTest": "prop_diagnosticnonauthoritative",
+    "adapterTest": "test_diagnosticnonauthoritative_compliance",
+    "diagnostic": "diag_diagnosticnonauthoritative_counter"
   },
   {
-    "code": "AEQ-INV-185",
+    "code": "AEQ-INV-DIAG002",
     "number": 185,
     "name": "DiagnosticSecretExclusion",
     "description": "Ordinary bundles exclude secret material by construction.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_diagnosticsecretexclusion",
+    "propertyTest": "prop_diagnosticsecretexclusion",
+    "adapterTest": "test_diagnosticsecretexclusion_compliance",
+    "diagnostic": "diag_diagnosticsecretexclusion_counter"
   },
   {
-    "code": "AEQ-INV-186",
+    "code": "AEQ-INV-DIAG003",
     "number": 186,
     "name": "DiagnosticManifestCompleteness",
     "description": "Every bundle declares schema, scope, completeness, and content digest.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_diagnosticmanifestcompleteness",
+    "propertyTest": "prop_diagnosticmanifestcompleteness",
+    "adapterTest": "test_diagnosticmanifestcompleteness_compliance",
+    "diagnostic": "diag_diagnosticmanifestcompleteness_counter"
   },
   {
-    "code": "AEQ-INV-187",
+    "code": "AEQ-INV-DIAG004",
     "number": 187,
     "name": "DiagnosticReplaySideEffectIsolation",
     "description": "Reproduction never performs real external side effects.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_diagnosticreplaysideeffectisolation",
+    "propertyTest": "prop_diagnosticreplaysideeffectisolation",
+    "adapterTest": "test_diagnosticreplaysideeffectisolation_compliance",
+    "diagnostic": "diag_diagnosticreplaysideeffectisolation_counter"
   },
   {
-    "code": "AEQ-INV-188",
+    "code": "AEQ-INV-DIAG005",
     "number": 188,
     "name": "DiagnosticCollectionBounds",
     "description": "Collection has explicit size, time, file, and record bounds.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_diagnosticcollectionbounds",
+    "propertyTest": "prop_diagnosticcollectionbounds",
+    "adapterTest": "test_diagnosticcollectionbounds_compliance",
+    "diagnostic": "diag_diagnosticcollectionbounds_counter"
   },
   {
-    "code": "AEQ-INV-189",
+    "code": "AEQ-INV-DIAG006",
     "number": 189,
     "name": "DiagnosticEvidenceConfidence",
     "description": "Explanations preserve evidence-source confidence.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_diagnosticevidenceconfidence",
+    "propertyTest": "prop_diagnosticevidenceconfidence",
+    "adapterTest": "test_diagnosticevidenceconfidence_compliance",
+    "diagnostic": "diag_diagnosticevidenceconfidence_counter"
   },
   {
-    "code": "AEQ-INV-190",
+    "code": "AEQ-INV-DIAG007",
     "number": 190,
     "name": "DiagnosticPrePublicationSanitization",
     "description": "Redaction and governance precede artifact publication.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_diagnosticprepublicationsanitization",
+    "propertyTest": "prop_diagnosticprepublicationsanitization",
+    "adapterTest": "test_diagnosticprepublicationsanitization_compliance",
+    "diagnostic": "diag_diagnosticprepublicationsanitization_counter"
   },
   {
-    "code": "AEQ-INV-191",
+    "code": "AEQ-INV-DIAG008",
     "number": 191,
     "name": "DiagnosticVerifiedBundle",
     "description": "Verified bundles passed required schema, hash, and signature checks.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_diagnosticverifiedbundle",
+    "propertyTest": "prop_diagnosticverifiedbundle",
+    "adapterTest": "test_diagnosticverifiedbundle_compliance",
+    "diagnostic": "diag_diagnosticverifiedbundle_counter"
   },
   {
-    "code": "AEQ-INV-192",
+    "code": "AEQ-INV-DIAG009",
     "number": 192,
     "name": "DiagnosticReplayProductionIsolation",
     "description": "Replay cannot mutate production authority or client state.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_diagnosticreplayproductionisolation",
+    "propertyTest": "prop_diagnosticreplayproductionisolation",
+    "adapterTest": "test_diagnosticreplayproductionisolation_compliance",
+    "diagnostic": "diag_diagnosticreplayproductionisolation_counter"
   },
   {
-    "code": "AEQ-INV-193",
+    "code": "AEQ-INV-LEG001",
     "number": 193,
     "name": "LegacySingleWriteOwner",
     "description": "Every aggregate has one effective authoritative writer.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_legacysinglewriteowner",
+    "propertyTest": "prop_legacysinglewriteowner",
+    "adapterTest": "test_legacysinglewriteowner_compliance",
+    "diagnostic": "diag_legacysinglewriteowner_counter"
   },
   {
-    "code": "AEQ-INV-194",
+    "code": "AEQ-INV-LEG002",
     "number": 194,
     "name": "LegacyCursorAfterDurability",
     "description": "CDC cursors advance only with a durable canonical bridge result.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_legacycursorafterdurability",
+    "propertyTest": "prop_legacycursorafterdurability",
+    "adapterTest": "test_legacycursorafterdurability_compliance",
+    "diagnostic": "diag_legacycursorafterdurability_counter"
   },
   {
-    "code": "AEQ-INV-195",
+    "code": "AEQ-INV-LEG003",
     "number": 195,
     "name": "LegacyBridgeIdempotency",
     "description": "Duplicate legacy changes produce one canonical effect.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_legacybridgeidempotency",
+    "propertyTest": "prop_legacybridgeidempotency",
+    "adapterTest": "test_legacybridgeidempotency_compliance",
+    "diagnostic": "diag_legacybridgeidempotency_counter"
   },
   {
-    "code": "AEQ-INV-196",
+    "code": "AEQ-INV-LEG004",
     "number": 196,
     "name": "LegacyPostCutoverFence",
     "description": "Direct legacy writes are fenced after Aequora cutover.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_legacypostcutoverfence",
+    "propertyTest": "prop_legacypostcutoverfence",
+    "adapterTest": "test_legacypostcutoverfence_compliance",
+    "diagnostic": "diag_legacypostcutoverfence_counter"
   },
   {
-    "code": "AEQ-INV-197",
+    "code": "AEQ-INV-LEG005",
     "number": 197,
     "name": "LegacyTypedFacade",
     "description": "Legacy APIs enter authority through typed domain operations.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_legacytypedfacade",
+    "propertyTest": "prop_legacytypedfacade",
+    "adapterTest": "test_legacytypedfacade_compliance",
+    "diagnostic": "diag_legacytypedfacade_counter"
   },
   {
-    "code": "AEQ-INV-198",
+    "code": "AEQ-INV-LEG006",
     "number": 198,
     "name": "LegacyMappingFailClosed",
     "description": "Unknown legacy business states never silently become valid canonical states.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_legacymappingfailclosed",
+    "propertyTest": "prop_legacymappingfailclosed",
+    "adapterTest": "test_legacymappingfailclosed_compliance",
+    "diagnostic": "diag_legacymappingfailclosed_counter"
   },
   {
-    "code": "AEQ-INV-199",
+    "code": "AEQ-INV-LEG007",
     "number": 199,
     "name": "LegacyShadowIsolation",
     "description": "Shadow execution cannot commit or perform real external effects.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_legacyshadowisolation",
+    "propertyTest": "prop_legacyshadowisolation",
+    "adapterTest": "test_legacyshadowisolation_compliance",
+    "diagnostic": "diag_legacyshadowisolation_counter"
   },
   {
-    "code": "AEQ-INV-200",
+    "code": "AEQ-INV-LEG008",
     "number": 200,
     "name": "LegacyGovernanceCoverage",
     "description": "Governance covers legacy copies until formal retirement.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_legacygovernancecoverage",
+    "propertyTest": "prop_legacygovernancecoverage",
+    "adapterTest": "test_legacygovernancecoverage_compliance",
+    "diagnostic": "diag_legacygovernancecoverage_counter"
   },
   {
-    "code": "AEQ-INV-201",
+    "code": "AEQ-INV-LEG009",
     "number": 201,
     "name": "LegacyVerifiedCutover",
     "description": "Cutover completion requires fencing, final-boundary apply, and verification.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_legacyverifiedcutover",
+    "propertyTest": "prop_legacyverifiedcutover",
+    "adapterTest": "test_legacyverifiedcutover_compliance",
+    "diagnostic": "diag_legacyverifiedcutover_counter"
   },
   {
-    "code": "AEQ-INV-202",
+    "code": "AEQ-INV-SEC001",
     "number": 202,
     "name": "SecurityServerValidatedClaims",
     "description": "Client claims are never accepted as authorization evidence without server validation.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_securityservervalidatedclaims",
+    "propertyTest": "prop_securityservervalidatedclaims",
+    "adapterTest": "test_securityservervalidatedclaims_compliance",
+    "diagnostic": "diag_securityservervalidatedclaims_counter"
   },
   {
-    "code": "AEQ-INV-203",
+    "code": "AEQ-INV-SEC002",
     "number": 203,
     "name": "SecurityPayloadImmutability",
     "description": "One operation identity cannot acquire different authoritative semantics.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_securitypayloadimmutability",
+    "propertyTest": "prop_securitypayloadimmutability",
+    "adapterTest": "test_securitypayloadimmutability_compliance",
+    "diagnostic": "diag_securitypayloadimmutability_counter"
   },
   {
-    "code": "AEQ-INV-204",
+    "code": "AEQ-INV-SEC003",
     "number": 204,
     "name": "SecurityCapabilityFailClosed",
     "description": "Required security capabilities cannot be silently downgraded.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_securitycapabilityfailclosed",
+    "propertyTest": "prop_securitycapabilityfailclosed",
+    "adapterTest": "test_securitycapabilityfailclosed_compliance",
+    "diagnostic": "diag_securitycapabilityfailclosed_counter"
   },
   {
-    "code": "AEQ-INV-205",
+    "code": "AEQ-INV-SEC004",
     "number": 205,
     "name": "SecurityExternalInputBounds",
     "description": "Every external input has explicit size and complexity bounds.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_securityexternalinputbounds",
+    "propertyTest": "prop_securityexternalinputbounds",
+    "adapterTest": "test_securityexternalinputbounds_compliance",
+    "diagnostic": "diag_securityexternalinputbounds_counter"
   },
   {
-    "code": "AEQ-INV-206",
+    "code": "AEQ-INV-SEC005",
     "number": 206,
     "name": "SecurityTenantIsolation",
     "description": "Known identifiers cannot bypass tenant isolation.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_securitytenantisolation",
+    "propertyTest": "prop_securitytenantisolation",
+    "adapterTest": "test_securitytenantisolation_compliance",
+    "diagnostic": "diag_securitytenantisolation_counter"
   },
   {
-    "code": "AEQ-INV-207",
+    "code": "AEQ-INV-SEC006",
     "number": 207,
     "name": "SecuritySecretExclusion",
     "description": "Private keys and authentication secrets stay out of ordinary output.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_securitysecretexclusion",
+    "propertyTest": "prop_securitysecretexclusion",
+    "adapterTest": "test_securitysecretexclusion_compliance",
+    "diagnostic": "diag_securitysecretexclusion_counter"
   },
   {
-    "code": "AEQ-INV-208",
+    "code": "AEQ-INV-SEC007",
     "number": 208,
     "name": "SecurityAuthorityRollback",
     "description": "A stale authority epoch cannot silently resume trusted synchronization.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_securityauthorityrollback",
+    "propertyTest": "prop_securityauthorityrollback",
+    "adapterTest": "test_securityauthorityrollback_compliance",
+    "diagnostic": "diag_securityauthorityrollback_counter"
   },
   {
-    "code": "AEQ-INV-209",
+    "code": "AEQ-INV-SEC008",
     "number": 209,
     "name": "SecuritySideEffectSafety",
     "description": "Irreversible side effects use idempotency and reconciliation.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_securitysideeffectsafety",
+    "propertyTest": "prop_securitysideeffectsafety",
+    "adapterTest": "test_securitysideeffectsafety_compliance",
+    "diagnostic": "diag_securitysideeffectsafety_counter"
   },
   {
-    "code": "AEQ-INV-210",
+    "code": "AEQ-INV-SEC009",
     "number": 210,
     "name": "SecurityAdminOverride",
     "description": "Administrative overrides are more strongly authorized and audited.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Causality, Lineage & Provenance",
+    "modelAssertion": "check_securityadminoverride",
+    "propertyTest": "prop_securityadminoverride",
+    "adapterTest": "test_securityadminoverride_compliance",
+    "diagnostic": "diag_securityadminoverride_counter"
   },
   {
-    "code": "AEQ-INV-211",
+    "code": "AEQ-INV-SEC010",
     "number": 211,
     "name": "SecurityIntegrationDistrust",
     "description": "Every integration boundary treats its inputs as untrusted.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_securityintegrationdistrust",
+    "propertyTest": "prop_securityintegrationdistrust",
+    "adapterTest": "test_securityintegrationdistrust_compliance",
+    "diagnostic": "diag_securityintegrationdistrust_counter"
   },
   {
-    "code": "AEQ-INV-212",
+    "code": "AEQ-INV-FEED001",
     "number": 212,
     "name": "FeedIndependentCursor",
     "description": "Every durable consumer owns an independent epoch-bound cursor.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_feedindependentcursor",
+    "propertyTest": "prop_feedindependentcursor",
+    "adapterTest": "test_feedindependentcursor_compliance",
+    "diagnostic": "diag_feedindependentcursor_counter"
   },
   {
-    "code": "AEQ-INV-213",
+    "code": "AEQ-INV-FEED002",
     "number": 213,
     "name": "FeedDurableEffectBeforeCursor",
     "description": "Consumer cursors advance only after required effects are durable.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_feeddurableeffectbeforecursor",
+    "propertyTest": "prop_feeddurableeffectbeforecursor",
+    "adapterTest": "test_feeddurableeffectbeforecursor_compliance",
+    "diagnostic": "diag_feeddurableeffectbeforecursor_counter"
   },
   {
-    "code": "AEQ-INV-214",
+    "code": "AEQ-INV-FEED003",
     "number": 214,
     "name": "FeedConsumerIsolation",
     "description": "A stalled consumer cannot block authority, sync, or peers.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_feedconsumerisolation",
+    "propertyTest": "prop_feedconsumerisolation",
+    "adapterTest": "test_feedconsumerisolation_compliance",
+    "diagnostic": "diag_feedconsumerisolation_counter"
   },
   {
-    "code": "AEQ-INV-215",
+    "code": "AEQ-INV-FEED004",
     "number": 215,
     "name": "FeedDuplicateIdempotency",
     "description": "Duplicate `EventId` delivery cannot duplicate an idempotent consumer effect.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_feedduplicateidempotency",
+    "propertyTest": "prop_feedduplicateidempotency",
+    "adapterTest": "test_feedduplicateidempotency_compliance",
+    "diagnostic": "diag_feedduplicateidempotency_counter"
   },
   {
-    "code": "AEQ-INV-216",
+    "code": "AEQ-INV-FEED005",
     "number": 216,
     "name": "FeedRetentionRecovery",
     "description": "Consumers below the journal floor follow declared recovery policy.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_feedretentionrecovery",
+    "propertyTest": "prop_feedretentionrecovery",
+    "adapterTest": "test_feedretentionrecovery_compliance",
+    "diagnostic": "diag_feedretentionrecovery_counter"
   },
   {
-    "code": "AEQ-INV-217",
+    "code": "AEQ-INV-FEED006",
     "number": 217,
     "name": "FeedExternalProjectionSafety",
     "description": "External feeds expose only authorized versioned projections.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_feedexternalprojectionsafety",
+    "propertyTest": "prop_feedexternalprojectionsafety",
+    "adapterTest": "test_feedexternalprojectionsafety_compliance",
+    "diagnostic": "diag_feedexternalprojectionsafety_counter"
   },
   {
-    "code": "AEQ-INV-218",
+    "code": "AEQ-INV-FEED007",
     "number": 218,
     "name": "FeedOrderingSafety",
     "description": "Partitioning preserves the declared ordering policy.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_feedorderingsafety",
+    "propertyTest": "prop_feedorderingsafety",
+    "adapterTest": "test_feedorderingsafety_compliance",
+    "diagnostic": "diag_feedorderingsafety_counter"
   },
   {
-    "code": "AEQ-INV-219",
+    "code": "AEQ-INV-FEED008",
     "number": 219,
     "name": "FeedResetSafety",
     "description": "History-skipping resets require plan, authorization, and audit.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_feedresetsafety",
+    "propertyTest": "prop_feedresetsafety",
+    "adapterTest": "test_feedresetsafety_compliance",
+    "diagnostic": "diag_feedresetsafety_counter"
   },
   {
-    "code": "AEQ-INV-220",
+    "code": "AEQ-INV-FEED009",
     "number": 220,
     "name": "FeedGovernanceCoverage",
     "description": "Governed consumer stores participate in governance and residency policy.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_feedgovernancecoverage",
+    "propertyTest": "prop_feedgovernancecoverage",
+    "adapterTest": "test_feedgovernancecoverage_compliance",
+    "diagnostic": "diag_feedgovernancecoverage_counter"
   },
   {
-    "code": "AEQ-INV-221",
+    "code": "AEQ-INV-REGISTRY001",
     "number": 221,
     "name": "RegistryIdNonReuse",
     "description": "Published durable IDs never acquire different semantics.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_registryidnonreuse",
+    "propertyTest": "prop_registryidnonreuse",
+    "adapterTest": "test_registryidnonreuse_compliance",
+    "diagnostic": "diag_registryidnonreuse_counter"
   },
   {
-    "code": "AEQ-INV-222",
+    "code": "AEQ-INV-REGISTRY002",
     "number": 222,
     "name": "RegistryCanonicalResolution",
     "description": "Durable IDs resolve canonically or fail closed as unknown.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_registrycanonicalresolution",
+    "propertyTest": "prop_registrycanonicalresolution",
+    "adapterTest": "test_registrycanonicalresolution_compliance",
+    "diagnostic": "diag_registrycanonicalresolution_counter"
   },
   {
-    "code": "AEQ-INV-223",
+    "code": "AEQ-INV-REGISTRY003",
     "number": 223,
     "name": "RegistryBreakingChangePath",
     "description": "Breaking semantics require versioned migration, upcast, or incompatibility.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_registrybreakingchangepath",
+    "propertyTest": "prop_registrybreakingchangepath",
+    "adapterTest": "test_registrybreakingchangepath_compliance",
+    "diagnostic": "diag_registrybreakingchangepath_counter"
   },
   {
-    "code": "AEQ-INV-224",
+    "code": "AEQ-INV-REGISTRY004",
     "number": 224,
     "name": "RegistryGeneratedSourceParity",
     "description": "Runtime lookup tables cannot diverge from canonical sources.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_registrygeneratedsourceparity",
+    "propertyTest": "prop_registrygeneratedsourceparity",
+    "adapterTest": "test_registrygeneratedsourceparity_compliance",
+    "diagnostic": "diag_registrygeneratedsourceparity_counter"
   },
   {
-    "code": "AEQ-INV-225",
+    "code": "AEQ-INV-REGISTRY005",
     "number": 225,
     "name": "RegistryHistoricalReservation",
     "description": "Retired IDs remain reserved and historically interpretable.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_registryhistoricalreservation",
+    "propertyTest": "prop_registryhistoricalreservation",
+    "adapterTest": "test_registryhistoricalreservation_compliance",
+    "diagnostic": "diag_registryhistoricalreservation_counter"
   },
   {
-    "code": "AEQ-INV-226",
+    "code": "AEQ-INV-REGISTRY006",
     "number": 226,
     "name": "RegistryNamespaceIsolation",
     "description": "Application and extension allocations cannot collide.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_registrynamespaceisolation",
+    "propertyTest": "prop_registrynamespaceisolation",
+    "adapterTest": "test_registrynamespaceisolation_compliance",
+    "diagnostic": "diag_registrynamespaceisolation_counter"
   },
   {
-    "code": "AEQ-INV-227",
+    "code": "AEQ-INV-REGISTRY007",
     "number": 227,
     "name": "RegistrySecurityReview",
     "description": "Security-sensitive registry changes require explicit review.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_registrysecurityreview",
+    "propertyTest": "prop_registrysecurityreview",
+    "adapterTest": "test_registrysecurityreview_compliance",
+    "diagnostic": "diag_registrysecurityreview_counter"
   },
   {
-    "code": "AEQ-INV-228",
+    "code": "AEQ-INV-REGISTRY008",
     "number": 228,
     "name": "RegistryRuntimeImmutability",
     "description": "Dynamic configuration cannot redefine compiled durable semantics.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_registryruntimeimmutability",
+    "propertyTest": "prop_registryruntimeimmutability",
+    "adapterTest": "test_registryruntimeimmutability_compliance",
+    "diagnostic": "diag_registryruntimeimmutability_counter"
   },
   {
-    "code": "AEQ-INV-229",
+    "code": "AEQ-INV-REGISTRY009",
     "number": 229,
     "name": "RegistryHistoricalResolution",
     "description": "Supported historical artifacts retain durable-ID resolution.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_registryhistoricalresolution",
+    "propertyTest": "prop_registryhistoricalresolution",
+    "adapterTest": "test_registryhistoricalresolution_compliance",
+    "diagnostic": "diag_registryhistoricalresolution_counter"
   },
   {
-    "code": "AEQ-INV-230",
+    "code": "AEQ-INV-CERT001",
     "number": 230,
     "name": "CertificationSemanticOnly",
     "description": "Certification tests only observable semantics, never physical implementation choices.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_certificationsemanticonly",
+    "propertyTest": "prop_certificationsemanticonly",
+    "adapterTest": "test_certificationsemanticonly_compliance",
+    "diagnostic": "diag_certificationsemanticonly_counter"
   },
   {
-    "code": "AEQ-INV-231",
+    "code": "AEQ-INV-CERT002",
     "number": 231,
     "name": "CertificationTierTruthfulness",
     "description": "A tier cannot be claimed when a required test fails, is skipped, or is unsupported.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_certificationtiertruthfulness",
+    "propertyTest": "prop_certificationtiertruthfulness",
+    "adapterTest": "test_certificationtiertruthfulness_compliance",
+    "diagnostic": "diag_certificationtiertruthfulness_counter"
   },
   {
-    "code": "AEQ-INV-232",
+    "code": "AEQ-INV-CERT003",
     "number": 232,
     "name": "CertificationExactBinding",
     "description": "Evidence binds the exact subject, features, suite, and environment.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_certificationexactbinding",
+    "propertyTest": "prop_certificationexactbinding",
+    "adapterTest": "test_certificationexactbinding_compliance",
+    "diagnostic": "diag_certificationexactbinding_counter"
   },
   {
-    "code": "AEQ-INV-233",
+    "code": "AEQ-INV-CERT004",
     "number": 233,
     "name": "CertificationCapabilityTruthfulness",
     "description": "Claimed capabilities remain unverified until their required tests pass.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_certificationcapabilitytruthfulness",
+    "propertyTest": "prop_certificationcapabilitytruthfulness",
+    "adapterTest": "test_certificationcapabilitytruthfulness_compliance",
+    "diagnostic": "diag_certificationcapabilitytruthfulness_counter"
   },
   {
-    "code": "AEQ-INV-234",
+    "code": "AEQ-INV-CERT005",
     "number": 234,
     "name": "CertificationRuntimeValidation",
     "description": "Certification never replaces runtime input validation or startup safety checks.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_certificationruntimevalidation",
+    "propertyTest": "prop_certificationruntimevalidation",
+    "adapterTest": "test_certificationruntimevalidation_compliance",
+    "diagnostic": "diag_certificationruntimevalidation_counter"
   },
   {
-    "code": "AEQ-INV-235",
+    "code": "AEQ-INV-CERT006",
     "number": 235,
     "name": "CertificationArtifactImmutability",
     "description": "Historical certification artifacts remain immutable and verifiable.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_certificationartifactimmutability",
+    "propertyTest": "prop_certificationartifactimmutability",
+    "adapterTest": "test_certificationartifactimmutability_compliance",
+    "diagnostic": "diag_certificationartifactimmutability_counter"
   },
   {
-    "code": "AEQ-INV-236",
+    "code": "AEQ-INV-CERT007",
     "number": 236,
     "name": "CertificationEvidenceIntegrity",
     "description": "Evidence hashes and signatures are verified before trust is accepted.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_certificationevidenceintegrity",
+    "propertyTest": "prop_certificationevidenceintegrity",
+    "adapterTest": "test_certificationevidenceintegrity_compliance",
+    "diagnostic": "diag_certificationevidenceintegrity_counter"
   },
   {
-    "code": "AEQ-INV-237",
+    "code": "AEQ-INV-CERT008",
     "number": 237,
     "name": "CertificationCorrectnessPriority",
     "description": "Performance characterization cannot substitute for correctness evidence.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_certificationcorrectnesspriority",
+    "propertyTest": "prop_certificationcorrectnesspriority",
+    "adapterTest": "test_certificationcorrectnesspriority_compliance",
+    "diagnostic": "diag_certificationcorrectnesspriority_counter"
   },
   {
-    "code": "AEQ-INV-238",
+    "code": "AEQ-INV-CERT009",
     "number": 238,
     "name": "CertificationLifecycleIdentity",
     "description": "Advisories change lifecycle status without reusing certification identity.",
-    "category": "Formal Correctness & Invariant Registry"
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_certificationlifecycleidentity",
+    "propertyTest": "prop_certificationlifecycleidentity",
+    "adapterTest": "test_certificationlifecycleidentity_compliance",
+    "diagnostic": "diag_certificationlifecycleidentity_counter"
+  },
+  {
+    "code": "AEQ-INV-MOBILE001",
+    "number": 239,
+    "name": "MobileDurableProcessIndependence",
+    "description": "Required synchronization state never exists only in a mobile process.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_mobiledurableprocessindependence",
+    "propertyTest": "prop_mobiledurableprocessindependence",
+    "adapterTest": "test_mobiledurableprocessindependence_compliance",
+    "diagnostic": "diag_mobiledurableprocessindependence_counter"
+  },
+  {
+    "code": "AEQ-INV-MOBILE002",
+    "number": 240,
+    "name": "MobileIntentAtomicity",
+    "description": "Mobile local mutation and outbox insertion remain atomic.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_mobileintentatomicity",
+    "propertyTest": "prop_mobileintentatomicity",
+    "adapterTest": "test_mobileintentatomicity_compliance",
+    "diagnostic": "diag_mobileintentatomicity_counter"
+  },
+  {
+    "code": "AEQ-INV-MOBILE003",
+    "number": 241,
+    "name": "MobilePushHintOnly",
+    "description": "Push notifications can request sync but never carry authoritative state.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_mobilepushhintonly",
+    "propertyTest": "prop_mobilepushhintonly",
+    "adapterTest": "test_mobilepushhintonly_compliance",
+    "diagnostic": "diag_mobilepushhintonly_counter"
+  },
+  {
+    "code": "AEQ-INV-MOBILE004",
+    "number": 242,
+    "name": "MobileCursorCheckpointSafety",
+    "description": "Background timeout cannot advance a cursor beyond durable application.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_mobilecursorcheckpointsafety",
+    "propertyTest": "prop_mobilecursorcheckpointsafety",
+    "adapterTest": "test_mobilecursorcheckpointsafety_compliance",
+    "diagnostic": "diag_mobilecursorcheckpointsafety_counter"
+  },
+  {
+    "code": "AEQ-INV-MOBILE005",
+    "number": 243,
+    "name": "MobileSecureKeyStorage",
+    "description": "Private key material remains in an approved secure provider.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_mobilesecurekeystorage",
+    "propertyTest": "prop_mobilesecurekeystorage",
+    "adapterTest": "test_mobilesecurekeystorage_compliance",
+    "diagnostic": "diag_mobilesecurekeystorage_counter"
+  },
+  {
+    "code": "AEQ-INV-MOBILE006",
+    "number": 244,
+    "name": "MobileResourceSemanticSafety",
+    "description": "Resource adaptation cannot weaken correctness or governance.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_mobileresourcesemanticsafety",
+    "propertyTest": "prop_mobileresourcesemanticsafety",
+    "adapterTest": "test_mobileresourcesemanticsafety_compliance",
+    "diagnostic": "diag_mobileresourcesemanticsafety_counter"
+  },
+  {
+    "code": "AEQ-INV-MOBILE007",
+    "number": 245,
+    "name": "MobileUpgradeIntentSafety",
+    "description": "Upgrade preserves pending intent or fails without partial destruction.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_mobileupgradeintentsafety",
+    "propertyTest": "prop_mobileupgradeintentsafety",
+    "adapterTest": "test_mobileupgradeintentsafety_compliance",
+    "diagnostic": "diag_mobileupgradeintentsafety_counter"
+  },
+  {
+    "code": "AEQ-INV-MOBILE008",
+    "number": 246,
+    "name": "MobileStorageTruthfulness",
+    "description": "Failed durable storage cannot be reported as a saved mutation.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_mobilestoragetruthfulness",
+    "propertyTest": "prop_mobilestoragetruthfulness",
+    "adapterTest": "test_mobilestoragetruthfulness_compliance",
+    "diagnostic": "diag_mobilestoragetruthfulness_counter"
+  },
+  {
+    "code": "AEQ-INV-MOBILE009",
+    "number": 247,
+    "name": "MobilePlatformBoundary",
+    "description": "Platform and UI layers cannot bypass Rust synchronization semantics.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_mobileplatformboundary",
+    "propertyTest": "prop_mobileplatformboundary",
+    "adapterTest": "test_mobileplatformboundary_compliance",
+    "diagnostic": "diag_mobileplatformboundary_counter"
+  },
+  {
+    "code": "AEQ-INV-DESKTOP001",
+    "number": 248,
+    "name": "DesktopSingleCoordinator",
+    "description": "One active desktop coordinator owns a local store.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_desktopsinglecoordinator",
+    "propertyTest": "prop_desktopsinglecoordinator",
+    "adapterTest": "test_desktopsinglecoordinator_compliance",
+    "diagnostic": "diag_desktopsinglecoordinator_counter"
+  },
+  {
+    "code": "AEQ-INV-DESKTOP002",
+    "number": 249,
+    "name": "DesktopStaleFenceSafety",
+    "description": "A stale desktop fencing token cannot commit coordinator metadata.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_desktopstalefencesafety",
+    "propertyTest": "prop_desktopstalefencesafety",
+    "adapterTest": "test_desktopstalefencesafety_compliance",
+    "diagnostic": "diag_desktopstalefencesafety_counter"
+  },
+  {
+    "code": "AEQ-INV-DESKTOP003",
+    "number": 250,
+    "name": "DesktopResumeIdempotency",
+    "description": "Resume and ambiguous retry cannot duplicate an authoritative effect.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_desktopresumeidempotency",
+    "propertyTest": "prop_desktopresumeidempotency",
+    "adapterTest": "test_desktopresumeidempotency_compliance",
+    "diagnostic": "diag_desktopresumeidempotency_counter"
+  },
+  {
+    "code": "AEQ-INV-DESKTOP004",
+    "number": 251,
+    "name": "DesktopIpcBoundary",
+    "description": "Local IPC cannot bypass domain operations or mutate synchronization metadata.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_desktopipcboundary",
+    "propertyTest": "prop_desktopipcboundary",
+    "adapterTest": "test_desktopipcboundary_compliance",
+    "diagnostic": "diag_desktopipcboundary_counter"
+  },
+  {
+    "code": "AEQ-INV-DESKTOP005",
+    "number": 252,
+    "name": "DesktopCloneBindingSafety",
+    "description": "A cloned store cannot silently retain its trusted device binding.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_desktopclonebindingsafety",
+    "propertyTest": "prop_desktopclonebindingsafety",
+    "adapterTest": "test_desktopclonebindingsafety_compliance",
+    "diagnostic": "diag_desktopclonebindingsafety_counter"
+  },
+  {
+    "code": "AEQ-INV-DESKTOP006",
+    "number": 253,
+    "name": "DesktopUpgradeIntentSafety",
+    "description": "Desktop upgrade preserves pending user intent.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_desktopupgradeintentsafety",
+    "propertyTest": "prop_desktopupgradeintentsafety",
+    "adapterTest": "test_desktopupgradeintentsafety_compliance",
+    "diagnostic": "diag_desktopupgradeintentsafety_counter"
+  },
+  {
+    "code": "AEQ-INV-DESKTOP007",
+    "number": 254,
+    "name": "DesktopModeParity",
+    "description": "Agent and in-process modes preserve identical synchronization semantics.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_desktopmodeparity",
+    "propertyTest": "prop_desktopmodeparity",
+    "adapterTest": "test_desktopmodeparity_compliance",
+    "diagnostic": "diag_desktopmodeparity_counter"
+  },
+  {
+    "code": "AEQ-INV-DESKTOP008",
+    "number": 255,
+    "name": "DesktopPersistenceTruthfulness",
+    "description": "Disk and credential-store failure is reported truthfully.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_desktoppersistencetruthfulness",
+    "propertyTest": "prop_desktoppersistencetruthfulness",
+    "adapterTest": "test_desktoppersistencetruthfulness_compliance",
+    "diagnostic": "diag_desktoppersistencetruthfulness_counter"
+  },
+  {
+    "code": "AEQ-INV-DESKTOP009",
+    "number": 256,
+    "name": "DesktopDerivedStateSafety",
+    "description": "Derived desktop state never becomes authoritative business state.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_desktopderivedstatesafety",
+    "propertyTest": "prop_desktopderivedstatesafety",
+    "adapterTest": "test_desktopderivedstatesafety_compliance",
+    "diagnostic": "diag_desktopderivedstatesafety_counter"
+  },
+  {
+    "code": "AEQ-INV-STORAGE001",
+    "number": 257,
+    "name": "StorageLocalIntentAtomicity",
+    "description": "Domain mutation and outbox intent commit as one durable transaction.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_storagelocalintentatomicity",
+    "propertyTest": "prop_storagelocalintentatomicity",
+    "adapterTest": "test_storagelocalintentatomicity_compliance",
+    "diagnostic": "diag_storagelocalintentatomicity_counter"
+  },
+  {
+    "code": "AEQ-INV-STORAGE002",
+    "number": 258,
+    "name": "StorageCriticalIntentRetention",
+    "description": "Storage pressure never automatically evicts critical durable intent.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_storagecriticalintentretention",
+    "propertyTest": "prop_storagecriticalintentretention",
+    "adapterTest": "test_storagecriticalintentretention_compliance",
+    "diagnostic": "diag_storagecriticalintentretention_counter"
+  },
+  {
+    "code": "AEQ-INV-STORAGE003",
+    "number": 259,
+    "name": "StorageCacheIsolation",
+    "description": "Derived/cache loss cannot remove pending authoritative intent.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_storagecacheisolation",
+    "propertyTest": "prop_storagecacheisolation",
+    "adapterTest": "test_storagecacheisolation_compliance",
+    "diagnostic": "diag_storagecacheisolation_counter"
+  },
+  {
+    "code": "AEQ-INV-STORAGE004",
+    "number": 260,
+    "name": "StorageCloneBindingSafety",
+    "description": "Restored or cloned stores cannot silently reuse a mismatched binding.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_storageclonebindingsafety",
+    "propertyTest": "prop_storageclonebindingsafety",
+    "adapterTest": "test_storageclonebindingsafety_compliance",
+    "diagnostic": "diag_storageclonebindingsafety_counter"
+  },
+  {
+    "code": "AEQ-INV-STORAGE005",
+    "number": 261,
+    "name": "StorageDowngradeSafety",
+    "description": "Older binaries reject newer uncertified store formats.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_storagedowngradesafety",
+    "propertyTest": "prop_storagedowngradesafety",
+    "adapterTest": "test_storagedowngradesafety_compliance",
+    "diagnostic": "diag_storagedowngradesafety_counter"
+  },
+  {
+    "code": "AEQ-INV-STORAGE006",
+    "number": 262,
+    "name": "StoragePlatformCertification",
+    "description": "Storage semantics are certified on each actual target platform.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_storageplatformcertification",
+    "propertyTest": "prop_storageplatformcertification",
+    "adapterTest": "test_storageplatformcertification_compliance",
+    "diagnostic": "diag_storageplatformcertification_counter"
+  },
+  {
+    "code": "AEQ-INV-STORAGE007",
+    "number": 263,
+    "name": "StoragePublicationSafety",
+    "description": "Temporary data is verified before durable publication.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_storagepublicationsafety",
+    "propertyTest": "prop_storagepublicationsafety",
+    "adapterTest": "test_storagepublicationsafety_compliance",
+    "diagnostic": "diag_storagepublicationsafety_counter"
+  },
+  {
+    "code": "AEQ-INV-STORAGE008",
+    "number": 264,
+    "name": "StorageAdmissionTruthfulness",
+    "description": "Low disk cannot produce a false successful commit.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_storageadmissiontruthfulness",
+    "propertyTest": "prop_storageadmissiontruthfulness",
+    "adapterTest": "test_storageadmissiontruthfulness_compliance",
+    "diagnostic": "diag_storageadmissiontruthfulness_counter"
+  },
+  {
+    "code": "AEQ-INV-STORAGE009",
+    "number": 265,
+    "name": "StorageSecretIsolation",
+    "description": "Secrets never reside as plaintext ordinary sync metadata.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_storagesecretisolation",
+    "propertyTest": "prop_storagesecretisolation",
+    "adapterTest": "test_storagesecretisolation_compliance",
+    "diagnostic": "diag_storagesecretisolation_counter"
+  },
+  {
+    "code": "AEQ-INV-STORAGE010",
+    "number": 266,
+    "name": "StorageFilesystemSafety",
+    "description": "Live embedded stores avoid unverified network or cloud filesystems.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_storagefilesystemsafety",
+    "propertyTest": "prop_storagefilesystemsafety",
+    "adapterTest": "test_storagefilesystemsafety_compliance",
+    "diagnostic": "diag_storagefilesystemsafety_counter"
+  },
+  {
+    "code": "AEQ-INV-IMPL001",
+    "number": 267,
+    "name": "ImplementationFoundationIsolation",
+    "description": "Foundation and protocol crates never reach physical or framework integrations.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_implementationfoundationisolation",
+    "propertyTest": "prop_implementationfoundationisolation",
+    "adapterTest": "test_implementationfoundationisolation_compliance",
+    "diagnostic": "diag_implementationfoundationisolation_counter"
+  },
+  {
+    "code": "AEQ-INV-IMPL002",
+    "number": 268,
+    "name": "ImplementationStorageTypeIsolation",
+    "description": "Physical database types never leak into storage-neutral public contracts.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_implementationstoragetypeisolation",
+    "propertyTest": "prop_implementationstoragetypeisolation",
+    "adapterTest": "test_implementationstoragetypeisolation_compliance",
+    "diagnostic": "diag_implementationstoragetypeisolation_counter"
+  },
+  {
+    "code": "AEQ-INV-IMPL003",
+    "number": 269,
+    "name": "ImplementationClientUiIsolation",
+    "description": "Client synchronization correctness remains independent of UI frameworks.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_implementationclientuiisolation",
+    "propertyTest": "prop_implementationclientuiisolation",
+    "adapterTest": "test_implementationclientuiisolation_compliance",
+    "diagnostic": "diag_implementationclientuiisolation_counter"
+  },
+  {
+    "code": "AEQ-INV-IMPL004",
+    "number": 270,
+    "name": "ImplementationServerHttpIsolation",
+    "description": "Server synchronization correctness remains independent of HTTP routing frameworks.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_implementationserverhttpisolation",
+    "propertyTest": "prop_implementationserverhttpisolation",
+    "adapterTest": "test_implementationserverhttpisolation_compliance",
+    "diagnostic": "diag_implementationserverhttpisolation_counter"
+  },
+  {
+    "code": "AEQ-INV-IMPL005",
+    "number": 271,
+    "name": "ImplementationAdapterDirection",
+    "description": "Physical adapters depend inward on storage contracts, never the reverse.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_implementationadapterdirection",
+    "propertyTest": "prop_implementationadapterdirection",
+    "adapterTest": "test_implementationadapterdirection_compliance",
+    "diagnostic": "diag_implementationadapterdirection_counter"
+  },
+  {
+    "code": "AEQ-INV-IMPL006",
+    "number": 272,
+    "name": "ImplementationPlatformIsolation",
+    "description": "Platform-specific dependencies remain isolated to their integration crates.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_implementationplatformisolation",
+    "propertyTest": "prop_implementationplatformisolation",
+    "adapterTest": "test_implementationplatformisolation_compliance",
+    "diagnostic": "diag_implementationplatformisolation_counter"
+  },
+  {
+    "code": "AEQ-INV-IMPL007",
+    "number": 273,
+    "name": "ImplementationFeatureIsolation",
+    "description": "Cargo features do not replace physical adapter crate boundaries.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_implementationfeatureisolation",
+    "propertyTest": "prop_implementationfeatureisolation",
+    "adapterTest": "test_implementationfeatureisolation_compliance",
+    "diagnostic": "diag_implementationfeatureisolation_counter"
+  },
+  {
+    "code": "AEQ-INV-IMPL008",
+    "number": 274,
+    "name": "ImplementationCompositionRoot",
+    "description": "Application binaries remain composition roots rather than semantic owners.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_implementationcompositionroot",
+    "propertyTest": "prop_implementationcompositionroot",
+    "adapterTest": "test_implementationcompositionroot_compliance",
+    "diagnostic": "diag_implementationcompositionroot_counter"
+  },
+  {
+    "code": "AEQ-INV-IMPL009",
+    "number": 275,
+    "name": "ImplementationRegistryDeterminism",
+    "description": "Generated registry artifacts deterministically match canonical sources.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_implementationregistrydeterminism",
+    "propertyTest": "prop_implementationregistrydeterminism",
+    "adapterTest": "test_implementationregistrydeterminism_compliance",
+    "diagnostic": "diag_implementationregistrydeterminism_counter"
+  },
+  {
+    "code": "AEQ-INV-IMPL010",
+    "number": 276,
+    "name": "ImplementationDependencyGraph",
+    "description": "Every dependency edge conforms to the declared machine-readable layer graph.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_implementationdependencygraph",
+    "propertyTest": "prop_implementationdependencygraph",
+    "adapterTest": "test_implementationdependencygraph_compliance",
+    "diagnostic": "diag_implementationdependencygraph_counter"
+  },
+  {
+    "code": "AEQ-INV-SDK001",
+    "number": 277,
+    "name": "SdkCursorIsolation",
+    "description": "Public client APIs cannot directly advance authoritative synchronization cursors.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_sdkcursorisolation",
+    "propertyTest": "prop_sdkcursorisolation",
+    "adapterTest": "test_sdkcursorisolation_compliance",
+    "diagnostic": "diag_sdkcursorisolation_counter"
+  },
+  {
+    "code": "AEQ-INV-SDK002",
+    "number": 278,
+    "name": "SdkLocalCommitDistinction",
+    "description": "Local mutation success is distinct from authoritative server confirmation.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_sdklocalcommitdistinction",
+    "propertyTest": "prop_sdklocalcommitdistinction",
+    "adapterTest": "test_sdklocalcommitdistinction_compliance",
+    "diagnostic": "diag_sdklocalcommitdistinction_counter"
+  },
+  {
+    "code": "AEQ-INV-SDK003",
+    "number": 279,
+    "name": "SdkStorageNeutrality",
+    "description": "Stable public APIs remain storage and platform neutral.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_sdkstorageneutrality",
+    "propertyTest": "prop_sdkstorageneutrality",
+    "adapterTest": "test_sdkstorageneutrality_compliance",
+    "diagnostic": "diag_sdkstorageneutrality_counter"
+  },
+  {
+    "code": "AEQ-INV-SDK004",
+    "number": 280,
+    "name": "SdkCancellationSafety",
+    "description": "Cancelling an SDK future cannot invalidate already-durable intent.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_sdkcancellationsafety",
+    "propertyTest": "prop_sdkcancellationsafety",
+    "adapterTest": "test_sdkcancellationsafety_compliance",
+    "diagnostic": "diag_sdkcancellationsafety_counter"
+  },
+  {
+    "code": "AEQ-INV-SDK005",
+    "number": 281,
+    "name": "SdkEventLossSafety",
+    "description": "Advisory event loss cannot make durable state unrecoverable.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_sdkeventlosssafety",
+    "propertyTest": "prop_sdkeventlosssafety",
+    "adapterTest": "test_sdkeventlosssafety_compliance",
+    "diagnostic": "diag_sdkeventlosssafety_counter"
+  },
+  {
+    "code": "AEQ-INV-SDK006",
+    "number": 282,
+    "name": "SdkErrorCompatibility",
+    "description": "Stable error categories and codes remain interpretable across releases.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_sdkerrorcompatibility",
+    "propertyTest": "prop_sdkerrorcompatibility",
+    "adapterTest": "test_sdkerrorcompatibility_compliance",
+    "diagnostic": "diag_sdkerrorcompatibility_counter"
+  },
+  {
+    "code": "AEQ-INV-SDK007",
+    "number": 283,
+    "name": "SdkClosedCoreSemantics",
+    "description": "Extensions cannot redefine core cursor, authority, idempotency, or identity semantics.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_sdkclosedcoresemantics",
+    "propertyTest": "prop_sdkclosedcoresemantics",
+    "adapterTest": "test_sdkclosedcoresemantics_compliance",
+    "diagnostic": "diag_sdkclosedcoresemantics_counter"
+  },
+  {
+    "code": "AEQ-INV-SDK008",
+    "number": 284,
+    "name": "SdkVersionIndependence",
+    "description": "Crate, protocol, store, and operation schema versions remain independent.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_sdkversionindependence",
+    "propertyTest": "prop_sdkversionindependence",
+    "adapterTest": "test_sdkversionindependence_compliance",
+    "diagnostic": "diag_sdkversionindependence_counter"
+  },
+  {
+    "code": "AEQ-INV-SDK009",
+    "number": 285,
+    "name": "SdkDangerousOperationIsolation",
+    "description": "Dangerous operations are absent from ordinary convenience APIs.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_sdkdangerousoperationisolation",
+    "propertyTest": "prop_sdkdangerousoperationisolation",
+    "adapterTest": "test_sdkdangerousoperationisolation_compliance",
+    "diagnostic": "diag_sdkdangerousoperationisolation_counter"
+  },
+  {
+    "code": "AEQ-INV-SDK010",
+    "number": 286,
+    "name": "SdkSemverAutomation",
+    "description": "Public API changes receive an automated semver compatibility check.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_sdksemverautomation",
+    "propertyTest": "prop_sdksemverautomation",
+    "adapterTest": "test_sdksemverautomation_compliance",
+    "diagnostic": "diag_sdksemverautomation_counter"
+  },
+  {
+    "code": "AEQ-INV-ADAPTER001",
+    "number": 287,
+    "name": "AdapterCapabilityTruthfulness",
+    "description": "Capability claims require matching environment-bound conformance evidence.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_adaptercapabilitytruthfulness",
+    "propertyTest": "prop_adaptercapabilitytruthfulness",
+    "adapterTest": "test_adaptercapabilitytruthfulness_compliance",
+    "diagnostic": "diag_adaptercapabilitytruthfulness_counter"
+  },
+  {
+    "code": "AEQ-INV-ADAPTER002",
+    "number": 288,
+    "name": "AdapterLocalAtomicity",
+    "description": "Local domain mutation and outbox insertion remain atomic.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_adapterlocalatomicity",
+    "propertyTest": "prop_adapterlocalatomicity",
+    "adapterTest": "test_adapterlocalatomicity_compliance",
+    "diagnostic": "diag_adapterlocalatomicity_counter"
+  },
+  {
+    "code": "AEQ-INV-ADAPTER003",
+    "number": 289,
+    "name": "AdapterAuthorityAtomicity",
+    "description": "Authoritative business, version, journal, ledger, and audit state commit atomically.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_adapterauthorityatomicity",
+    "propertyTest": "prop_adapterauthorityatomicity",
+    "adapterTest": "test_adapterauthorityatomicity_compliance",
+    "diagnostic": "diag_adapterauthorityatomicity_counter"
+  },
+  {
+    "code": "AEQ-INV-ADAPTER004",
+    "number": 290,
+    "name": "AdapterTypeIsolation",
+    "description": "Physical transaction and driver error types never leak into neutral APIs.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_adaptertypeisolation",
+    "propertyTest": "prop_adaptertypeisolation",
+    "adapterTest": "test_adaptertypeisolation_compliance",
+    "diagnostic": "diag_adaptertypeisolation_counter"
+  },
+  {
+    "code": "AEQ-INV-ADAPTER005",
+    "number": 291,
+    "name": "AdapterPayloadBinding",
+    "description": "Reusing an operation identity with a different payload digest is rejected.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_adapterpayloadbinding",
+    "propertyTest": "prop_adapterpayloadbinding",
+    "adapterTest": "test_adapterpayloadbinding_compliance",
+    "diagnostic": "diag_adapterpayloadbinding_counter"
+  },
+  {
+    "code": "AEQ-INV-ADAPTER006",
+    "number": 292,
+    "name": "AdapterMigrationSafety",
+    "description": "Physical migrations preserve durable synchronization identity and progress.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_adaptermigrationsafety",
+    "propertyTest": "prop_adaptermigrationsafety",
+    "adapterTest": "test_adaptermigrationsafety_compliance",
+    "diagnostic": "diag_adaptermigrationsafety_counter"
+  },
+  {
+    "code": "AEQ-INV-ADAPTER007",
+    "number": 293,
+    "name": "AdapterStartupSafety",
+    "description": "Missing required storage capabilities fail startup.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_adapterstartupsafety",
+    "propertyTest": "prop_adapterstartupsafety",
+    "adapterTest": "test_adapterstartupsafety_compliance",
+    "diagnostic": "diag_adapterstartupsafety_counter"
+  },
+  {
+    "code": "AEQ-INV-ADAPTER008",
+    "number": 294,
+    "name": "AdapterEnvironmentBinding",
+    "description": "Certification binds adapter, engine, platform, and relevant feature configuration.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_adapterenvironmentbinding",
+    "propertyTest": "prop_adapterenvironmentbinding",
+    "adapterTest": "test_adapterenvironmentbinding_compliance",
+    "diagnostic": "diag_adapterenvironmentbinding_counter"
+  },
+  {
+    "code": "AEQ-INV-ADAPTER009",
+    "number": 295,
+    "name": "AdapterCriticalDurability",
+    "description": "Performance tuning cannot weaken critical durable intent.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_adaptercriticaldurability",
+    "propertyTest": "prop_adaptercriticaldurability",
+    "adapterTest": "test_adaptercriticaldurability_compliance",
+    "diagnostic": "diag_adaptercriticaldurability_counter"
+  },
+  {
+    "code": "AEQ-INV-ADAPTER010",
+    "number": 296,
+    "name": "AdapterManifestTruthfulness",
+    "description": "Official adapters publish stable manifests and explicit limitations.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_adaptermanifesttruthfulness",
+    "propertyTest": "prop_adaptermanifesttruthfulness",
+    "adapterTest": "test_adaptermanifesttruthfulness_compliance",
+    "diagnostic": "diag_adaptermanifesttruthfulness_counter"
+  },
+  {
+    "code": "AEQ-INV-PG001",
+    "number": 297,
+    "name": "PostgresAuthorityAtomicity",
+    "description": "`PostgreSQL` Tx B atomically commits every required authoritative effect.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_postgresauthorityatomicity",
+    "propertyTest": "prop_postgresauthorityatomicity",
+    "adapterTest": "test_postgresauthorityatomicity_compliance",
+    "diagnostic": "diag_postgresauthorityatomicity_counter"
+  },
+  {
+    "code": "AEQ-INV-PG002",
+    "number": 298,
+    "name": "PostgresIdempotentReplay",
+    "description": "`PostgreSQL` duplicate delivery returns the prior outcome without another effect.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_postgresidempotentreplay",
+    "propertyTest": "prop_postgresidempotentreplay",
+    "adapterTest": "test_postgresidempotentreplay_compliance",
+    "diagnostic": "diag_postgresidempotentreplay_counter"
+  },
+  {
+    "code": "AEQ-INV-PG003",
+    "number": 299,
+    "name": "PostgresPayloadBinding",
+    "description": "`PostgreSQL` rejects `OperationId` reuse with a different canonical digest.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_postgrespayloadbinding",
+    "propertyTest": "prop_postgrespayloadbinding",
+    "adapterTest": "test_postgrespayloadbinding_compliance",
+    "diagnostic": "diag_postgrespayloadbinding_counter"
+  },
+  {
+    "code": "AEQ-INV-PG004",
+    "number": 300,
+    "name": "PostgresCommittedTimeline",
+    "description": "`PostgreSQL` journal order follows a transactional committed timeline.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_postgrescommittedtimeline",
+    "propertyTest": "prop_postgrescommittedtimeline",
+    "adapterTest": "test_postgrescommittedtimeline_compliance",
+    "diagnostic": "diag_postgrescommittedtimeline_counter"
+  },
+  {
+    "code": "AEQ-INV-PG005",
+    "number": 301,
+    "name": "PostgresRestoreEpoch",
+    "description": "PostgreSQL/Neon restore opens a new authority epoch before synchronization.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_postgresrestoreepoch",
+    "propertyTest": "prop_postgresrestoreepoch",
+    "adapterTest": "test_postgresrestoreepoch_compliance",
+    "diagnostic": "diag_postgresrestoreepoch_counter"
+  },
+  {
+    "code": "AEQ-INV-PG006",
+    "number": 302,
+    "name": "PostgresTypeIsolation",
+    "description": "`SQLx` and `PostgreSQL`-specific types remain inside the physical adapter.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_postgrestypeisolation",
+    "propertyTest": "prop_postgrestypeisolation",
+    "adapterTest": "test_postgrestypeisolation_compliance",
+    "diagnostic": "diag_postgrestypeisolation_counter"
+  },
+  {
+    "code": "AEQ-INV-PG007",
+    "number": 303,
+    "name": "PostgresReadinessSafety",
+    "description": "Unsafe `PostgreSQL` correctness settings fail authoritative readiness.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_postgresreadinesssafety",
+    "propertyTest": "prop_postgresreadinesssafety",
+    "adapterTest": "test_postgresreadinesssafety_compliance",
+    "diagnostic": "diag_postgresreadinesssafety_counter"
+  },
+  {
+    "code": "AEQ-INV-PG008",
+    "number": 304,
+    "name": "PostgresSideEffectIntent",
+    "description": "External side effects exist as durable Tx B intents and execute afterward.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_postgressideeffectintent",
+    "propertyTest": "prop_postgressideeffectintent",
+    "adapterTest": "test_postgressideeffectintent_compliance",
+    "diagnostic": "diag_postgressideeffectintent_counter"
+  },
+  {
+    "code": "AEQ-INV-PG009",
+    "number": 305,
+    "name": "PostgresRetentionSafety",
+    "description": "`PostgreSQL` retention never crosses the proven safe journal floor.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_postgresretentionsafety",
+    "propertyTest": "prop_postgresretentionsafety",
+    "adapterTest": "test_postgresretentionsafety_compliance",
+    "diagnostic": "diag_postgresretentionsafety_counter"
+  },
+  {
+    "code": "AEQ-INV-PG010",
+    "number": 306,
+    "name": "PostgresNeonSemanticParity",
+    "description": "Neon operational behavior never changes authority semantics.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_postgresneonsemanticparity",
+    "propertyTest": "prop_postgresneonsemanticparity",
+    "adapterTest": "test_postgresneonsemanticparity_compliance",
+    "diagnostic": "diag_postgresneonsemanticparity_counter"
+  },
+  {
+    "code": "AEQ-INV-STOOLAP001",
+    "number": 307,
+    "name": "StoolapLocalAtomicity",
+    "description": "Durable provisional domain mutation and outbox intent commit atomically in Stoolap.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_stoolaplocalatomicity",
+    "propertyTest": "prop_stoolaplocalatomicity",
+    "adapterTest": "test_stoolaplocalatomicity_compliance",
+    "diagnostic": "diag_stoolaplocalatomicity_counter"
+  },
+  {
+    "code": "AEQ-INV-STOOLAP002",
+    "number": 308,
+    "name": "StoolapReconciliationAtomicity",
+    "description": "Authoritative apply, outcomes, conflicts, overlay, and cursor commit atomically in Stoolap.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_stoolapreconciliationatomicity",
+    "propertyTest": "prop_stoolapreconciliationatomicity",
+    "adapterTest": "test_stoolapreconciliationatomicity_compliance",
+    "diagnostic": "diag_stoolapreconciliationatomicity_counter"
+  },
+  {
+    "code": "AEQ-INV-STOOLAP003",
+    "number": 309,
+    "name": "StoolapRetryIdentity",
+    "description": "Possibly transmitted Stoolap operations retain identity and semantic payload.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_stoolapretryidentity",
+    "propertyTest": "prop_stoolapretryidentity",
+    "adapterTest": "test_stoolapretryidentity_compliance",
+    "diagnostic": "diag_stoolapretryidentity_counter"
+  },
+  {
+    "code": "AEQ-INV-STOOLAP004",
+    "number": 310,
+    "name": "StoolapIntentPreservation",
+    "description": "Rebootstrap, repair, migration, and storage pressure preserve pending intent.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_stoolapintentpreservation",
+    "propertyTest": "prop_stoolapintentpreservation",
+    "adapterTest": "test_stoolapintentpreservation_compliance",
+    "diagnostic": "diag_stoolapintentpreservation_counter"
+  },
+  {
+    "code": "AEQ-INV-STOOLAP005",
+    "number": 311,
+    "name": "StoolapCursorSafety",
+    "description": "Stoolap cursors cannot exceed durably installed authoritative state.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_stoolapcursorsafety",
+    "propertyTest": "prop_stoolapcursorsafety",
+    "adapterTest": "test_stoolapcursorsafety_compliance",
+    "diagnostic": "diag_stoolapcursorsafety_counter"
+  },
+  {
+    "code": "AEQ-INV-STOOLAP006",
+    "number": 312,
+    "name": "StoolapFencedCoordinator",
+    "description": "Only the current fenced coordinator performs leader-owned Stoolap transitions.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_stoolapfencedcoordinator",
+    "propertyTest": "prop_stoolapfencedcoordinator",
+    "adapterTest": "test_stoolapfencedcoordinator_compliance",
+    "diagnostic": "diag_stoolapfencedcoordinator_counter"
+  },
+  {
+    "code": "AEQ-INV-STOOLAP007",
+    "number": 313,
+    "name": "StoolapCloneSafety",
+    "description": "Restored or cloned Stoolap replicas validate device binding and secure-key state.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_stoolapclonesafety",
+    "propertyTest": "prop_stoolapclonesafety",
+    "adapterTest": "test_stoolapclonesafety_compliance",
+    "diagnostic": "diag_stoolapclonesafety_counter"
+  },
+  {
+    "code": "AEQ-INV-STOOLAP008",
+    "number": 314,
+    "name": "StoolapStoragePressureSafety",
+    "description": "Stoolap storage reclamation never evicts critical pending intent or correctness metadata.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_stoolapstoragepressuresafety",
+    "propertyTest": "prop_stoolapstoragepressuresafety",
+    "adapterTest": "test_stoolapstoragepressuresafety_compliance",
+    "diagnostic": "diag_stoolapstoragepressuresafety_counter"
+  },
+  {
+    "code": "AEQ-INV-STOOLAP009",
+    "number": 315,
+    "name": "StoolapTypeIsolation",
+    "description": "Stoolap-specific types remain inside the physical local adapter.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_stoolaptypeisolation",
+    "propertyTest": "prop_stoolaptypeisolation",
+    "adapterTest": "test_stoolaptypeisolation_compliance",
+    "diagnostic": "diag_stoolaptypeisolation_counter"
+  },
+  {
+    "code": "AEQ-INV-STOOLAP010",
+    "number": 316,
+    "name": "StoolapPlatformCertification",
+    "description": "Stoolap support claims require a passing target-bound conformance profile.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_stoolapplatformcertification",
+    "propertyTest": "prop_stoolapplatformcertification",
+    "adapterTest": "test_stoolapplatformcertification_compliance",
+    "diagnostic": "diag_stoolapplatformcertification_counter"
+  },
+  {
+    "code": "AEQ-INV-AXUM001",
+    "number": 317,
+    "name": "AxumTransportIsolation",
+    "description": "Axum owns transport orchestration and never synchronization or domain correctness.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_axumtransportisolation",
+    "propertyTest": "prop_axumtransportisolation",
+    "adapterTest": "test_axumtransportisolation_compliance",
+    "diagnostic": "diag_axumtransportisolation_counter"
+  },
+  {
+    "code": "AEQ-INV-AXUM002",
+    "number": 318,
+    "name": "AxumCredentialIsolation",
+    "description": "Raw HTTP authentication credentials never reach domain or storage boundaries.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_axumcredentialisolation",
+    "propertyTest": "prop_axumcredentialisolation",
+    "adapterTest": "test_axumcredentialisolation_compliance",
+    "diagnostic": "diag_axumcredentialisolation_counter"
+  },
+  {
+    "code": "AEQ-INV-AXUM003",
+    "number": 319,
+    "name": "AxumResourceBounds",
+    "description": "HTTP wire, decompressed, operation, and dependency work is bounded before execution.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_axumresourcebounds",
+    "propertyTest": "prop_axumresourcebounds",
+    "adapterTest": "test_axumresourcebounds_compliance",
+    "diagnostic": "diag_axumresourcebounds_counter"
+  },
+  {
+    "code": "AEQ-INV-AXUM004",
+    "number": 320,
+    "name": "AxumCommitDeliveryIndependence",
+    "description": "Response loss cannot invalidate an already committed authoritative operation.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_axumcommitdeliveryindependence",
+    "propertyTest": "prop_axumcommitdeliveryindependence",
+    "adapterTest": "test_axumcommitdeliveryindependence_compliance",
+    "diagnostic": "diag_axumcommitdeliveryindependence_counter"
+  },
+  {
+    "code": "AEQ-INV-AXUM005",
+    "number": 321,
+    "name": "AxumOverloadBounds",
+    "description": "Overload is rejected before unbounded task, memory, or database-pool growth.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_axumoverloadbounds",
+    "propertyTest": "prop_axumoverloadbounds",
+    "adapterTest": "test_axumoverloadbounds_compliance",
+    "diagnostic": "diag_axumoverloadbounds_counter"
+  },
+  {
+    "code": "AEQ-INV-AXUM006",
+    "number": 322,
+    "name": "AxumIdentityBinding",
+    "description": "Protocol tenant and device claims match authenticated server identity before execution.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_axumidentitybinding",
+    "propertyTest": "prop_axumidentitybinding",
+    "adapterTest": "test_axumidentitybinding_compliance",
+    "diagnostic": "diag_axumidentitybinding_counter"
+  },
+  {
+    "code": "AEQ-INV-AXUM007",
+    "number": 323,
+    "name": "AxumStableSemantics",
+    "description": "HTTP status never replaces stable Aequora operation and error semantics.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_axumstablesemantics",
+    "propertyTest": "prop_axumstablesemantics",
+    "adapterTest": "test_axumstablesemantics_compliance",
+    "diagnostic": "diag_axumstablesemantics_counter"
+  },
+  {
+    "code": "AEQ-INV-AXUM008",
+    "number": 324,
+    "name": "AxumLiveHintDurability",
+    "description": "Durable convergence never depends on delivery of live HTTP hints.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_axumlivehintdurability",
+    "propertyTest": "prop_axumlivehintdurability",
+    "adapterTest": "test_axumlivehintdurability_compliance",
+    "diagnostic": "diag_axumlivehintdurability_counter"
+  },
+  {
+    "code": "AEQ-INV-AXUM009",
+    "number": 325,
+    "name": "AxumNodeEpochIndependence",
+    "description": "Ordinary HTTP node lifecycle never creates an authority epoch.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_axumnodeepochindependence",
+    "propertyTest": "prop_axumnodeepochindependence",
+    "adapterTest": "test_axumnodeepochindependence_compliance",
+    "diagnostic": "diag_axumnodeepochindependence_counter"
+  },
+  {
+    "code": "AEQ-INV-AXUM010",
+    "number": 326,
+    "name": "AxumErrorSanitization",
+    "description": "Public HTTP failures never expose internal topology, credentials, or stack details.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_axumerrorsanitization",
+    "propertyTest": "prop_axumerrorsanitization",
+    "adapterTest": "test_axumerrorsanitization_compliance",
+    "diagnostic": "diag_axumerrorsanitization_counter"
+  },
+  {
+    "code": "AEQ-INV-DIOXUS001",
+    "number": 327,
+    "name": "DioxusDurableStateOwnership",
+    "description": "Correctness-critical synchronization state never exists only in Dioxus memory.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_dioxusdurablestateownership",
+    "propertyTest": "prop_dioxusdurablestateownership",
+    "adapterTest": "test_dioxusdurablestateownership_compliance",
+    "diagnostic": "diag_dioxusdurablestateownership_counter"
+  },
+  {
+    "code": "AEQ-INV-DIOXUS002",
+    "number": 328,
+    "name": "DioxusLocalCommitTruth",
+    "description": "The UI reports local durability only after domain state and outbox intent commit.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_dioxuslocalcommittruth",
+    "propertyTest": "prop_dioxuslocalcommittruth",
+    "adapterTest": "test_dioxuslocalcommittruth_compliance",
+    "diagnostic": "diag_dioxuslocalcommittruth_counter"
+  },
+  {
+    "code": "AEQ-INV-DIOXUS003",
+    "number": 329,
+    "name": "DioxusAuthorityDistinction",
+    "description": "Local persistence never implies authoritative server confirmation.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_dioxusauthoritydistinction",
+    "propertyTest": "prop_dioxusauthoritydistinction",
+    "adapterTest": "test_dioxusauthoritydistinction_compliance",
+    "diagnostic": "diag_dioxusauthoritydistinction_counter"
+  },
+  {
+    "code": "AEQ-INV-DIOXUS004",
+    "number": 330,
+    "name": "DioxusEventLossSafety",
+    "description": "Loss of advisory UI events cannot lose synchronization correctness.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_dioxuseventlosssafety",
+    "propertyTest": "prop_dioxuseventlosssafety",
+    "adapterTest": "test_dioxuseventlosssafety_compliance",
+    "diagnostic": "diag_dioxuseventlosssafety_counter"
+  },
+  {
+    "code": "AEQ-INV-DIOXUS005",
+    "number": 331,
+    "name": "DioxusUnmountSafety",
+    "description": "Component unmount cannot erase previously committed operation intent.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_dioxusunmountsafety",
+    "propertyTest": "prop_dioxusunmountsafety",
+    "adapterTest": "test_dioxusunmountsafety_compliance",
+    "diagnostic": "diag_dioxusunmountsafety_counter"
+  },
+  {
+    "code": "AEQ-INV-DIOXUS006",
+    "number": 332,
+    "name": "DioxusStoreIsolation",
+    "description": "Query caches and reactive state are isolated by active store identity.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_dioxusstoreisolation",
+    "propertyTest": "prop_dioxusstoreisolation",
+    "adapterTest": "test_dioxusstoreisolation_compliance",
+    "diagnostic": "diag_dioxusstoreisolation_counter"
+  },
+  {
+    "code": "AEQ-INV-DIOXUS007",
+    "number": 333,
+    "name": "DioxusConflictSemantics",
+    "description": "Conflict resolution is durable semantic intent, not direct UI-state mutation.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_dioxusconflictsemantics",
+    "propertyTest": "prop_dioxusconflictsemantics",
+    "adapterTest": "test_dioxusconflictsemantics_compliance",
+    "diagnostic": "diag_dioxusconflictsemantics_counter"
+  },
+  {
+    "code": "AEQ-INV-DIOXUS008",
+    "number": 334,
+    "name": "DioxusOfflineCapability",
+    "description": "Offline mode preserves domain-permitted local reads and writes.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_dioxusofflinecapability",
+    "propertyTest": "prop_dioxusofflinecapability",
+    "adapterTest": "test_dioxusofflinecapability_compliance",
+    "diagnostic": "diag_dioxusofflinecapability_counter"
+  },
+  {
+    "code": "AEQ-INV-DIOXUS009",
+    "number": 335,
+    "name": "DioxusBackgroundOwnership",
+    "description": "OS background work is owned by platform/client runtimes, not mounted components.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_dioxusbackgroundownership",
+    "propertyTest": "prop_dioxusbackgroundownership",
+    "adapterTest": "test_dioxusbackgroundownership_compliance",
+    "diagnostic": "diag_dioxusbackgroundownership_counter"
+  },
+  {
+    "code": "AEQ-INV-DIOXUS010",
+    "number": 336,
+    "name": "DioxusEventBounds",
+    "description": "Large synchronization batches cannot create unbounded UI queues or rerenders.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_dioxuseventbounds",
+    "propertyTest": "prop_dioxuseventbounds",
+    "adapterTest": "test_dioxuseventbounds_compliance",
+    "diagnostic": "diag_dioxuseventbounds_counter"
+  },
+  {
+    "code": "AEQ-INV-CLI001",
+    "number": 337,
+    "name": "CliNoInvariantBypass",
+    "description": "CLI tooling cannot bypass domain, authority, idempotency, migration, or control semantics.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_clinoinvariantbypass",
+    "propertyTest": "prop_clinoinvariantbypass",
+    "adapterTest": "test_clinoinvariantbypass_compliance",
+    "diagnostic": "diag_clinoinvariantbypass_counter"
+  },
+  {
+    "code": "AEQ-INV-CLI002",
+    "number": 338,
+    "name": "CliMachineOutputVersioning",
+    "description": "Machine-readable output is versioned independently from human terminal formatting.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_climachineoutputversioning",
+    "propertyTest": "prop_climachineoutputversioning",
+    "adapterTest": "test_climachineoutputversioning_compliance",
+    "diagnostic": "diag_climachineoutputversioning_counter"
+  },
+  {
+    "code": "AEQ-INV-CLI003",
+    "number": 339,
+    "name": "CliSensitiveRedaction",
+    "description": "Secrets and classified sensitive values are redacted by default.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_clisensitiveredaction",
+    "propertyTest": "prop_clisensitiveredaction",
+    "adapterTest": "test_clisensitiveredaction_compliance",
+    "diagnostic": "diag_clisensitiveredaction_counter"
+  },
+  {
+    "code": "AEQ-INV-CLI004",
+    "number": 340,
+    "name": "CliPlanApplySafety",
+    "description": "Dangerous production actions use typed authorization and reviewed plan/apply semantics.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_cliplanapplysafety",
+    "propertyTest": "prop_cliplanapplysafety",
+    "adapterTest": "test_cliplanapplysafety_compliance",
+    "diagnostic": "diag_cliplanapplysafety_counter"
+  },
+  {
+    "code": "AEQ-INV-CLI005",
+    "number": 341,
+    "name": "CliSubmissionAmbiguity",
+    "description": "Timeout, cancellation, or response loss never denies a durable submission.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_clisubmissionambiguity",
+    "propertyTest": "prop_clisubmissionambiguity",
+    "adapterTest": "test_clisubmissionambiguity_compliance",
+    "diagnostic": "diag_clisubmissionambiguity_counter"
+  },
+  {
+    "code": "AEQ-INV-CLI006",
+    "number": 342,
+    "name": "CliStoreOwnership",
+    "description": "Local inspection respects ownership, leases, and fencing.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_clistoreownership",
+    "propertyTest": "prop_clistoreownership",
+    "adapterTest": "test_clistoreownership_compliance",
+    "diagnostic": "diag_clistoreownership_counter"
+  },
+  {
+    "code": "AEQ-INV-CLI007",
+    "number": 343,
+    "name": "CliMigrationSafety",
+    "description": "Migration application verifies immutable identity and runtime preconditions.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_climigrationsafety",
+    "propertyTest": "prop_climigrationsafety",
+    "adapterTest": "test_climigrationsafety_compliance",
+    "diagnostic": "diag_climigrationsafety_counter"
+  },
+  {
+    "code": "AEQ-INV-CLI008",
+    "number": 344,
+    "name": "CliSemanticMutation",
+    "description": "Operational changes use registered semantic or control operations.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_clisemanticmutation",
+    "propertyTest": "prop_clisemanticmutation",
+    "adapterTest": "test_clisemanticmutation_compliance",
+    "diagnostic": "diag_clisemanticmutation_counter"
+  },
+  {
+    "code": "AEQ-INV-CLI009",
+    "number": 345,
+    "name": "CliProductionGuard",
+    "description": "Development-only destructive facilities are excluded or production-guarded.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_cliproductionguard",
+    "propertyTest": "prop_cliproductionguard",
+    "adapterTest": "test_cliproductionguard_compliance",
+    "diagnostic": "diag_cliproductionguard_counter"
+  },
+  {
+    "code": "AEQ-INV-CLI010",
+    "number": 346,
+    "name": "CliCanonicalSemantics",
+    "description": "CLI tools reuse canonical SDK and control-plane semantics.",
+    "category": "Anti-Entropy & Self-Repair",
+    "modelAssertion": "check_clicanonicalsemantics",
+    "propertyTest": "prop_clicanonicalsemantics",
+    "adapterTest": "test_clicanonicalsemantics_compliance",
+    "diagnostic": "diag_clicanonicalsemantics_counter"
   }
 ];

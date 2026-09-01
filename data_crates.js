@@ -1,4 +1,4 @@
-// Auto-generated Aequora 66 Workspace Crates & API Dataset
+// Auto-generated Aequora 90 Workspace Crates & API Dataset
 window.AEQUORA_CRATES_DATA = {
   "layers": [
     {
@@ -21,7 +21,7 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "id": "layer-storage",
-      "name": "Storage Adapters & Persistence",
+      "name": "Storage Adapters & Persistence Engines",
       "desc": "Capability contracts, Stoolap local adapter, PostgreSQL authoritative adapter, metadata persistence, and blob storage.",
       "icon": "database"
     },
@@ -44,81 +44,40 @@ window.AEQUORA_CRATES_DATA = {
       "icon": "activity"
     },
     {
+      "id": "layer-platform",
+      "name": "Platform Runtimes, Bindings & Desktop/Mobile",
+      "desc": "Cross-platform bindings for Android, iOS, macOS, Windows, Linux, Dioxus UI, and desktop agent orchestrator.",
+      "icon": "smartphone"
+    },
+    {
       "id": "layer-tooling",
-      "name": "Tooling, Registries & Conformance",
-      "desc": "Umbrella crate, CLI tools, procedural macros, durable registry generators, and conformance test suites.",
+      "name": "Tooling, Registries, CLI & Conformance",
+      "desc": "Umbrella crate, CLI developer tools, procedural macros, durable registry generators, and conformance test suites.",
       "icon": "tool"
     }
   ],
   "crates": [
     {
       "name": "aequora",
+      "version": "0.1.0",
       "layerId": "layer-tooling",
-      "description": {
-        "workspace": true
-      },
-      "docHeader": "Convenient re-exports for the Aequora synchronization workspace.",
+      "description": "Official Aequora Sync component: aequora",
+      "docHeader": "Stable public facade for the Aequora Rust SDK.  Most applications should depend on this crate plus explicitly selected adapter crates. The facade exposes semantic client/server concepts, not journal rows, cursors, database drivers, HTTP frameworks, scheduler queues, or runtime topology.",
       "dependencies": [
-        "aequora-admission",
-        "aequora-admin",
-        "aequora-audit",
-        "aequora-authority",
-        "aequora-axum",
-        "aequora-blob",
-        "aequora-bootstrap",
+        "aequora-adapter-sdk",
         "aequora-client",
-        "aequora-clock",
-        "aequora-codec",
-        "aequora-conflict",
-        "aequora-compute",
-        "aequora-conformance",
-        "aequora-compat",
-        "aequora-coordination",
-        "aequora-crypto",
-        "aequora-diagnostics",
-        "aequora-config",
-        "aequora-crdt",
-        "aequora-executor",
-        "aequora-feed",
-        "aequora-governance",
-        "aequora-http",
-        "aequora-integrity",
-        "aequora-journal",
-        "aequora-jobs",
-        "aequora-legacy",
-        "aequora-legacy-api",
-        "aequora-live",
-        "aequora-macros",
-        "aequora-metadata",
-        "aequora-mapping",
-        "aequora-migration",
-        "aequora-observability",
-        "aequora-partition",
-        "aequora-performance",
-        "aequora-protocol",
-        "aequora-profile",
-        "aequora-replay",
-        "aequora-region",
+        "aequora-operation",
         "aequora-registry-generated",
-        "aequora-registry-types",
-        "aequora-queue",
-        "aequora-quic",
-        "aequora-routing",
-        "aequora-scheduler",
-        "aequora-security",
-        "aequora-scope",
-        "aequora-schema",
         "aequora-server",
-        "aequora-side-effects",
-        "aequora-store",
+        "aequora-types",
+        "aequora-executor",
+        "aequora-macros",
+        "aequora-profile",
+        "aequora-axum",
+        "aequora-http",
         "aequora-store-postgres",
         "aequora-store-stoolap",
-        "aequora-testkit",
-        "aequora-transport",
-        "aequora-types",
-        "aequora-validator",
-        "aequora-workflow",
-        "tokio"
+        "aequora-testkit"
       ],
       "traits": [],
       "structs": [],
@@ -128,7 +87,54 @@ window.AEQUORA_CRATES_DATA = {
       "totalEnums": 0
     },
     {
+      "name": "aequora-adapter-sdk",
+      "version": "0.1.0",
+      "layerId": "layer-storage",
+      "description": "Stable extension contracts for third-party Aequora adapters",
+      "docHeader": "Stable extension contracts for storage, transport, identity, and domain providers.  Implementors receive semantic requests rather than internal cursors, journal transactions, or framework types. Core cursor ordering, authority, idempotency, and identity semantics are not extension points.",
+      "dependencies": [
+        "aequora-conformance",
+        "aequora-operation",
+        "aequora-registry-types",
+        "aequora-types",
+        "async-trait",
+        "serde",
+        "thiserror"
+      ],
+      "traits": [
+        "ClientStore",
+        "SyncTransport",
+        "CredentialProvider",
+        "ObservationSink",
+        "AuthorityService",
+        "DomainHandler",
+        "Authenticator"
+      ],
+      "structs": [
+        "DomainId",
+        "Credential",
+        "ClientIdentity",
+        "AdapterError",
+        "OperationSnapshot",
+        "DurableClientStatus",
+        "ConflictId",
+        "ConflictSummary",
+        "ConflictResolution",
+        "ExchangeSummary",
+        "ExchangeContext",
+        "NoopObservationSink"
+      ],
+      "enums": [
+        "AdapterErrorKind",
+        "DomainOutcome"
+      ],
+      "totalTraits": 7,
+      "totalStructs": 13,
+      "totalEnums": 2
+    },
+    {
       "name": "aequora-admin",
+      "version": "0.1.0",
       "layerId": "layer-control",
       "description": "Database-neutral operational control-plane contracts for Aequora",
       "docHeader": "Runtime-, transport-, and database-neutral operational control-plane contracts.  Mutations enter through [`AdminService`], which binds authorization, stable idempotency, reviewed plans, approvals, subsystem execution, postcondition verification, and audit. Storage adapters implement [`AdminStore`]; HTTP, CLI, and UI layers only map typed DTOs to this API.",
@@ -141,61 +147,35 @@ window.AEQUORA_CRATES_DATA = {
         "uuid"
       ],
       "traits": [
-        "AdminAuditSink",
-        "AdminCommandExecutor",
-        "AdminReadProvider",
         "AdminStore",
-        "MaintenanceStateStore"
+        "AdminCommandExecutor",
+        "AdminAuditSink",
+        "MaintenanceStateStore",
+        "AdminReadProvider"
       ],
       "structs": [
+        "AdminPrincipal",
+        "AdminTarget",
+        "ConfigGeneration",
+        "SafetySnapshot",
+        "AdminPlan",
+        "PlanReference",
         "AdminAction",
         "AdminApproval",
-        "AdminAuditEvent",
-        "AdminCapabilities",
-        "AdminListenerPolicy",
         "AdminOperationRecord",
-        "AdminPlan",
-        "AdminPrincipal",
-        "AdminReadService",
-        "AdminService",
-        "AdminTarget",
-        "AuthorityStatusView",
-        "ConfigGeneration",
-        "CryptoKeyView",
-        "DynamicConfigRecord",
-        "DynamicConfigRegistry",
         "ExecutionResult",
-        "HealthCheckView",
-        "InMemoryAdminStore",
-        "InMemoryMaintenanceStateStore",
-        "JobStatusView",
-        "MaintenanceState",
-        "PlanReference",
-        "RegionStatusView",
-        "SafetySnapshot",
-        "SnapshotStatusView"
+        "AdminAuditEvent",
+        "AdminService"
       ],
       "enums": [
+        "PermissionId",
         "AdminActionKind",
-        "AdminAuditEventKind",
-        "AdminAuthConfiguration",
-        "AdminBindScope",
-        "AdminCommand",
-        "AdminError",
-        "AdminErrorCode",
-        "AdminListenerState",
-        "AdminOperationStatus",
-        "AdminQuery",
         "AdminReasonCode",
-        "AdminResultCode",
-        "AdminView",
-        "AdminWireFormat",
-        "ApprovalStatus",
         "AssuranceLevel",
-        "BeginOperation",
-        "BrowserSessionPolicy",
-        "DestructiveActionPolicy",
-        "DynamicPolicy"
+        "RiskClass",
+        "MaintenanceMode",
+        "DynamicPolicy",
+        "AdminCommand"
       ],
       "totalTraits": 5,
       "totalStructs": 26,
@@ -203,6 +183,7 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-admission",
+      "version": "0.1.0",
       "layerId": "layer-control",
       "description": "Runtime-neutral hierarchical admission and overload policy for Aequora",
       "docHeader": "Runtime-neutral overload protection for every expensive Aequora resource domain.  Admission state is deliberately ephemeral. Required intent must remain in a durable client outbox, server job table, or side-effect outbox; bounded queues in this crate are scheduling aids and never a durable source of truth.",
@@ -213,47 +194,46 @@ window.AEQUORA_CRATES_DATA = {
         "serde",
         "thiserror"
       ],
-      "traits": [
-        "AdmissionController"
+      "traits": [],
+      "structs": [],
+      "enums": [],
+      "totalTraits": 0,
+      "totalStructs": 0,
+      "totalEnums": 0
+    },
+    {
+      "name": "aequora-agent",
+      "version": "0.1.0",
+      "layerId": "layer-platform",
+      "description": "Local desktop agent ownership, authenticated IPC, and diagnostics contracts for Aequora",
+      "docHeader": "Runtime-neutral state machine for a current-user Aequora desktop agent.  Socket/named-pipe servers and database adapters are supplied by application crates.",
+      "dependencies": [
+        "aequora-coordination",
+        "aequora-desktop-runtime",
+        "aequora-ipc-protocol",
+        "serde",
+        "thiserror"
       ],
+      "traits": [],
       "structs": [
-        "AdmissionMetricsSnapshot",
-        "AdmissionPermit",
-        "AdmissionPolicy",
-        "BrownoutPolicy",
-        "ClassBudget",
-        "CostUnits",
-        "FairQueue",
-        "FairQueueConfig",
-        "HierarchicalAdmission",
-        "LoadPolicy",
-        "LoadSignals",
-        "LoadStateTracker",
-        "LoadThresholds",
-        "PriorityRule",
-        "QueuedWork",
-        "RateLimit",
-        "RequestLimits",
-        "RequestShape",
-        "ResourceBudget",
-        "ServerPriorityPolicy",
-        "TenantAdmissionPolicy",
-        "TokenBucket",
-        "WorkDescriptor"
+        "AgentSession",
+        "StoreRegistry",
+        "StoreRegistration",
+        "AgentCoordinator",
+        "AgentDiagnostics"
       ],
       "enums": [
-        "AdmissionRejection",
-        "LoadState",
-        "PolicyError",
-        "QueueRejection",
-        "ResourceDomain"
+        "AgentState",
+        "CommandRoute",
+        "AgentError"
       ],
-      "totalTraits": 1,
-      "totalStructs": 23,
-      "totalEnums": 5
+      "totalTraits": 0,
+      "totalStructs": 5,
+      "totalEnums": 3
     },
     {
       "name": "aequora-audit",
+      "version": "0.1.0",
       "layerId": "layer-security",
       "description": "Canonical business audit, provenance, chaining, query, and explainability contracts for Aequora",
       "docHeader": "Canonical business-audit, provenance, tamper-evidence, query, and explanation contracts.  Sync journals replicate state, operation ledgers deduplicate effects, and logs diagnose runtime behavior. This crate defines a fourth, independent history: durable business audit evidence. It owns no database, network, cryptographic signing key, localization, or UI dependency.",
@@ -271,39 +251,27 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "structs": [
         "AuditActionId",
-        "AuditChange",
-        "AuditCheckpoint",
-        "AuditEvent",
-        "AuditExportManifest",
         "AuditFieldId",
-        "AuditFieldPolicy",
-        "AuditPageCursor",
-        "AuditPolicy",
-        "AuditProvenance",
-        "AuditQuery",
-        "AuditReason",
-        "AuditRetentionDecision",
-        "AuditSequence",
+        "ReasonCode",
         "AuditTimestamp",
-        "ChainedAuditRecord",
-        "FieldProvenance",
-        "ReasonCode"
+        "AuditSequence",
+        "AuditChange",
+        "AuditProvenance",
+        "AuditReason",
+        "AuditEvent",
+        "AuditFieldPolicy",
+        "AuditPolicy",
+        "ChainedAuditRecord"
       ],
       "enums": [
-        "AuditAccess",
+        "AuditSubject",
         "AuditActor",
         "AuditCategory",
-        "AuditChangeKind",
-        "AuditDurability",
-        "AuditError",
-        "AuditOrigin",
         "AuditOutcome",
-        "AuditPartition",
+        "AuditDurability",
         "AuditRetentionClass",
-        "AuditSubject",
-        "AuditValue",
         "AuditValuePolicy",
-        "ExplanationLevel"
+        "AuditValue"
       ],
       "totalTraits": 2,
       "totalStructs": 18,
@@ -311,6 +279,7 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-authority",
+      "version": "0.1.0",
       "layerId": "layer-security",
       "description": "Authority epochs, failover fencing, promotion, fork detection, and recovery policy for Aequora",
       "docHeader": "Database-neutral authority identity, failover fencing, promotion, fork detection, and recovery.  Infrastructure remains responsible for physically fencing independent database copies. This crate makes that evidence explicit and enforces the application-level state machine at every authoritative write boundary.",
@@ -324,41 +293,28 @@ window.AEQUORA_CRATES_DATA = {
         "ExternalEpochRegistry"
       ],
       "structs": [
-        "AuthorityArtifactBinding",
-        "AuthorityCommitContext",
-        "AuthorityController",
-        "AuthorityDescriptor",
         "AuthorityFenceToken",
-        "AuthorityPromotionPlan",
-        "AuthorityPromotionPolicy",
         "AuthorityState",
-        "AuthorityTransitionManifest",
-        "BackupAuthorityMetadata",
-        "ClientAuthorityState",
-        "InMemoryEpochRegistry",
-        "JournalCheckpoint",
-        "OperationRecoveryRecord",
+        "AuthorityDescriptor",
+        "AuthorityCommitContext",
+        "AuthorityPromotionPolicy",
         "PromotionEvidence",
-        "PromotionOutcome",
         "PromotionRequest",
-        "RecoveryVerification"
+        "AuthorityTransitionManifest",
+        "PromotionOutcome",
+        "AuthorityPromotionPlan",
+        "RecoveryVerification",
+        "JournalCheckpoint"
       ],
       "enums": [
-        "AuthorityArtifactKind",
-        "AuthorityError",
-        "AuthorityPermission",
         "AuthorityRole",
         "AuthorityRuntimeMode",
+        "PromotionClass",
+        "TransitionReason",
+        "PromotionReadiness",
         "CheckpointComparison",
         "CursorDisposition",
-        "EpochOperationAction",
-        "EpochOperationResolution",
-        "EpochOperationState",
-        "EpochRecoveryPolicy",
-        "EpochTransitionPhase",
-        "PromotionClass",
-        "PromotionReadiness",
-        "TransitionReason"
+        "EpochRecoveryPolicy"
       ],
       "totalTraits": 1,
       "totalStructs": 18,
@@ -366,10 +322,9 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-axum",
+      "version": "0.1.0",
       "layerId": "layer-protocol",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-axum",
       "docHeader": "Thin Axum boundary for framed Postcard exchanges.",
       "dependencies": [
         "aequora-admission",
@@ -388,26 +343,30 @@ window.AEQUORA_CRATES_DATA = {
         "tokio"
       ],
       "traits": [
+        "HttpAuthenticator",
         "ReadinessProbe"
       ],
       "structs": [
-        "AxumConfig",
+        "PresentedCredential",
+        "RequestContext",
+        "ServerLifecycle",
         "ReadinessFn",
-        "ServerLifecycle"
+        "AxumConfig",
+        "ApiErrorEnvelope"
       ],
       "enums": [
+        "AuthenticationFailure",
         "DrainOutcome"
       ],
-      "totalTraits": 1,
-      "totalStructs": 3,
-      "totalEnums": 1
+      "totalTraits": 2,
+      "totalStructs": 6,
+      "totalEnums": 2
     },
     {
       "name": "aequora-blob",
+      "version": "0.1.0",
       "layerId": "layer-storage",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-blob",
       "docHeader": "Content-addressed blob metadata kept outside normal synchronization operation batches.",
       "dependencies": [
         "async-trait",
@@ -417,15 +376,15 @@ window.AEQUORA_CRATES_DATA = {
         "thiserror"
       ],
       "traits": [
-        "BlobDownloadSink",
         "BlobStore",
         "BlobUploadSource",
-        "StreamingBlobStore"
+        "StreamingBlobStore",
+        "BlobDownloadSink"
       ],
       "structs": [
         "BlobDigest",
-        "BlobManifest",
         "BlobRef",
+        "BlobManifest",
         "InMemoryBlobStore"
       ],
       "enums": [
@@ -436,7 +395,28 @@ window.AEQUORA_CRATES_DATA = {
       "totalEnums": 1
     },
     {
+      "name": "aequora-blob-store",
+      "version": "0.1.0",
+      "layerId": "layer-storage",
+      "description": "Content-addressed local blob metadata and publication contracts for Aequora",
+      "docHeader": "Content-addressed blobs remain staged until their digest is verified.",
+      "dependencies": [
+        "aequora-storage-core",
+        "blake3",
+        "serde"
+      ],
+      "traits": [],
+      "structs": [
+        "BlobMetadata"
+      ],
+      "enums": [],
+      "totalTraits": 0,
+      "totalStructs": 1,
+      "totalEnums": 0
+    },
+    {
       "name": "aequora-bootstrap",
+      "version": "0.1.0",
       "layerId": "layer-integrity",
       "description": "Database-neutral large snapshot manifests and resumable bootstrap workflow for Aequora",
       "docHeader": "Durable, bounded, and transport-neutral large snapshot bootstrap contracts.  This crate defines portable manifests, deterministic chunks, restart guards, snapshot leases, staging generations, and atomic activation evidence. Database transactions, object storage, authorization, and application payload interpretation stay in adapters.",
@@ -452,46 +432,35 @@ window.AEQUORA_CRATES_DATA = {
         "uuid"
       ],
       "traits": [
-        "SnapshotChunkSource",
-        "SnapshotLeaseStore",
         "SnapshotReadView",
+        "SnapshotSource",
+        "SnapshotChunkSource",
         "SnapshotSink",
-        "SnapshotSource"
+        "SnapshotLeaseStore"
       ],
       "structs": [
-        "ActivationEvidence",
-        "ActivationOutcome",
-        "BootstrapJob",
         "BootstrapJobId",
-        "BootstrapPreflight",
-        "BootstrapStatus",
-        "BootstrapStoreError",
-        "BuiltSnapshot",
-        "ChunkDescriptor",
-        "ChunkId",
-        "ChunkProgress",
-        "ChunkRead",
-        "ChunkingConfig",
-        "EntityRange",
-        "PendingIntentPlan",
-        "RangeResumeGuard",
         "SnapshotBoundary",
-        "SnapshotChunk",
-        "SnapshotInstallCapability",
-        "SnapshotLease",
+        "ChunkId",
+        "EntityRange",
+        "ChunkDescriptor",
         "SnapshotManifest",
-        "SnapshotRequest",
-        "VerifiedActivation"
+        "SnapshotChunk",
+        "BuiltSnapshot",
+        "ChunkingConfig",
+        "ChunkProgress",
+        "PendingIntentPlan",
+        "BootstrapJob"
       ],
       "enums": [
-        "BootstrapError",
-        "BootstrapMutationPolicy",
-        "BootstrapState",
-        "BootstrapStoreErrorKind",
-        "ChunkLocation",
-        "ChunkState",
         "CompressionKind",
-        "SnapshotInstallFeature"
+        "ChunkLocation",
+        "BootstrapState",
+        "ChunkState",
+        "BootstrapMutationPolicy",
+        "SnapshotInstallFeature",
+        "BootstrapError",
+        "BootstrapStoreErrorKind"
       ],
       "totalTraits": 5,
       "totalStructs": 23,
@@ -499,18 +468,21 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-cli",
+      "version": "0.1.0",
       "layerId": "layer-tooling",
       "description": "Payload-free adapter diagnostics and verification for Aequora",
-      "docHeader": "",
+      "docHeader": "Application composition for the `aequora` command-line client.",
       "dependencies": [
         "aequora-admin",
         "aequora-authority",
         "aequora-bootstrap",
+        "aequora-cli-core",
         "aequora-compat",
         "aequora-conformance",
         "aequora-diagnostics",
         "aequora-feed",
         "aequora-integrity",
+        "aequora-inspect",
         "aequora-legacy",
         "aequora-store",
         "aequora-store-postgres",
@@ -521,6 +493,7 @@ window.AEQUORA_CRATES_DATA = {
         "aequora-region",
         "aequora-schema",
         "aequora-security",
+        "aequora-devtools",
         "aequora-types",
         "hex",
         "ron",
@@ -536,18 +509,59 @@ window.AEQUORA_CRATES_DATA = {
       "totalEnums": 0
     },
     {
+      "name": "aequora-cli-core",
+      "version": "0.1.0",
+      "layerId": "layer-tooling",
+      "description": "Typed command, policy, output, and safety contracts for the Aequora CLI",
+      "docHeader": "Typed, transport-neutral contracts for Aequora command-line clients.  This crate deliberately does not own synchronization, storage, migration execution, or control-plane semantics. It validates CLI intent and renders stable envelopes around results returned by the public SDK and control-plane clients.",
+      "dependencies": [
+        "ron",
+        "serde",
+        "serde_json",
+        "thiserror"
+      ],
+      "traits": [],
+      "structs": [
+        "SafeDetails",
+        "CliErrorEnvelope",
+        "GlobalOptions",
+        "CliRequest",
+        "CommandPolicy",
+        "ApplyIntent",
+        "MigrationIdentity",
+        "MigrationPreconditions",
+        "DoctorCheck",
+        "DoctorReport",
+        "MachineEnvelope"
+      ],
+      "enums": [
+        "CliExitCode",
+        "ErrorCode",
+        "RetryClass",
+        "OutputFormat",
+        "ColorChoice",
+        "LogFormat",
+        "CommandName",
+        "Command"
+      ],
+      "totalTraits": 0,
+      "totalStructs": 11,
+      "totalEnums": 18
+    },
+    {
       "name": "aequora-client",
+      "version": "0.1.0",
       "layerId": "layer-engine",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-client",
       "docHeader": "One-shot client synchronization and atomic reconciliation.",
       "dependencies": [
+        "aequora-adapter-sdk",
         "aequora-codec",
         "aequora-coordination",
         "aequora-diagnostics",
         "aequora-live",
         "aequora-observability",
+        "aequora-operation",
         "aequora-protocol",
         "aequora-queue",
         "aequora-region",
@@ -560,74 +574,37 @@ window.AEQUORA_CRATES_DATA = {
         "thiserror",
         "tokio"
       ],
-      "traits": [
-        "ClientResourceAdmission",
-        "PlatformResourceMonitor"
-      ],
+      "traits": [],
       "structs": [
+        "ClientReadSession",
+        "RetryConfig",
         "AdaptiveBatchConfig",
         "AdaptiveBatcher",
-        "AdmissionLimits",
-        "AequoraClient",
-        "BootstrapOutcome",
-        "ClientCapabilityProfile",
         "ClientConfig",
-        "ClientDiagnosticSnapshot",
-        "ClientDiagnostics",
-        "ClientMemoryLimits",
-        "ClientNetworkPolicy",
-        "ClientPowerPolicy",
-        "ClientReadSession",
-        "ClientResourceContext",
-        "ClientResourceMetrics",
-        "ClientResourcePolicy",
-        "ClientSyncEngine",
-        "ClientSyncEngineBuilder",
-        "ClientThermalPolicy",
-        "ClientUserDiagnostics",
-        "ClientWork",
-        "CoordinatorClosed",
-        "DataBudget",
-        "DataBudgetUsage",
-        "DefaultResourceAdmission",
-        "DiagnosticRing",
-        "DurableWorkCheckpoint",
-        "EvictionCandidate",
-        "EvictionPlan",
-        "LifecycleActions"
+        "SyncOutcome",
+        "SyncSummary",
+        "BootstrapOutcome",
+        "SyncHealth",
+        "SyncCoordinatorConfig",
+        "MultiProcessCoordinatorConfig",
+        "CoordinatorClosed"
       ],
       "enums": [
-        "AppLifecycleEvent",
-        "BackgroundBudget",
-        "CacheRetention",
-        "CheckpointError",
-        "ClientBuildError",
-        "ClientCapabilityClass",
-        "ClientError",
-        "ClientResourceLogEvent",
-        "ClientResourceProfile",
-        "ClientStatus",
-        "ClientWorkKind",
-        "CompressionPreference",
+        "SyncTrigger",
+        "SyncStatus",
         "CoordinatorStatus",
-        "CpuClass",
-        "EvictionReason",
-        "LocalCommitReceiptError",
-        "MemoryClass",
-        "NetworkAdmission",
-        "NetworkWorkClass",
-        "PolicyError"
+        "ClientError",
+        "ClientBuildError"
       ],
-      "totalTraits": 2,
-      "totalStructs": 49,
-      "totalEnums": 32
+      "totalTraits": 0,
+      "totalStructs": 18,
+      "totalEnums": 5
     },
     {
       "name": "aequora-clock",
+      "version": "0.1.0",
       "layerId": "layer-core",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-clock",
       "docHeader": "Hybrid logical clocks for causal metadata.",
       "dependencies": [
         "aequora-types"
@@ -646,10 +623,9 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-codec",
+      "version": "0.1.0",
       "layerId": "layer-protocol",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-codec",
       "docHeader": "Checksummed framing and serialization codecs.",
       "dependencies": [
         "aequora-types",
@@ -664,15 +640,15 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [],
       "structs": [
+        "EncodeOptions",
         "DecodeLimits",
         "DecodedFrame",
-        "EncodeOptions",
         "FrameHeader"
       ],
       "enums": [
-        "CodecError",
         "Compression",
-        "MessageKind"
+        "MessageKind",
+        "CodecError"
       ],
       "totalTraits": 0,
       "totalStructs": 4,
@@ -680,7 +656,8 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-compat",
-      "layerId": "layer-protocol",
+      "version": "0.1.0",
+      "layerId": "layer-tooling",
       "description": "Runtime-neutral protocol negotiation and compatibility governance for Aequora",
       "docHeader": "Protocol negotiation, compatibility governance, and safe evolution contracts.  The crate is database-, transport-, and async-runtime-neutral. Hosts may reload immutable policy snapshots atomically, route the resulting session profile through any transport, and keep durable local intent untouched when compatibility blocks synchronization.",
       "dependencies": [
@@ -690,67 +667,20 @@ window.AEQUORA_CRATES_DATA = {
         "serde",
         "thiserror"
       ],
-      "traits": [
-        "OperationUpcaster"
-      ],
-      "structs": [
-        "AdapterCompatibilityManifest",
-        "AuthorityDescriptorHint",
-        "BlockedBuildRange",
-        "CapabilityDescriptor",
-        "CapabilityId",
-        "CapabilitySet",
-        "ClientBuildId",
-        "ClientBuildPolicy",
-        "ClientCompatibilityRuntime",
-        "ClientHello",
-        "ClientSecurityPolicy",
-        "CompatibilityFailure",
-        "CompatibilityPolicy",
-        "CompatibilityPolicyGeneration",
-        "CompatibilityRegistry",
-        "CompatibilityReport",
-        "DurableIntentEvidence",
-        "ExtensionSection",
-        "FleetCapabilities",
-        "MessageKind",
-        "NegotiationTranscript",
-        "NodeCapabilities",
-        "OperationDescriptor",
-        "OperationKindId",
-        "PlatformId",
-        "PossiblySentOperation",
-        "ProtocolDescriptor",
-        "ProtocolHeader",
-        "ProtocolPolicy",
-        "SemanticBuildVersion"
-      ],
+      "traits": [],
+      "structs": [],
       "enums": [
-        "BuildDisposition",
-        "CapabilityAvailability",
-        "CapabilityCategory",
-        "CapabilityRequirementKind",
-        "ClientCompatibilityState",
-        "CompatibilityError",
-        "CompatibilityFailureCode",
-        "CompatibilityMode",
-        "CompatibilityResult",
-        "CompatibilityWarning",
-        "FeatureState",
-        "OperationAdmission",
-        "RecoveryInstruction",
-        "SupportStatus"
+        "CompatibilityError"
       ],
-      "totalTraits": 1,
-      "totalStructs": 37,
-      "totalEnums": 14
+      "totalTraits": 0,
+      "totalStructs": 0,
+      "totalEnums": 1
     },
     {
       "name": "aequora-compute",
-      "layerId": "layer-control",
-      "description": {
-        "workspace": true
-      },
+      "version": "0.1.0",
+      "layerId": "layer-tooling",
+      "description": "Official Aequora Sync component: aequora-compute",
       "docHeader": "Dedicated Rayon execution boundary for CPU-heavy work initiated by Tokio tasks.",
       "dependencies": [
         "rayon",
@@ -771,10 +701,9 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-config",
-      "layerId": "layer-control",
-      "description": {
-        "workspace": true
-      },
+      "version": "0.1.0",
+      "layerId": "layer-tooling",
+      "description": "Official Aequora Sync component: aequora-config",
       "docHeader": "Validated, secret-free RON configuration for Aequora runtime components.",
       "dependencies": [
         "aequora-admission",
@@ -798,25 +727,23 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [],
       "structs": [
-        "AdaptivePushConfig",
         "AequoraConfig",
-        "CompressionConfig",
-        "ComputePoolConfig",
-        "CoordinatorConfig",
-        "IntegrityConfig",
-        "OperationalConfig",
-        "OutboxOptimizationConfig",
+        "Secret",
         "ProtocolConfig",
-        "PullConfig",
         "PushConfig",
-        "ResourceLimitsConfig",
+        "AdaptivePushConfig",
+        "PullConfig",
         "RetryPolicyConfig",
-        "Secret"
+        "ComputePoolConfig",
+        "CompressionConfig",
+        "ResourceLimitsConfig",
+        "CoordinatorConfig",
+        "OutboxOptimizationConfig"
       ],
       "enums": [
+        "DeploymentProfile",
         "CompressionAlgorithm",
-        "ConfigError",
-        "DeploymentProfile"
+        "ConfigError"
       ],
       "totalTraits": 0,
       "totalStructs": 14,
@@ -824,10 +751,9 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-conflict",
+      "version": "0.1.0",
       "layerId": "layer-engine",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-conflict",
       "docHeader": "Database-independent optimistic-version conflict detection.",
       "dependencies": [
         "aequora-protocol",
@@ -838,25 +764,25 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [
         "ConflictResolver",
-        "FinancialOperation",
         "MergeStrategy",
-        "TypedOperation"
+        "TypedOperation",
+        "FinancialOperation"
       ],
       "structs": [
+        "MergeInput",
+        "MergeError",
+        "RejectConflicts",
+        "FinancialPolicyError",
         "ConflictPolicyRegistry",
+        "FieldValue",
         "FieldSet",
         "FieldSetMerger",
-        "FieldValue",
-        "FinancialPolicyError",
-        "LastWriterWinsMerger",
-        "MergeError",
-        "MergeInput",
-        "RejectConflicts",
-        "TimestampedValue"
+        "TimestampedValue",
+        "LastWriterWinsMerger"
       ],
       "enums": [
-        "MergeDecision",
-        "VersionCheck"
+        "VersionCheck",
+        "MergeDecision"
       ],
       "totalTraits": 4,
       "totalStructs": 10,
@@ -864,6 +790,7 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-conformance",
+      "version": "0.1.0",
       "layerId": "layer-tooling",
       "description": "Database-neutral conformance and certification contracts for Aequora",
       "docHeader": "Deterministic, database-neutral conformance and certification contracts.  This crate certifies observable semantics. It deliberately has no database, network, runtime, filesystem, or process dependency; adapters provide observations and applications decide how to persist or publish the resulting evidence bundle.",
@@ -880,34 +807,28 @@ window.AEQUORA_CRATES_DATA = {
         "SignatureVerifier"
       ],
       "structs": [
-        "ArtifactSignature",
-        "CapabilityManifest",
-        "CatalogRecord",
-        "CertificationArtifact",
-        "CertificationBundle",
-        "CertificationCatalog",
-        "CertificationRequest",
-        "DeploymentCertificationPolicy",
-        "EvidenceFile",
+        "SubjectIdentity",
         "ExecutionEnvironment",
+        "TestDefinition",
+        "TestObservation",
+        "CapabilityManifest",
         "InvariantCoverage",
         "PerformanceCharacterization",
-        "SubjectIdentity",
-        "TestDefinition",
-        "TestObservation"
+        "CertificationArtifact",
+        "CertificationRequest",
+        "EvidenceFile",
+        "CertificationBundle",
+        "ArtifactSignature"
       ],
       "enums": [
-        "CertificationResult",
-        "CertificationStatus",
-        "CertificationTier",
         "ConformanceDomain",
-        "ConformanceError",
+        "CertificationTier",
         "ConformanceProfile",
-        "DeploymentDecision",
-        "EnforcementMode",
         "TestStatus",
+        "CertificationResult",
+        "VerificationMethod",
         "TrustLevel",
-        "VerificationMethod"
+        "CertificationStatus"
       ],
       "totalTraits": 1,
       "totalStructs": 15,
@@ -915,7 +836,8 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-coordination",
-      "layerId": "layer-control",
+      "version": "0.1.0",
+      "layerId": "layer-integrity",
       "description": "Database-neutral local lease and fencing contracts for Aequora",
       "docHeader": "Database-neutral identities and deterministic state transitions for local coordinator election.  Storage adapters persist these transitions atomically. Wall-clock acquisition decisions use a timestamp supplied by the adapter or host; fencing tokens protect correctness after clock skew, suspension, or an ambiguous process failure.",
       "dependencies": [
@@ -925,18 +847,18 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [],
       "structs": [
-        "CoordinationSnapshot",
         "FencingToken",
+        "LocalStoreGeneration",
         "LeaseGrant",
         "LeaseRequest",
-        "LeaseState",
-        "LocalStoreGeneration"
+        "CoordinationSnapshot",
+        "LeaseState"
       ],
       "enums": [
-        "CoordinationError",
         "LeaseKind",
         "LocalCoordinationSupport",
-        "LocalProcessMode"
+        "LocalProcessMode",
+        "CoordinationError"
       ],
       "totalTraits": 0,
       "totalStructs": 6,
@@ -944,10 +866,9 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-crdt",
-      "layerId": "layer-integrity",
-      "description": {
-        "workspace": true
-      },
+      "version": "0.1.0",
+      "layerId": "layer-core",
+      "description": "Official Aequora Sync component: aequora-crdt",
       "docHeader": "Small convergent data types and an opt-in Postcard conflict merger.",
       "dependencies": [
         "aequora-conflict",
@@ -971,6 +892,7 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-crypto",
+      "version": "0.1.0",
       "layerId": "layer-security",
       "description": "Provider-neutral cryptographic integrity, signing, encryption, and trust contracts for Aequora",
       "docHeader": "Provider-neutral cryptographic integrity and confidentiality for Aequora.  This crate composes reviewed primitives. It deliberately does not own transport TLS, application authorization, cloud KMS credentials, platform keystores, or domain-specific E2E protocols. Secret key types are non-serializable, redact `Debug`, and zeroize on drop.",
@@ -990,75 +912,63 @@ window.AEQUORA_CRATES_DATA = {
         "uuid",
         "zeroize"
       ],
+      "traits": [],
+      "structs": [],
+      "enums": [],
+      "totalTraits": 0,
+      "totalStructs": 0,
+      "totalEnums": 0
+    },
+    {
+      "name": "aequora-desktop-runtime",
+      "version": "0.1.0",
+      "layerId": "layer-platform",
+      "description": "Platform-neutral desktop lifecycle, coordination, and OS integration contracts for Aequora",
+      "docHeader": "Database-, runtime-, transport-, and UI-neutral desktop integration contracts.  Hosts translate operating-system signals into these values. Durable adapters remain responsible for atomically persisting coordinator leases, outbox entries, and cursors.",
+      "dependencies": [
+        "aequora-coordination",
+        "async-trait",
+        "serde",
+        "thiserror",
+        "zeroize"
+      ],
       "traits": [
-        "ArtifactContent",
-        "CryptoKeyStore",
-        "EncryptionKeyProvider",
-        "KeyProvider"
+        "DesktopSecureStore",
+        "DesktopLifecycleSource",
+        "DesktopNetworkMonitor",
+        "DesktopAutostart",
+        "DesktopNotificationHost",
+        "DesktopFileIntegration"
       ],
       "structs": [
-        "AequoraCrypto",
-        "AequoraCryptoBuilder",
-        "ArtifactSigningContext",
-        "AssociatedData",
-        "CryptoPolicy",
-        "CryptoPolicyVersion",
-        "CryptoTimestamp",
-        "DataEncryptionKey",
-        "DeviceKeyRecord",
-        "DeviceKeyRegistry",
-        "E2eKeyEpoch",
-        "EncryptedPayload",
-        "InMemoryEncryptionKeyProvider",
-        "InMemorySigningKeyProvider",
-        "KeyDestructionEvidence",
-        "KeyDestructionReceipt",
-        "KeyDestructionRequest",
-        "KeyLifecycleEvent",
-        "KeyRecord",
-        "KeyReference",
-        "KeyReferenceIndex",
-        "KeyRegistryGeneration",
-        "KeyRegistryManifest",
-        "ProtectedDomainPolicy",
-        "ProtectedPayload",
-        "PublicKeyBytes",
-        "RegistryAcceptance",
-        "ServerPlaintextResponsibility",
-        "SignatureBytes",
-        "SignatureEnvelope"
+        "NetworkContext",
+        "PowerContext",
+        "DesktopPolicy",
+        "DesktopCoordinator",
+        "DesktopSession",
+        "StoreBinding",
+        "SecretBytes"
       ],
       "enums": [
-        "ArtifactType",
-        "CanonicalError",
-        "CheckpointScope",
-        "CryptoBuildError",
-        "CryptoProfile",
-        "CryptoRequirement",
-        "DigestAlgorithm",
-        "E2eScheme",
-        "EncryptionAlgorithm",
-        "EncryptionError",
-        "KeyDestructionDecision",
-        "KeyIdentity",
-        "KeyLifecycleError",
-        "KeyLifecycleEventKind",
-        "KeyPurpose",
-        "KeyStatus",
-        "PayloadProtectionMode",
-        "PolicyError",
-        "ProtectedPayloadError",
-        "RegistryError"
+        "RuntimeMode",
+        "DesktopLifecycle",
+        "NetworkAvailability",
+        "NetworkCost",
+        "NetworkPath",
+        "ThermalState",
+        "StoragePressure",
+        "WorkClass"
       ],
-      "totalTraits": 4,
-      "totalStructs": 37,
-      "totalEnums": 24
+      "totalTraits": 6,
+      "totalStructs": 7,
+      "totalEnums": 13
     },
     {
       "name": "aequora-dev",
+      "version": "0.1.0",
       "layerId": "layer-tooling",
       "description": "Token-efficient dependency context and architecture checks for Aequora contributors",
-      "docHeader": "",
+      "docHeader": "Token-efficient dependency context and architecture checks for Aequora contributors",
       "dependencies": [
         "aequora-audit",
         "aequora-coordination",
@@ -1072,7 +982,8 @@ window.AEQUORA_CRATES_DATA = {
         "aequora-security",
         "aequora-scope",
         "guppy",
-        "ron"
+        "ron",
+        "serde"
       ],
       "traits": [],
       "structs": [],
@@ -1082,11 +993,36 @@ window.AEQUORA_CRATES_DATA = {
       "totalEnums": 0
     },
     {
+      "name": "aequora-devtools",
+      "version": "0.1.0",
+      "layerId": "layer-tooling",
+      "description": "Deterministic and production-guarded project scaffolding for Aequora",
+      "docHeader": "Deterministic development scaffolding and production safety guards.  This crate only builds plans. The CLI composition layer owns filesystem writes and must present collisions and planned changes before applying them.",
+      "dependencies": [
+        "serde",
+        "thiserror"
+      ],
+      "traits": [],
+      "structs": [
+        "PlannedFile",
+        "ScaffoldPlan"
+      ],
+      "enums": [
+        "EnvironmentClass",
+        "Template",
+        "FileOwnership",
+        "DevelopmentAction",
+        "DevelopmentGuardError"
+      ],
+      "totalTraits": 0,
+      "totalStructs": 2,
+      "totalEnums": 5
+    },
+    {
       "name": "aequora-diagnostics",
+      "version": "0.1.0",
       "layerId": "layer-control",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-diagnostics",
       "docHeader": "Runtime-, transport-, database-, and provider-neutral incident diagnostics.  This crate models bounded evidence collection and sandboxed reproduction. It never treats diagnostic artifacts as authoritative business state and deliberately contains no filesystem, archive, networking, database, cryptographic-key, or production side-effect implementation.",
       "dependencies": [
         "aequora-registry-generated",
@@ -1098,80 +1034,69 @@ window.AEQUORA_CRATES_DATA = {
         "uuid"
       ],
       "traits": [
-        "BundleEncryptor",
-        "BundleSignatureVerifier",
-        "BundleSigner",
-        "DiagnosticProvider",
         "DiagnosticSanitizer",
-        "FailureTraceMinimizer",
+        "DiagnosticProvider",
         "ForensicQueryProvider",
         "IncidentRegistry",
+        "BundleSignatureVerifier",
+        "BundleEncryptor",
+        "BundleSigner",
         "ReplaySandbox"
       ],
       "structs": [
-        "ArchiveObservation",
-        "AuthorityForensicView",
-        "BuildIdentity",
-        "BundleBoundary",
-        "BundlePlan",
-        "BundleVerification",
+        "DurableRegistryProvenance",
+        "TimeRange",
         "ClassifiedValue",
-        "DefaultDiagnosticSanitizer",
-        "DeviceForensicView",
         "DiagnosticEvent",
+        "DiagnosticRingLimits",
+        "DiagnosticRing",
         "DiagnosticPolicy",
         "DiagnosticRecord",
-        "DiagnosticRequest",
-        "DiagnosticRing",
-        "DiagnosticRingLimits",
         "DiagnosticSection",
-        "DurableRegistryProvenance",
-        "EntityForensicView",
-        "EvidenceRef",
-        "HashEntry",
-        "HashInventory",
-        "IncidentBundleManifest",
-        "IncidentBundleRecord",
-        "IncidentBundleSchemaVersion",
-        "IncidentRecord",
-        "IncidentSummary",
-        "JobForensicView",
-        "OperationExplanationInput",
-        "OperationForensicView",
-        "ProtectedBundle"
+        "DefaultDiagnosticSanitizer",
+        "DiagnosticRequest",
+        "IncidentBundleSchemaVersion"
       ],
       "enums": [
-        "BundleProducer",
-        "BundleRetentionDecision",
-        "BundleState",
-        "ClientReconcileState",
-        "ClientSendState",
-        "ClockSource",
-        "ConclusionConfidence",
+        "IncidentClass",
+        "DiagnosticSelector",
         "DataClassification",
-        "DataInclusion",
-        "DiagnosticError",
+        "DiagnosticValue",
         "DiagnosticEventKind",
         "DiagnosticMode",
-        "DiagnosticSectionId",
-        "DiagnosticSelector",
-        "DiagnosticValue",
-        "EvidenceConfidence",
-        "FaultAction",
-        "ForensicView",
-        "IncidentClass",
-        "IncidentState"
+        "DataInclusion",
+        "ProtectionRequirement"
       ],
       "totalTraits": 9,
       "totalStructs": 40,
       "totalEnums": 25
     },
     {
+      "name": "aequora-dioxus",
+      "version": "0.1.0",
+      "layerId": "layer-platform",
+      "description": "Official Aequora Sync component: aequora-dioxus",
+      "docHeader": "Dioxus hooks over Aequora's durable, local-first client SDK.  Reactive values in this crate are views and bounded wake-up hints. Durable application state, outbox intent, operation status, conflicts, scopes, and bootstrap truth remain owned by the configured [`aequora_client::AequoraClient`] and its local store.",
+      "dependencies": [
+        "aequora-adapter-sdk",
+        "aequora-client",
+        "aequora-operation",
+        "aequora-types",
+        "dioxus",
+        "tokio"
+      ],
+      "traits": [],
+      "structs": [],
+      "enums": [],
+      "totalTraits": 0,
+      "totalStructs": 0,
+      "totalEnums": 0
+    },
+    {
       "name": "aequora-executor",
+      "version": "0.1.0",
       "layerId": "layer-engine",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-executor",
       "docHeader": "Application-owned authorization and domain execution boundary.",
       "dependencies": [
         "aequora-protocol",
@@ -1183,31 +1108,29 @@ window.AEQUORA_CRATES_DATA = {
         "thiserror"
       ],
       "traits": [
-        "DomainOperation",
         "OperationExecutor",
+        "DomainOperation",
         "OperationHandler",
-        "PayloadMigrator",
-        "ScopeAuthorizer"
+        "ScopeAuthorizer",
+        "PayloadMigrator"
       ],
       "structs": [
         "AuthContext",
-        "AuthenticatedOperation",
-        "AuthoritativeMutation",
-        "AuthorizedOperation",
-        "CurrentEntity",
-        "DependencyPlan",
-        "DerivedEventProvenance",
-        "ExecutableOperation",
-        "ExecutionError",
         "IncomingOperation",
-        "JobProvenance",
-        "OperationRegistry",
+        "AuthenticatedOperation",
         "TrustedProvenance",
-        "ValidatedOperation"
+        "DerivedEventProvenance",
+        "JobProvenance",
+        "AuthorizedOperation",
+        "ValidatedOperation",
+        "ExecutableOperation",
+        "CurrentEntity",
+        "AuthoritativeMutation",
+        "ExecutionError"
       ],
       "enums": [
-        "DependencyError",
-        "RegistrationError"
+        "RegistrationError",
+        "DependencyError"
       ],
       "totalTraits": 5,
       "totalStructs": 14,
@@ -1215,6 +1138,7 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-feed",
+      "version": "0.1.0",
       "layerId": "layer-control",
       "description": "Database-neutral multi-consumer authoritative change-feed contracts for Aequora",
       "docHeader": "Database-, runtime-, broker-, and projection-neutral multi-consumer change feeds.  The authoritative journal remains the only source of truth. This crate gives each downstream consumer an independent epoch-bound cursor, bounded filtering and batching, fenced work claims, explicit ordering/retention/failure policies, and fail-closed checkpoint/reset/rebuild rules.",
@@ -1229,62 +1153,34 @@ window.AEQUORA_CRATES_DATA = {
         "uuid"
       ],
       "traits": [
-        "BrokerAdapter",
-        "ChangeFeedSource",
         "ConsumerProjector",
-        "ConsumerStore"
+        "ConsumerStore",
+        "ChangeFeedSource",
+        "BrokerAdapter"
       ],
       "structs": [
-        "AckRequest",
-        "BatchLimits",
-        "BrokerReceipt",
-        "ChangeFeedEvent",
-        "ConsumerAdminView",
-        "ConsumerAuthorization",
-        "ConsumerCapabilities",
-        "ConsumerCheckpoint",
-        "ConsumerCursor",
         "ConsumerFencingToken",
-        "ConsumerFilter",
-        "ConsumerIdempotencyLedger",
-        "ConsumerIncidentView",
-        "ConsumerLease",
+        "ChangeFeedEvent",
+        "ConsumerCursor",
         "ConsumerPartitionCursor",
-        "ConsumerQuarantineRecord",
-        "ConsumerRebuildPlan",
+        "ConsumerFilter",
+        "ConsumerAuthorization",
+        "BatchLimits",
         "ConsumerRegistration",
         "ConsumerRegistry",
-        "ConsumerResetPlan",
-        "ConsumerStorageSurface",
-        "DurableEventReceipt",
-        "FeedArchiveSegment",
         "FeedBatch",
-        "FeedBatchManifest",
-        "FeedInvariant",
-        "FeedLag",
-        "IntegrationEvent"
+        "ConsumerIdempotencyLedger",
+        "ConsumerCapabilities"
       ],
       "enums": [
-        "ConsumerBootstrapMode",
-        "ConsumerEpochRecoveryPolicy",
-        "ConsumerFailurePolicy",
-        "ConsumerOrderingPolicy",
-        "ConsumerReadPolicy",
-        "ConsumerReplaySource",
-        "ConsumerResetMode",
-        "ConsumerResult",
-        "ConsumerRetentionPolicy",
         "ConsumerStatus",
-        "DeliveryDisposition",
-        "DeliveryMode",
-        "EpochRecoveryDecision",
-        "FailureAction",
-        "FeedError",
-        "FeedVisibility",
-        "ProjectionError",
-        "QuarantineState",
+        "ConsumerOrderingPolicy",
+        "ConsumerRetentionPolicy",
+        "ConsumerFailurePolicy",
+        "ConsumerReadPolicy",
+        "ConsumerEpochRecoveryPolicy",
         "Rebuildability",
-        "RetentionDecision"
+        "ConsumerBootstrapMode"
       ],
       "totalTraits": 4,
       "totalStructs": 28,
@@ -1292,6 +1188,7 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-governance",
+      "version": "0.1.0",
       "layerId": "layer-security",
       "description": "Database-neutral retention, legal hold, erasure, lifecycle, and purge contracts for Aequora",
       "docHeader": "Database-neutral data lifecycle, retention, legal-hold, erasure, and purge contracts.  This crate plans and verifies destructive transitions. It never directly deletes application data, chooses jurisdiction-specific durations, owns encryption keys, or claims that an offline uncontrolled device was physically erased.",
@@ -1308,55 +1205,28 @@ window.AEQUORA_CRATES_DATA = {
         "GovernanceStore"
       ],
       "structs": [
-        "DataSubjectGraph",
-        "DeviceWatermark",
-        "DurationPolicy",
-        "ErasureAction",
-        "ErasureLedgerEntry",
-        "ErasurePlan",
-        "FieldGovernancePolicy",
-        "GovernanceCapabilities",
-        "GovernancePolicyGeneration",
-        "GovernanceRegistry",
-        "GovernedCopyRef",
-        "JournalFloor",
-        "LegalHold",
-        "OperationLedgerPolicy",
-        "PurgeAck",
-        "PurgeDirective",
-        "PurgePlan",
-        "PurgeVerificationReport",
-        "RestoreGovernanceGate",
         "RetentionClassId",
-        "RetentionPolicy",
         "RetentionPolicyVersion",
-        "StorageSurface",
+        "GovernancePolicyGeneration",
         "StorageSurfaceId",
-        "StoreVerification",
+        "DurationPolicy",
+        "RetentionPolicy",
+        "LegalHold",
         "SubjectGraphNode",
-        "TombstoneGcCandidate"
+        "DataSubjectGraph",
+        "FieldGovernancePolicy",
+        "ErasureAction",
+        "ErasurePlan"
       ],
       "enums": [
-        "ApprovalState",
-        "DataSubjectRef",
-        "DeletionMode",
-        "DeviceLifecycle",
-        "ErasureActionKind",
-        "ErasureBlocker",
-        "FieldErasureMode",
-        "GovernanceCapability",
-        "GovernanceError",
-        "GovernanceJobState",
-        "GovernanceRelation",
-        "GovernedCopyKind",
         "GovernedDataClass",
-        "GovernedObjectRef",
+        "DeletionMode",
+        "LifecycleState",
+        "DataSubjectRef",
         "HoldSelector",
         "HoldState",
-        "LifecycleState",
-        "LocalPurgeState",
-        "PurgeReason",
-        "SurfaceOutcome"
+        "GovernanceRelation",
+        "GovernedObjectRef"
       ],
       "totalTraits": 2,
       "totalStructs": 27,
@@ -1364,10 +1234,9 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-http",
+      "version": "0.1.0",
       "layerId": "layer-protocol",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-http",
       "docHeader": "Bounded Postcard-over-HTTP client transport for the Axum integration.",
       "dependencies": [
         "aequora-codec",
@@ -1385,10 +1254,10 @@ window.AEQUORA_CRATES_DATA = {
         "RequestHeaders"
       ],
       "structs": [
-        "HttpTransport",
-        "HttpTransportConfig",
         "NoRequestHeaders",
-        "StaticRequestHeaders"
+        "StaticRequestHeaders",
+        "HttpTransportConfig",
+        "HttpTransport"
       ],
       "enums": [
         "HttpTransportConfigError"
@@ -1398,7 +1267,36 @@ window.AEQUORA_CRATES_DATA = {
       "totalEnums": 1
     },
     {
+      "name": "aequora-inspect",
+      "version": "0.1.0",
+      "layerId": "layer-tooling",
+      "description": "Read-only and ownership-aware inspection contracts for Aequora stores",
+      "docHeader": "Adapter-neutral, ownership-aware inspection policy.  Physical adapters implement the actual reads. This crate decides whether a CLI should use authenticated agent IPC, direct read-only access, or a fenced offline maintenance session.",
+      "dependencies": [
+        "serde",
+        "thiserror"
+      ],
+      "traits": [],
+      "structs": [
+        "StoreIdentity",
+        "FenceToken",
+        "InspectionRequest",
+        "InspectedField"
+      ],
+      "enums": [
+        "StoreOwnership",
+        "InspectionMode",
+        "InspectionRoute",
+        "InspectionError",
+        "FieldClassification"
+      ],
+      "totalTraits": 0,
+      "totalStructs": 4,
+      "totalEnums": 5
+    },
+    {
       "name": "aequora-integrity",
+      "version": "0.1.0",
       "layerId": "layer-integrity",
       "description": "Canonical anti-entropy, divergence detection, and repair planning for Aequora",
       "docHeader": "Database-neutral canonical integrity verification and replica repair planning.  Digests cover synchronized semantic state, never database pages, row encodings, local caches, pending overlays, or the normal synchronization cursor. The server remains authoritative.",
@@ -1411,35 +1309,27 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [],
       "structs": [
-        "CanonicalEntity",
-        "EntityDigest",
-        "EntityDivergence",
-        "HashSchemaVersion",
         "IntegrityDigest",
         "IntegrityGeneration",
-        "IntegrityManifest",
-        "IntegrityMetadata",
+        "HashSchemaVersion",
         "IntegrityPartitionId",
-        "IntegrityRootRequest",
-        "IntegrityRootResponse",
-        "IntegritySnapshot",
-        "MerkleProof",
-        "PartitionDigest",
         "PartitionScheme",
-        "PendingIntent",
+        "CanonicalEntity",
+        "EntityDigest",
+        "PartitionDigest",
+        "IntegrityManifest",
+        "IntegritySnapshot",
         "ProofStep",
-        "RepairApplication",
-        "RepairPlan",
-        "RepairPolicy"
+        "MerkleProof"
       ],
       "enums": [
-        "DivergenceKind",
-        "IntegrityComparison",
-        "IntegrityError",
         "IntegritySupport",
+        "IntegrityComparison",
+        "DivergenceKind",
         "RepairStrategy",
+        "VerificationState",
         "VerificationEvent",
-        "VerificationState"
+        "IntegrityError"
       ],
       "totalTraits": 0,
       "totalStructs": 20,
@@ -1447,6 +1337,7 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-invariants",
+      "version": "0.1.0",
       "layerId": "layer-core",
       "description": "Normative correctness invariant registry for Aequora",
       "docHeader": "Stable, normative identifiers for Aequora's cross-layer correctness invariants.  The registry is intentionally independent of databases, transports, and runtime frameworks. Model checks, adapter suites, diagnostics, and public documentation should refer to the same identifiers instead of inventing layer-specific names for equivalent guarantees.",
@@ -1455,8 +1346,8 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [],
       "structs": [
-        "InvariantEntry",
-        "UnknownInvariant"
+        "UnknownInvariant",
+        "InvariantEntry"
       ],
       "enums": [
         "InvariantId"
@@ -1466,8 +1357,39 @@ window.AEQUORA_CRATES_DATA = {
       "totalEnums": 1
     },
     {
+      "name": "aequora-ipc-protocol",
+      "version": "0.1.0",
+      "layerId": "layer-protocol",
+      "description": "Versioned authenticated local IPC messages and bounded framing for Aequora desktop agents",
+      "docHeader": "Transport-neutral local IPC protocol for desktop application surfaces and an Aequora agent.",
+      "dependencies": [
+        "postcard",
+        "serde",
+        "thiserror",
+        "zeroize"
+      ],
+      "traits": [],
+      "structs": [
+        "IpcProtocolVersion",
+        "Handshake",
+        "SessionToken",
+        "Frame"
+      ],
+      "enums": [
+        "VersionNegotiation",
+        "MessageKind",
+        "Command",
+        "Event",
+        "IpcError"
+      ],
+      "totalTraits": 0,
+      "totalStructs": 4,
+      "totalEnums": 5
+    },
+    {
       "name": "aequora-jobs",
-      "layerId": "layer-integrity",
+      "version": "0.1.0",
+      "layerId": "layer-control",
       "description": "Database-neutral durable job, lease, retry, and recurring schedule contracts for Aequora",
       "docHeader": "Database-neutral contracts for durable background jobs.  A queue notification is only a wake hint. Implementations of [`JobStore`] own the durable source of truth and must enforce compare-and-swap state transitions and fencing atomically.",
       "dependencies": [
@@ -1486,48 +1408,28 @@ window.AEQUORA_CRATES_DATA = {
         "ScheduleStore"
       ],
       "structs": [
-        "ClaimRequest",
-        "ClaimedJob",
-        "FencedUpdate",
-        "FencingToken",
-        "JobAttemptRecord",
-        "JobCheckpoint",
-        "JobDependency",
-        "JobDescriptor",
-        "JobGovernanceMetadata",
-        "JobHandlerContext",
         "JobKind",
-        "JobLease",
         "JobPayloadSchemaVersion",
-        "JobProgress",
+        "FencingToken",
+        "WorkerCapability",
+        "JobCheckpoint",
         "JobRecord",
-        "JobRegistry",
-        "JobStatus",
+        "JobGovernanceMetadata",
         "NewJob",
-        "OccurrenceId",
-        "RecurringSchedule",
-        "RetryPolicy",
-        "ScheduleRule",
-        "TenantFairnessPolicy",
-        "WorkerCapability"
+        "JobLease",
+        "ClaimedJob",
+        "ClaimRequest",
+        "JobAttemptRecord"
       ],
       "enums": [
-        "AdminAction",
-        "ConcurrencyClass",
-        "DependencyCondition",
-        "EpochRecoveryAction",
+        "JobState",
+        "JobPayloadRef",
+        "JobEpochPolicy",
+        "JobExecutionRegionPolicy",
+        "JobAttemptOutcome",
         "ErrorClass",
         "JitterPolicy",
-        "JobAttemptOutcome",
-        "JobEpochPolicy",
-        "JobError",
-        "JobExecutionRegionPolicy",
-        "JobPayloadRef",
-        "JobRunOutcome",
-        "JobState",
-        "JobStoreError",
-        "MissedOccurrencePolicy",
-        "WaitCondition"
+        "JobRunOutcome"
       ],
       "totalTraits": 4,
       "totalStructs": 24,
@@ -1535,10 +1437,9 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-journal",
+      "version": "0.1.0",
       "layerId": "layer-engine",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-journal",
       "docHeader": "Cursor watermarks and conservative tombstone-retention decisions.",
       "dependencies": [
         "aequora-protocol",
@@ -1547,10 +1448,10 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [],
       "structs": [
-        "CompactionInputs",
-        "CompactionPlan",
+        "TombstoneRetention",
         "CursorWatermarks",
-        "TombstoneRetention"
+        "CompactionInputs",
+        "CompactionPlan"
       ],
       "enums": [
         "WatermarkError"
@@ -1561,10 +1462,9 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-legacy",
-      "layerId": "layer-control",
-      "description": {
-        "workspace": true
-      },
+      "version": "0.1.0",
+      "layerId": "layer-tooling",
+      "description": "Official Aequora Sync component: aequora-legacy",
       "docHeader": "Database-neutral compatibility primitives for incrementally adopting Aequora.  Raw legacy formats terminate in reader and mapper boundaries. The core models provenance, durable bridge commits, explicit aggregate ownership, side-effect-free shadowing, and verified cutover; physical database adapters implement the traits in this crate.",
       "dependencies": [
         "aequora-types",
@@ -1574,82 +1474,18 @@ window.AEQUORA_CRATES_DATA = {
         "thiserror",
         "uuid"
       ],
-      "traits": [
-        "BridgeStore",
-        "CanonicalChangeSink",
-        "CdcBridge",
-        "LegacyDiscovery",
-        "LegacyIdMap",
-        "LegacyMapper",
-        "LegacyReader",
-        "LegacyRegistryStore",
-        "OwnershipStore",
-        "ShadowExecutor"
-      ],
-      "structs": [
-        "AggregateOwnership",
-        "BridgeCursor",
-        "BridgeHealth",
-        "BridgeLedgerEntry",
-        "CanonicalEntity",
-        "CutoverPlan",
-        "CutoverReadiness",
-        "CutoverVerification",
-        "GovernanceCoverage",
-        "InMemoryBridgeStore",
-        "LegacyChange",
-        "LegacyChangeBatch",
-        "LegacyCollection",
-        "LegacyCredentialRef",
-        "LegacyCutoverBoundary",
-        "LegacyIdMapping",
-        "LegacyMappingVersion",
-        "LegacyMigrationManifest",
-        "LegacyProvenance",
-        "LegacyReadError",
-        "LegacyRecord",
-        "LegacyRecordKey",
-        "LegacyRetirementManifest",
-        "LegacySourcePosition",
-        "LegacySystemManifest",
-        "MappingOutcome",
-        "PollingCursor",
-        "QuarantineRecord",
-        "ReconciliationDigest",
-        "ShadowOperationId"
-      ],
-      "enums": [
-        "AdoptionStage",
-        "BridgeLedgerStatus",
-        "CatchUpState",
-        "CdcError",
-        "CoexistenceSurface",
-        "CutoverBlocker",
-        "CutoverError",
-        "DeleteDetection",
-        "IdMapError",
-        "LegacyAdminRoute",
-        "LegacyBridgeState",
-        "LegacyChangeKind",
-        "LegacyControlPermission",
-        "LegacyDatabaseKind",
-        "LegacyRegistryError",
-        "ManifestError",
-        "MappingClassification",
-        "MappingError",
-        "OwnershipError",
-        "QuarantineSeverity"
-      ],
-      "totalTraits": 10,
-      "totalStructs": 33,
-      "totalEnums": 29
+      "traits": [],
+      "structs": [],
+      "enums": [],
+      "totalTraits": 0,
+      "totalStructs": 0,
+      "totalEnums": 0
     },
     {
       "name": "aequora-legacy-api",
-      "layerId": "layer-control",
-      "description": {
-        "workspace": true
-      },
+      "version": "0.1.0",
+      "layerId": "layer-tooling",
+      "description": "Official Aequora Sync component: aequora-legacy-api",
       "docHeader": "Edge-only translation of legacy API contracts into typed Aequora operations.  Legacy JSON, XML, authentication claims, roles, and error strings do not enter domain core.",
       "dependencies": [
         "aequora-legacy",
@@ -1661,17 +1497,17 @@ window.AEQUORA_CRATES_DATA = {
         "uuid"
       ],
       "traits": [
-        "CanonicalOperationHandler",
-        "LegacyErrorMapper",
         "LegacyIdentityMapper",
-        "LegacyRequestTranslator"
+        "LegacyRequestTranslator",
+        "LegacyErrorMapper",
+        "CanonicalOperationHandler"
       ],
       "structs": [
-        "DerivedOperationId",
-        "LegacyAuthContext",
-        "LegacyErrorResponse",
         "LegacyPrincipal",
-        "LegacyRequestContext"
+        "LegacyAuthContext",
+        "LegacyRequestContext",
+        "DerivedOperationId",
+        "LegacyErrorResponse"
       ],
       "enums": [
         "CompatibilityError",
@@ -1683,10 +1519,9 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-live",
+      "version": "0.1.0",
       "layerId": "layer-control",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-live",
       "docHeader": "Transport-neutral, best-effort live acceleration for durable Aequora synchronization.  Nothing in this crate advances a cursor or applies domain state. Live messages can only wake the normal authenticated reconciliation path. Loss, duplication, reordering, broker failure, and restart are therefore latency events rather than correctness failures.",
       "dependencies": [
         "aequora-coordination",
@@ -1698,39 +1533,35 @@ window.AEQUORA_CRATES_DATA = {
         "uuid"
       ],
       "traits": [
-        "HintBroker",
-        "HintSubscription",
         "LiveHintStream",
         "LiveHintTransport",
-        "LiveScopeAuthorizer",
-        "PostCommitHintPublisher"
+        "HintSubscription",
+        "HintBroker",
+        "PostCommitHintPublisher",
+        "LiveScopeAuthorizer"
       ],
       "structs": [
-        "FanoutOutcome",
+        "LiveConnectionId",
+        "LiveSession",
+        "SyncHint",
         "HintTopic",
-        "HintWakeTracker",
+        "LiveError",
         "InMemoryHintBroker",
         "LatestHintQueue",
         "LiveConnection",
-        "LiveConnectionId",
-        "LiveError",
-        "LiveLeadership",
         "LiveLimits",
         "LiveRouter",
-        "LiveSession",
-        "PresenceDirectory",
-        "PresenceRecord",
-        "ReconnectPolicy",
-        "SyncHint"
+        "FanoutOutcome",
+        "LiveLeadership"
       ],
       "enums": [
-        "HintWakeOutcome",
-        "LiveFailureKind",
+        "SyncHintReason",
         "LiveMessage",
-        "PresenceState",
+        "LiveFailureKind",
         "PublicationOutcome",
         "QueueOutcome",
-        "SyncHintReason"
+        "HintWakeOutcome",
+        "PresenceState"
       ],
       "totalTraits": 6,
       "totalStructs": 16,
@@ -1738,6 +1569,7 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-macros",
+      "version": "0.1.0",
       "layerId": "layer-tooling",
       "description": "Derive macros for Aequora domain integration",
       "docHeader": "Compile-time helpers for Aequora domain operation registration.",
@@ -1755,7 +1587,8 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-mapping",
-      "layerId": "layer-storage",
+      "version": "0.1.0",
+      "layerId": "layer-tooling",
       "description": "Explicit physical schema mapping validation for optional Aequora record sync",
       "docHeader": "Explicit canonical-to-physical schema maps for generic record and migration workflows.  This crate validates declarations only. Database adapters remain responsible for native query, transaction, and conversion implementations. No mapping is inferred from similar names.",
       "dependencies": [
@@ -1768,17 +1601,17 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "structs": [
         "ConversionFixture",
-        "CustomTypeMap",
-        "EntityMap",
-        "FieldMap",
-        "LossyRule",
         "MappingConversionError",
+        "LossyRule",
+        "CustomTypeMap",
+        "FieldMap",
+        "EntityMap",
         "SchemaMap"
       ],
       "enums": [
+        "TypeMap",
         "ConversionContractError",
-        "MappingError",
-        "TypeMap"
+        "MappingError"
       ],
       "totalTraits": 1,
       "totalStructs": 7,
@@ -1786,7 +1619,8 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-metadata",
-      "layerId": "layer-storage",
+      "version": "0.1.0",
+      "layerId": "layer-tooling",
       "description": "Canonical database-neutral synchronization metadata and persistence contracts for Aequora",
       "docHeader": "Canonical logical persistence contracts for Aequora synchronization metadata.  This crate deliberately contains no SQL, storage-engine, runtime, or ORM dependency.  It defines the records, identities, ordering rules, transaction boundaries, and adapter-facing capability traits that `PostgreSQL`, Stoolap, `SQLite`, KV, and other stores must implement with equivalent semantics.",
       "dependencies": [
@@ -1799,89 +1633,22 @@ window.AEQUORA_CRATES_DATA = {
         "thiserror",
         "uuid"
       ],
-      "traits": [
-        "AuditStore",
-        "AuditWrite",
-        "AuthoritativeTransaction",
-        "AuthoritativeUnitOfWork",
-        "BootstrapMetadataStore",
-        "BusinessWrite",
-        "ClientScopeStore",
-        "ConflictStore",
-        "ConflictWrite",
-        "CoordinatorLeaseStore",
-        "CursorWrite",
-        "GovernanceStore",
-        "JobStore",
-        "JournalStore",
-        "JournalWrite",
-        "LedgerWrite",
-        "LocalBusinessWrite",
-        "LocalTransaction",
-        "LocalUnitOfWork",
-        "OperationLedgerStore"
-      ],
-      "structs": [
-        "AccessPattern",
-        "AdapterCertificationRequirement",
-        "AdapterMappingContract",
-        "AdapterRecordMapping",
-        "AuditCheckpointRecord",
-        "AuditEventRecord",
-        "AuthorityStateRecord",
-        "AuthorityTransitionRecord",
-        "BootstrapChunkRecord",
-        "BootstrapJobRecord",
-        "ClaimBatch",
-        "ClientKeyMetadataRecord",
-        "ClientMigrationEvidence",
-        "ClientStartupStatus",
-        "CompatibilityPolicyRecord",
-        "ConflictRecord",
-        "CoordinatorLeaseRecord",
-        "CryptoPolicyRecord",
-        "DeviceRecord",
-        "DeviceScopeWatermarkRecord",
-        "EntityScopeRefRecord",
-        "ErasureLedgerRecord",
-        "ErasureRequestRecord",
-        "ExplainLink",
-        "ExplainRecord",
-        "ExportJobRecord",
-        "FieldProvenanceRecord",
-        "ImportIdentityMapRecord",
-        "ImportJobRecord",
-        "ImportQuarantineRecord"
-      ],
+      "traits": [],
+      "structs": [],
       "enums": [
-        "AuthoritativeCrashPoint",
-        "AuthorityRole",
-        "BootstrapState",
-        "CachePolicy",
-        "ChunkState",
-        "CircuitState",
+        "RetryClass",
+        "PersistenceError",
         "CommitResult",
-        "ConflictResolutionState",
-        "DeviceStatus",
-        "JobState",
-        "LedgerStatus",
-        "LocalCrashPoint",
-        "LogicalIndexId",
-        "LogicalRecord",
-        "MembershipState",
-        "MetadataInvariantId",
-        "MetadataStoreProfile",
-        "MetadataTransactionGroup",
-        "MetadataValueType",
-        "MigrationPhase"
+        "MetadataTransactionGroup"
       ],
-      "totalTraits": 28,
-      "totalStructs": 89,
-      "totalEnums": 31
+      "totalTraits": 0,
+      "totalStructs": 0,
+      "totalEnums": 4
     },
     {
       "name": "aequora-migration",
-      "layerId": "layer-storage",
+      "version": "0.1.0",
+      "layerId": "layer-tooling",
       "description": "Canonical verified export artifacts for database-neutral Aequora migrations",
       "docHeader": "Canonical, chunk-verified record export artifacts for explicit database migrations.  Adapters export and import canonical records through their own native transactions. This crate defines the portable artifact and verification boundary; it never opens a database, guesses a schema map, resets an authority timeline, or overwrites a target store.",
       "dependencies": [
@@ -1895,73 +1662,83 @@ window.AEQUORA_CRATES_DATA = {
         "uuid"
       ],
       "traits": [
-        "AuthorityImportSink",
-        "CanonicalRecordSink",
         "CanonicalRecordSource",
-        "CanonicalTransformer",
-        "CheckpointedImportSink",
-        "ImportRecordValidator",
-        "LegacyChangeSource",
-        "SourceRecordMapper"
+        "CanonicalRecordSink"
       ],
       "structs": [
-        "BaselinePlan",
-        "CanonicalExport",
-        "CanonicalRecordPage",
-        "CutoverEvidence",
-        "ExportBundleManifest",
-        "ExportChunk",
-        "ExportHeader",
         "ExportLimits",
-        "IdentityPlan",
-        "ImportBatch",
-        "ImportBatchLimits",
-        "ImportCheckpoint",
-        "ImportDescriptor",
-        "ImportEntityGroup",
-        "ImportJob",
-        "ImportJobId",
-        "ImportPlan",
-        "ImportRecordError",
-        "ImportWorkflowStoreError",
-        "LegacyChangePage",
-        "MappedRecord",
-        "MigrationStoreError",
-        "MigrationWatermark",
-        "PreparedImportRecord",
-        "QuarantineEntry",
-        "SourceFingerprint",
-        "SourceRecordKey",
-        "SourceSystemId",
+        "ExportHeader",
+        "ExportChunk",
+        "CanonicalExport",
+        "VerifiedExport",
         "VerifiedChunk",
-        "VerifiedExport"
+        "ImportDescriptor",
+        "CanonicalRecordPage",
+        "MigrationStoreError"
       ],
       "enums": [
-        "AuthorityImportKind",
-        "BatchCommitOutcome",
-        "CutoverBlocker",
-        "CutoverStrategy",
-        "DuplicatePolicy",
-        "EvidenceCheck",
-        "ExportError",
-        "ExportMode",
-        "IdMappingStrategy",
-        "ImportJobState",
         "ImportOutcome",
-        "ImportStrictness",
-        "ImportWorkflowError",
-        "MigrationError",
-        "MigrationMode",
         "MigrationStoreErrorKind",
-        "QuarantineStatus",
-        "SeedVersionPolicy"
+        "MigrationError",
+        "ExportError"
       ],
-      "totalTraits": 8,
-      "totalStructs": 30,
-      "totalEnums": 18
+      "totalTraits": 2,
+      "totalStructs": 9,
+      "totalEnums": 4
+    },
+    {
+      "name": "aequora-mobile-bindings",
+      "version": "0.1.0",
+      "layerId": "layer-platform",
+      "description": "Stable panic-contained Kotlin and Swift binding contract for Aequora mobile",
+      "docHeader": "Stable high-level binding surface for generated Kotlin and Swift wrappers.  Native generators may map [`MobileCommand`] to Kotlin suspending functions/Flows or Swift async functions/AsyncStreams. Raw journal events, cursor mutation, and operation-ledger access are intentionally absent. A concrete C/JNI generator lives in the application release pipeline.",
+      "dependencies": [
+        "aequora-mobile-runtime",
+        "async-trait",
+        "futures-util",
+        "serde",
+        "thiserror"
+      ],
+      "traits": [
+        "MobileBindingHost"
+      ],
+      "structs": [
+        "MobileBuildIdentity",
+        "BindingError",
+        "MobileBinding",
+        "MobileEventBuffer"
+      ],
+      "enums": [
+        "MobileCommand",
+        "MobileOutcome",
+        "BindingErrorCode"
+      ],
+      "totalTraits": 1,
+      "totalStructs": 4,
+      "totalEnums": 3
+    },
+    {
+      "name": "aequora-mobile-runtime",
+      "version": "0.1.0",
+      "layerId": "layer-platform",
+      "description": "Platform-neutral mobile lifecycle and bounded synchronization contracts for Aequora",
+      "docHeader": "Platform-neutral Android and iOS lifecycle, resource, and recovery contracts.  This crate deliberately contains no JNI, Apple framework, networking, async runtime, or database dependency. Platform hosts report execution opportunities; durable Aequora storage and synchronization implementations execute the resulting bounded work plan.",
+      "dependencies": [
+        "async-trait",
+        "serde",
+        "thiserror",
+        "zeroize"
+      ],
+      "traits": [],
+      "structs": [],
+      "enums": [],
+      "totalTraits": 0,
+      "totalStructs": 0,
+      "totalEnums": 0
     },
     {
       "name": "aequora-model",
+      "version": "0.1.0",
       "layerId": "layer-core",
       "description": "Database-neutral executable state-machine model for Aequora correctness",
       "docHeader": "Executable, database- and transport-neutral model of Aequora's semantic protocol.  This crate models commits, retries, lost responses, duplicate delivery, client crashes, and two-client conflicts. It deliberately does not model HTTP, SQL, Axum, or a particular local database. Every transition checks the normative invariant registry.",
@@ -1974,33 +1751,26 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [],
       "structs": [
-        "CanonicalEntity",
         "ClientId",
-        "ClientModel",
-        "FailureTrace",
-        "InvariantViolation",
-        "Model",
-        "ModelAuthorityTransition",
-        "ModelCorrelationId",
-        "ModelEntityId",
-        "ModelEvent",
-        "ModelEventId",
-        "ModelOperation",
         "ModelOperationId",
+        "ModelCorrelationId",
+        "ModelEventId",
+        "ModelEntityId",
+        "CanonicalEntity",
+        "ModelOperation",
+        "ModelEvent",
+        "ClientModel",
+        "ServerModel",
         "ModelRequest",
-        "ModelResponse",
-        "NetworkModel",
-        "SearchBounds",
-        "SearchReport",
-        "ServerModel"
+        "ModelAuthorityTransition"
       ],
       "enums": [
-        "ActionError",
-        "ExploreError",
+        "ModelOutcome",
         "ModelAction",
         "ModelError",
-        "ModelOutcome",
-        "ReplayError"
+        "ActionError",
+        "ReplayError",
+        "ExploreError"
       ],
       "totalTraits": 0,
       "totalStructs": 19,
@@ -2008,10 +1778,9 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-observability",
+      "version": "0.1.0",
       "layerId": "layer-control",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-observability",
       "docHeader": "Payload-free metrics and optional structured tracing hooks.",
       "dependencies": [
         "aequora-types",
@@ -2021,40 +1790,63 @@ window.AEQUORA_CRATES_DATA = {
         "Observer"
       ],
       "structs": [
+        "TraceContext",
+        "NoopObserver",
         "AtomicMetrics",
         "MetricsSnapshot",
-        "NoopObserver",
-        "TraceContext",
         "TracingObserver"
       ],
       "enums": [
-        "AuditEventKind",
-        "CryptoEventKind",
-        "GovernanceEventKind",
-        "ImportEventKind",
-        "IntegrityOutcomeKind",
-        "LargeBootstrapEventKind",
-        "LiveEventKind",
-        "LocalCoordinationEventKind",
-        "MetricEvent",
         "OutcomeKind",
-        "ProfileEventKind",
-        "ReplayEventKind",
+        "ServerPhaseKind",
+        "TransactionOutcomeKind",
+        "IntegrityOutcomeKind",
+        "LocalCoordinationEventKind",
         "SchedulerEventKind",
         "ScopeEventKind",
-        "ServerPhaseKind",
-        "TransactionOutcomeKind"
+        "LiveEventKind"
       ],
       "totalTraits": 1,
       "totalStructs": 5,
       "totalEnums": 16
     },
     {
-      "name": "aequora-partition",
+      "name": "aequora-operation",
+      "version": "0.1.0",
       "layerId": "layer-engine",
-      "description": {
-        "workspace": true
-      },
+      "description": "Stable application operation contracts for Aequora",
+      "docHeader": "Stable, storage- and transport-neutral application operation contracts.  This crate is the manual API behind any operation derive macro. It deliberately does not expose journal records, cursors, database transactions, or protocol envelopes.",
+      "dependencies": [
+        "aequora-types",
+        "serde",
+        "thiserror"
+      ],
+      "traits": [
+        "Operation"
+      ],
+      "structs": [
+        "OperationKind",
+        "OperationSchemaVersion",
+        "EncodedOperation",
+        "MutationReceipt",
+        "OperationUpdate",
+        "EntityRef",
+        "OperationEncodingError"
+      ],
+      "enums": [
+        "LocalCommitStatus",
+        "OperationState",
+        "OperationContractError"
+      ],
+      "totalTraits": 1,
+      "totalStructs": 7,
+      "totalEnums": 3
+    },
+    {
+      "name": "aequora-partition",
+      "version": "0.1.0",
+      "layerId": "layer-core",
+      "description": "Official Aequora Sync component: aequora-partition",
       "docHeader": "Server-owned policy expressions for opaque partial-synchronization partitions.",
       "dependencies": [
         "aequora-protocol",
@@ -2075,7 +1867,8 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-performance",
-      "layerId": "layer-control",
+      "version": "0.1.0",
+      "layerId": "layer-tooling",
       "description": "Runtime-neutral performance, memory-budget, and benchmark policy for Aequora",
       "docHeader": "Runtime-neutral performance and memory policy for Aequora hot paths.  This crate deliberately owns limits, reproducible workload descriptions, and bounded data structures, but no Tokio executor, Rayon pool, transport, or database adapter. Edge crates map the policy into their runtime-specific implementations.",
       "dependencies": [
@@ -2086,41 +1879,189 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [],
       "structs": [
-        "BenchmarkEnvironment",
-        "BoundedQueue",
-        "CpuBudget",
-        "HotQueryContract",
-        "ImmutableRegistry",
-        "InvalidationCoalescer",
         "MemoryBudget",
-        "PagedView",
-        "PerformancePolicy",
-        "PerformanceReport",
-        "PhaseMeasurement",
-        "PressureDecision",
-        "ReactiveViewBudget",
-        "Regression",
-        "RegressionPolicy",
+        "CpuBudget",
         "StreamBudget",
+        "ReactiveViewBudget",
+        "PerformancePolicy",
+        "PressureDecision",
+        "BoundedQueue",
+        "ImmutableRegistry",
+        "PagedView",
+        "InvalidationCoalescer",
+        "HotQueryContract",
         "WorkloadManifest"
       ],
       "enums": [
-        "BenchmarkKind",
-        "HotQuery",
-        "MeasuredPhase",
+        "PerformanceProfile",
         "MemoryPressure",
         "PerformanceError",
-        "PerformanceProfile",
-        "RegressionMetric",
-        "WorkloadProfile"
+        "HotQuery",
+        "BenchmarkKind",
+        "WorkloadProfile",
+        "MeasuredPhase",
+        "RegressionMetric"
       ],
       "totalTraits": 0,
       "totalStructs": 17,
       "totalEnums": 8
     },
     {
+      "name": "aequora-platform-android",
+      "version": "0.1.0",
+      "layerId": "layer-platform",
+      "description": "Thin Android host normalization contracts for the Aequora mobile runtime",
+      "docHeader": "Android-specific normalization and packaging policy.  JNI, `Context`, `WorkManager`, `ConnectivityManager`, and Keystore objects remain in the Android host. This crate validates their inputs and translates them to platform-neutral Rust values.",
+      "dependencies": [
+        "aequora-mobile-runtime",
+        "serde",
+        "thiserror"
+      ],
+      "traits": [],
+      "structs": [
+        "AndroidNetworkState",
+        "AndroidPowerState",
+        "WorkManagerGrant",
+        "AndroidStorePolicy"
+      ],
+      "enums": [
+        "AndroidLifecycle",
+        "AndroidConnectivity",
+        "AndroidNetworkCost",
+        "AndroidCongestion",
+        "AndroidTransport",
+        "AndroidAdapterError"
+      ],
+      "totalTraits": 0,
+      "totalStructs": 4,
+      "totalEnums": 6
+    },
+    {
+      "name": "aequora-platform-ios",
+      "version": "0.1.0",
+      "layerId": "layer-platform",
+      "description": "Thin iOS host normalization contracts for the Aequora mobile runtime",
+      "docHeader": "iOS-specific normalization and packaging policy.  Swift/Objective-C owns `BGTaskScheduler`, `NWPathMonitor`, Keychain, file-protection, and share sheet calls. This crate keeps those framework types outside synchronization semantics.",
+      "dependencies": [
+        "aequora-mobile-runtime",
+        "serde",
+        "thiserror"
+      ],
+      "traits": [],
+      "structs": [
+        "IosNetworkPath",
+        "IosPowerState",
+        "BgTaskGrant",
+        "IosStorePolicy"
+      ],
+      "enums": [
+        "IosLifecycle",
+        "IosPathStatus",
+        "IosNetworkCost",
+        "IosPathConstraint",
+        "IosTransport",
+        "IosThermalState",
+        "FileProtection",
+        "IosAdapterError"
+      ],
+      "totalTraits": 0,
+      "totalStructs": 4,
+      "totalEnums": 8
+    },
+    {
+      "name": "aequora-platform-linux",
+      "version": "0.1.0",
+      "layerId": "layer-platform",
+      "description": "Linux desktop integration policy normalization for Aequora",
+      "docHeader": "Linux XDG, Secret Service, local socket, and user-autostart policy contracts.",
+      "dependencies": [
+        "aequora-desktop-runtime",
+        "serde",
+        "thiserror"
+      ],
+      "traits": [],
+      "structs": [
+        "LinuxPaths",
+        "LinuxReleasePolicy",
+        "LinuxNetwork"
+      ],
+      "enums": [
+        "LinuxSecureStore",
+        "LinuxAutostart",
+        "LinuxPackage",
+        "LinuxConnectivity",
+        "LinuxCost",
+        "LinuxRoute",
+        "LinuxError"
+      ],
+      "totalTraits": 0,
+      "totalStructs": 3,
+      "totalEnums": 7
+    },
+    {
+      "name": "aequora-platform-macos",
+      "version": "0.1.0",
+      "layerId": "layer-platform",
+      "description": "macOS desktop integration policy normalization for Aequora",
+      "docHeader": "macOS Application Support, Keychain, local socket, and `LaunchAgent` policy contracts.",
+      "dependencies": [
+        "aequora-desktop-runtime",
+        "serde",
+        "thiserror"
+      ],
+      "traits": [],
+      "structs": [
+        "MacosPaths",
+        "MacosReleasePolicy",
+        "MacosNetwork"
+      ],
+      "enums": [
+        "MacosSecureStore",
+        "MacosAutostart",
+        "MacosPackage",
+        "MacosConnectivity",
+        "MacosCost",
+        "MacosRoute",
+        "MacosError"
+      ],
+      "totalTraits": 0,
+      "totalStructs": 3,
+      "totalEnums": 7
+    },
+    {
+      "name": "aequora-platform-windows",
+      "version": "0.1.0",
+      "layerId": "layer-platform",
+      "description": "Windows desktop integration policy normalization for Aequora",
+      "docHeader": "Windows `LocalAppData`, Credential Manager/DPAPI, named-pipe, and startup policy contracts.",
+      "dependencies": [
+        "aequora-desktop-runtime",
+        "serde",
+        "thiserror"
+      ],
+      "traits": [],
+      "structs": [
+        "WindowsPaths",
+        "WindowsReleasePolicy",
+        "WindowsNetwork"
+      ],
+      "enums": [
+        "WindowsSecureStore",
+        "WindowsAutostart",
+        "WindowsPackage",
+        "WindowsConnectivity",
+        "WindowsCost",
+        "WindowsRoute",
+        "WindowsError"
+      ],
+      "totalTraits": 0,
+      "totalStructs": 3,
+      "totalEnums": 7
+    },
+    {
       "name": "aequora-profile",
-      "layerId": "layer-engine",
+      "version": "0.1.0",
+      "layerId": "layer-tooling",
       "description": "Validated aggregate and operation consistency profiles for Aequora",
       "docHeader": "Coherent, validated consistency profiles for aggregates and operations.  Profiles bind versioning, conflict, rebase, compaction, deletion, ordering, audit, snapshot, scope, retry, and adapter requirements into one semantic contract. They are not database isolation levels, scheduler classes, authorization roles, or UI modes.",
       "dependencies": [
@@ -2134,38 +2075,32 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [
         "AggregateDefinition",
-        "BuiltInProfileMarker",
-        "OperationProfileDefinition"
+        "OperationProfileDefinition",
+        "BuiltInProfileMarker"
       ],
       "structs": [
-        "AdapterProfileCapabilities",
-        "AggregateProfile",
-        "AggregateProfileBuilder",
         "AggregateProfileId",
+        "ProfileVersion",
         "ConsistencyProfile",
-        "CustomProfileBuilder",
-        "OperationProfileBuilder",
-        "OperationSemanticProfile",
-        "ProfileManifest",
-        "ProfileOverrides",
-        "ProfileRegistry",
         "ProfileRequirements",
-        "ProfileVersion"
+        "AdapterProfileCapabilities",
+        "OperationSemanticProfile",
+        "AggregateProfile",
+        "ProfileOverrides",
+        "CustomProfileBuilder",
+        "AggregateProfileBuilder",
+        "OperationProfileBuilder",
+        "ProfileRegistry"
       ],
       "enums": [
-        "AuditPolicy",
         "ConsistencyProfileKind",
-        "DeletePolicy",
-        "DomainRisk",
-        "OperationOrigin",
-        "OperationSemanticClass",
+        "VersioningPolicy",
         "OrderingPolicy",
-        "ProfileCapability",
-        "ProfileError",
-        "ProfileRetryPolicy",
-        "ScopePolicy",
+        "DeletePolicy",
+        "AuditPolicy",
         "SnapshotPolicy",
-        "VersioningPolicy"
+        "ScopePolicy",
+        "ProfileRetryPolicy"
       ],
       "totalTraits": 3,
       "totalStructs": 13,
@@ -2173,10 +2108,9 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-protocol",
+      "version": "0.1.0",
       "layerId": "layer-protocol",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-protocol",
       "docHeader": "Stable wire data-transfer objects for synchronization exchanges.",
       "dependencies": [
         "aequora-types",
@@ -2185,32 +2119,27 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [],
       "structs": [
-        "BootstrapRequest",
-        "BootstrapResponse",
-        "ClientLimits",
-        "Conflict",
-        "OperationAck",
-        "OperationEnvelope",
         "OperationKind",
         "OperationMetadata",
-        "OperationRejection",
-        "Partition",
-        "PushHint",
-        "RemoteChange",
+        "OperationEnvelope",
         "SessionMetadata",
-        "SnapshotEntity",
-        "SnapshotLimits",
+        "Partition",
+        "ClientLimits",
         "SyncRequest",
+        "OperationAck",
+        "OperationRejection",
+        "Conflict",
+        "RemoteChange",
         "SyncResponse"
       ],
       "enums": [
         "Capability",
-        "ChangeKind",
-        "ConflictPolicy",
-        "PushHintReason",
         "RejectionCode",
+        "ConflictPolicy",
+        "ChangeKind",
         "ResyncReason",
-        "SyncDirective"
+        "SyncDirective",
+        "PushHintReason"
       ],
       "totalTraits": 0,
       "totalStructs": 17,
@@ -2218,6 +2147,7 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-queue",
+      "version": "0.1.0",
       "layerId": "layer-integrity",
       "description": "Deterministic offline outbox compaction and rebase planning for Aequora",
       "docHeader": "Deterministic, database-neutral planning for offline outbox compaction and rebase.  Planning never performs network I/O or mutates authority state. Unknown and audit-sensitive operations fail closed to non-compactable behavior.",
@@ -2234,31 +2164,28 @@ window.AEQUORA_CRATES_DATA = {
         "OperationRebaser"
       ],
       "structs": [
-        "CancellationDescriptor",
-        "CompactionPlan",
-        "FieldGroupId",
         "LocalOperationSeq",
+        "FieldGroupId",
         "OperationClassId",
+        "CancellationDescriptor",
         "OperationOptimization",
         "OptimizationRegistry",
         "QueueEntry",
-        "RebasePlan",
-        "RebaseRewrite",
+        "Supersession",
+        "CompactionPlan",
         "RebaseTarget",
-        "Supersession"
+        "RebaseRewrite",
+        "RebasePlan"
       ],
       "enums": [
-        "CompactionDecision",
         "CompactionPolicy",
-        "MutationMutability",
-        "OperationAccess",
+        "RebasePolicy",
         "OperationRisk",
         "OperationShape",
-        "PairAction",
-        "QueueError",
+        "CompactionDecision",
         "RebaseDecision",
-        "RebasePolicy",
-        "SupersessionReason"
+        "MutationMutability",
+        "OperationAccess"
       ],
       "totalTraits": 2,
       "totalStructs": 12,
@@ -2266,10 +2193,9 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-quic",
+      "version": "0.1.0",
       "layerId": "layer-protocol",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-quic",
       "docHeader": "Optional Quinn transport using one framed request per bidirectional QUIC stream.  TLS endpoint construction and certificate policy remain application-owned. A server must authenticate the QUIC connection before supplying its [`AuthContext`] to [`QuicServer`].",
       "dependencies": [
         "aequora-codec",
@@ -2288,9 +2214,9 @@ window.AEQUORA_CRATES_DATA = {
       "traits": [],
       "structs": [
         "QuicConfig",
-        "QuicServer",
         "QuicServerError",
-        "QuicTransport"
+        "QuicTransport",
+        "QuicServer"
       ],
       "enums": [],
       "totalTraits": 0,
@@ -2299,6 +2225,7 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-region",
+      "version": "0.1.0",
       "layerId": "layer-security",
       "description": "Epoch-safe regional read routing, residency, and tenant authority discovery for Aequora",
       "docHeader": "Database- and runtime-neutral multi-region read contracts.  This crate distributes read latency without distributing write authority. It does not open sockets, inspect `PostgreSQL` WAL, provision replicas, or execute domain commands. Adapters feed it verified apply watermarks and execute the resulting bounded routing decision.",
@@ -2310,51 +2237,28 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [],
       "structs": [
-        "AuthorityLocation",
+        "ReplicaId",
         "AuthorityShardId",
-        "DirectoryGeneration",
-        "EndpointReadPolicy",
         "ProjectionId",
         "ProjectionSchemaVersion",
-        "ProjectionWatermark",
-        "ReadResponseMetadata",
-        "ReadRouteDecision",
-        "RegionalArtifactEvidence",
-        "RegionalCacheMetadata",
-        "RegionalCopyId",
-        "RegionalCopyRecord",
-        "RegionalGovernanceRegistry",
-        "RegionalGovernanceReport",
-        "RegionalReadRequest",
-        "RegionalRouter",
-        "RegionalRouterConfig",
-        "ReplicaId",
-        "ReplicaObservation",
-        "ReplicaReadGuard",
-        "ReplicaWait",
         "ReplicaWatermark",
-        "ResidencyPolicy",
+        "ProjectionWatermark",
         "SessionWatermark",
-        "TenantAuthorityAssignment",
-        "TenantAuthorityDirectory"
+        "EndpointReadPolicy",
+        "AuthorityLocation",
+        "ReplicaObservation",
+        "RegionalReadRequest",
+        "ReplicaWait"
       ],
       "enums": [
-        "AssignmentTrust",
-        "ProjectionApplyDecision",
+        "RegionalRole",
+        "RegionMode",
+        "RegionHealth",
         "ReadConsistency",
+        "StalenessBudget",
         "ReadFallbackPolicy",
         "ReadTarget",
-        "RegionError",
-        "RegionHealth",
-        "RegionMode",
-        "RegionalArtifactKind",
-        "RegionalCopyKind",
-        "RegionalDeploymentProfile",
-        "RegionalEventKind",
-        "RegionalPlacementKind",
-        "RegionalPurgeState",
-        "RegionalRole",
-        "StalenessBudget"
+        "RegionalPlacementKind"
       ],
       "totalTraits": 0,
       "totalStructs": 27,
@@ -2362,9 +2266,10 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-registry-cli",
+      "version": "0.1.0",
       "layerId": "layer-tooling",
       "description": "Developer governance CLI for Aequora durable registries",
-      "docHeader": "",
+      "docHeader": "Developer governance CLI for Aequora durable registries",
       "dependencies": [
         "aequora-registry-codegen",
         "aequora-registry-types",
@@ -2379,6 +2284,7 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-registry-codegen",
+      "version": "0.1.0",
       "layerId": "layer-tooling",
       "description": "Build-time validation and generation for Aequora durable registries",
       "docHeader": "Deterministic loader, validator, compatibility checker, and generator.",
@@ -2402,6 +2308,7 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-registry-generated",
+      "version": "0.1.0",
       "layerId": "layer-tooling",
       "description": "Build-generated immutable Aequora durable registry",
       "docHeader": "Immutable, build-validated durable registry lookup tables.",
@@ -2422,6 +2329,7 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-registry-types",
+      "version": "0.1.0",
       "layerId": "layer-tooling",
       "description": "Database-neutral durable registry contracts for Aequora",
       "docHeader": "Runtime-, transport-, and database-neutral durable registry contracts.",
@@ -2431,25 +2339,25 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [],
       "structs": [
-        "ExtensionManifest",
-        "LockEntry",
         "OwnerRef",
-        "RegistryChangeProposal",
+        "RegistryRef",
         "RegistryEntry",
         "RegistryFragment",
-        "RegistryLock",
         "RegistryManifest",
-        "RegistryRef",
+        "LockEntry",
+        "RegistryLock",
+        "RegistrySet",
+        "RegistryChangeProposal",
         "RegistryReleaseManifest",
-        "RegistrySet"
+        "ExtensionManifest"
       ],
       "enums": [
+        "RegistryDomain",
         "AllocationClass",
+        "SupportStatus",
         "ChangeClassification",
         "GovernanceLevel",
-        "RegistryDomain",
-        "RegistryError",
-        "SupportStatus"
+        "RegistryError"
       ],
       "totalTraits": 0,
       "totalStructs": 11,
@@ -2457,10 +2365,9 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-replay",
+      "version": "0.1.0",
       "layerId": "layer-integrity",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-replay",
       "docHeader": "Deterministic domain-decision inputs, plans, replay artifacts, and side-effect-safe sandboxing.  This crate deliberately has no async runtime, network client, filesystem, database adapter, or framework dependency. Production edges capture real-world inputs before decision execution; handlers consume only the canonical values represented here.",
       "dependencies": [
         "aequora-audit",
@@ -2474,43 +2381,30 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [
         "DomainClock",
-        "PlanCommitter",
         "ReplayHandler",
+        "PlanCommitter",
         "SideEffectSink"
       ],
       "structs": [
-        "AllocatedId",
-        "CanonicalOperation",
-        "CapturedExternalResult",
-        "DeterministicIdAllocator",
-        "DeterministicRandom",
-        "DifferentialReport",
         "DomainTimestamp",
-        "ExecutionContext",
-        "ExecutionInputs",
-        "ExecutionPlan",
-        "ExecutionPlanDigest",
-        "ExecutionSeed",
+        "SystemDomainClock",
         "FixedClock",
         "HandlerVersion",
-        "OriginPrincipal",
-        "PlannedEvent",
-        "PlannedMutation",
         "PolicySnapshot",
-        "RecordingSideEffectSink",
-        "ReplayBundle",
-        "ReplayReport",
-        "ReplaySandbox",
-        "ReplaySandboxLimits",
-        "SideEffectIntent",
-        "SystemDomainClock"
+        "ExecutionSeed",
+        "DeterministicRandom",
+        "AllocatedId",
+        "DeterministicIdAllocator",
+        "CapturedExternalResult",
+        "ExecutionInputs",
+        "OriginPrincipal"
       ],
       "enums": [
         "AllocatedIdKind",
-        "ReplayError",
+        "ReplayStateRef",
         "ReplayMode",
         "ReplayOutcome",
-        "ReplayStateRef"
+        "ReplayError"
       ],
       "totalTraits": 4,
       "totalStructs": 25,
@@ -2518,10 +2412,9 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-routing",
+      "version": "0.1.0",
       "layerId": "layer-security",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-routing",
       "docHeader": "Deterministic multi-region selection without weakening authoritative-write routing.",
       "dependencies": [
         "aequora-types",
@@ -2529,16 +2422,16 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [],
       "structs": [
-        "NoEligibleRegion",
-        "RegionRouter",
         "RegionState",
-        "RouteDecision"
+        "RouteDecision",
+        "NoEligibleRegion",
+        "RegionRouter"
       ],
       "enums": [
-        "RegionHealth",
         "RegionRole",
-        "RouteReason",
-        "RoutingIntent"
+        "RegionHealth",
+        "RoutingIntent",
+        "RouteReason"
       ],
       "totalTraits": 0,
       "totalStructs": 4,
@@ -2546,6 +2439,7 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-scheduler",
+      "version": "0.1.0",
       "layerId": "layer-control",
       "description": "Deterministic platform-neutral QoS scheduling for Aequora clients",
       "docHeader": "Deterministic, platform-neutral scheduling and `QoS` policy.  This crate is deliberately a planner. Durable intent remains in the outbox, bootstrap, integrity, blob, and maintenance stores. Scheduling can defer or bound eligible work, but it cannot mutate operation identity, payload, dependencies, authorization, or authoritative order.",
@@ -2557,36 +2451,28 @@ window.AEQUORA_CRATES_DATA = {
         "SchedulingPolicy"
       ],
       "structs": [
-        "AdaptiveScheduler",
-        "BatchBounds",
-        "BatchController",
-        "CircuitBreaker",
-        "EffectivePriority",
-        "NetworkContext",
+        "WorkId",
         "OperationPriorityMetadata",
         "OperationPriorityRegistry",
+        "NetworkContext",
         "PowerContext",
         "ResourcePressure",
-        "RetryPolicy",
-        "SchedulerPolicy",
-        "SchedulerState",
-        "SchedulingContext",
-        "SchedulingDecision",
-        "SelectedWork",
         "ServerSchedulingHints",
         "WorkDescriptor",
-        "WorkId"
+        "SchedulingContext",
+        "EffectivePriority",
+        "SchedulingDecision",
+        "BatchBounds"
       ],
       "enums": [
-        "AppActivity",
-        "BandwidthEstimate",
-        "CircuitState",
-        "CompressionDecision",
-        "DeferralReason",
-        "SchedulerError",
-        "SyncProfile",
         "WorkClass",
-        "WorkKind"
+        "WorkKind",
+        "BandwidthEstimate",
+        "AppActivity",
+        "DeferralReason",
+        "CompressionDecision",
+        "SyncProfile",
+        "CircuitState"
       ],
       "totalTraits": 1,
       "totalStructs": 19,
@@ -2594,7 +2480,8 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-schema",
-      "layerId": "layer-storage",
+      "version": "0.1.0",
+      "layerId": "layer-tooling",
       "description": "Canonical record schema for optional database-neutral Aequora record sync",
       "docHeader": "Canonical, database-neutral record values and schema declarations.  Domain-operation synchronization does not need this crate. It exists for explicit generic record, import/export, and database-migration workflows and deliberately excludes SQL types, table names, floating-point ambiguity, and automatic semantic guessing.",
       "dependencies": [
@@ -2605,15 +2492,15 @@ window.AEQUORA_CRATES_DATA = {
       "traits": [],
       "structs": [
         "CanonicalDecimal",
-        "CanonicalRecord",
         "CanonicalTimestamp",
-        "EntitySchema",
         "FieldSchema",
-        "SchemaRegistry"
+        "EntitySchema",
+        "SchemaRegistry",
+        "CanonicalRecord"
       ],
       "enums": [
-        "CanonicalType",
         "CanonicalValue",
+        "CanonicalType",
         "SchemaError"
       ],
       "totalTraits": 0,
@@ -2622,6 +2509,7 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-scope",
+      "version": "0.1.0",
       "layerId": "layer-engine",
       "description": "Database-neutral subscriptions and authorized dynamic datasets for Aequora",
       "docHeader": "Authorized, versioned, database-neutral synchronization datasets.  A scope is a server-issued authorization contract, never an arbitrary client query. This crate defines identity, cursor validation, resolver, membership, projection, subscription, and transition semantics without importing a database or transport implementation.",
@@ -2633,44 +2521,34 @@ window.AEQUORA_CRATES_DATA = {
         "uuid"
       ],
       "traits": [
-        "MembershipEvaluator",
-        "ProjectionRule",
+        "ScopeResourceAuthorizer",
         "ScopeResolver",
-        "ScopeResourceAuthorizer"
+        "MembershipEvaluator",
+        "ProjectionRule"
       ],
       "structs": [
+        "ScopeDefinitionId",
+        "ProjectionVersion",
         "DatasetPartitionId",
+        "ScopePrincipal",
+        "ScopeRequest",
+        "ScopeDescriptor",
+        "ResolvedScope",
+        "ScopeCursor",
         "EvaluatedJournalEntry",
         "FilteredScopePage",
-        "LocalScopeState",
-        "MembershipRecord",
-        "ProjectionVersion",
-        "ResolvedScope",
-        "ScopeBootstrapPlan",
-        "ScopeCursor",
-        "ScopeDefinitionId",
-        "ScopeDescriptor",
-        "ScopePrincipal",
-        "ScopeRegistry",
-        "ScopeRemoval",
-        "ScopeRequest",
         "ScopeStatus",
-        "ScopeTransition",
-        "ScopeTransitionOutcome",
-        "Subscription"
+        "ScopeBootstrapPlan"
       ],
       "enums": [
         "CursorValidity",
-        "LocalRetentionPolicy",
-        "MembershipDecision",
-        "PendingIntentDisposition",
-        "ScopeBootstrapMode",
-        "ScopeError",
-        "ScopeRemovalReason",
         "ScopeServerState",
         "ScopeTransitionInstruction",
-        "ScopeTransitionKind",
-        "SubscriptionState"
+        "ScopeBootstrapMode",
+        "MembershipDecision",
+        "SubscriptionState",
+        "ScopeRemovalReason",
+        "PendingIntentDisposition"
       ],
       "totalTraits": 4,
       "totalStructs": 19,
@@ -2678,6 +2556,7 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-security",
+      "version": "0.1.0",
       "layerId": "layer-security",
       "description": "Runtime-neutral security threat-model and abuse-resistance contracts for Aequora",
       "docHeader": "Runtime-, transport-, provider-, and database-neutral security contracts.  The crate turns Part 27's threat model into typed, fail-closed boundaries. Authentication adapters establish [`AuthenticationEvidence`]; authoritative services consume only a [`ValidatedAuthContext`]. External inputs pass explicit budgets, outbound destinations are checked after DNS resolution, durable operation identities bind immutable semantics, and security telemetry remains payload-free and low-cardinality.",
@@ -2691,48 +2570,28 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [],
       "structs": [
-        "ArchiveEntry",
         "AuthenticationEvidence",
         "AuthenticationPolicy",
-        "AuthorityEpochGuard",
-        "AuthorizedResource",
-        "EgressPolicy",
-        "InputShape",
-        "OperationBinding",
-        "OperationReplayGuard",
-        "ProtocolLimits",
-        "SecretString",
-        "SecurityEvent",
-        "SecurityInvariant",
-        "SecurityPolicy",
-        "SideEffectSafety",
+        "ValidatedAuthContext",
         "TenantBinding",
         "TenantResource",
+        "AuthorizedResource",
+        "ProtocolLimits",
+        "InputShape",
         "UploadLimits",
-        "ValidatedAuthContext",
+        "ArchiveEntry",
+        "EgressPolicy",
         "ValidatedOutboundTarget"
       ],
       "enums": [
-        "ArchiveEntryKind",
-        "AssuranceLevel",
-        "AttackerClass",
-        "AuthMethod",
-        "BrowserControl",
-        "DeploymentControl",
-        "DeviceState",
-        "EpochDisposition",
-        "OutboundScheme",
-        "ReplayDisposition",
-        "ResourceKind",
-        "SecurityAsset",
-        "SecurityError",
-        "SecurityErrorCode",
-        "SecurityEventKind",
         "SecurityLevel",
-        "SecurityMetric",
-        "SecuritySeverity",
-        "SideEffectRisk",
-        "TrustBoundary"
+        "AuthMethod",
+        "AssuranceLevel",
+        "DeviceState",
+        "ResourceKind",
+        "ArchiveEntryKind",
+        "OutboundScheme",
+        "ReplayDisposition"
       ],
       "totalTraits": 0,
       "totalStructs": 20,
@@ -2740,12 +2599,12 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-server",
+      "version": "0.1.0",
       "layerId": "layer-engine",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-server",
       "docHeader": "Authoritative sync-session orchestration.",
       "dependencies": [
+        "aequora-adapter-sdk",
         "aequora-admission",
         "aequora-admin",
         "aequora-authority",
@@ -2757,6 +2616,7 @@ window.AEQUORA_CRATES_DATA = {
         "aequora-executor",
         "aequora-jobs",
         "aequora-observability",
+        "aequora-operation",
         "aequora-performance",
         "aequora-protocol",
         "aequora-region",
@@ -2772,45 +2632,35 @@ window.AEQUORA_CRATES_DATA = {
         "thiserror"
       ],
       "traits": [
-        "DiagnosticAccessPolicy",
-        "ExchangeService",
-        "JobAccessPolicy"
+        "ExchangeService"
       ],
       "structs": [
-        "AdminControlPlane",
-        "AdminPlaneConfig",
-        "AdmittedExchangeService",
-        "AequoraServer",
-        "JobAdminService",
-        "JobWorkerConfig",
-        "JobWorkerPlanner",
+        "ServerRegionalReadGuard",
+        "ServerConfig",
         "MaintenanceController",
         "MaintenanceService",
-        "MissingServerClock",
-        "MissingServerConflicts",
-        "MissingServerExecutor",
-        "MissingServerStore",
-        "ServerConfig",
-        "ServerDiagnosticCollector",
-        "ServerRegionalReadGuard",
+        "AdmittedExchangeService",
         "SyncServer",
+        "MissingServerStore",
+        "MissingServerExecutor",
+        "MissingServerConflicts",
+        "MissingServerClock",
         "SyncServerBuilder"
       ],
       "enums": [
-        "JobServerError",
-        "MaintenanceMode",
-        "ServerBuildError",
-        "ServerCommandOutcome",
         "ServerError",
-        "WorkerShutdown"
+        "MaintenanceMode",
+        "ServerCommandOutcome",
+        "ServerBuildError"
       ],
-      "totalTraits": 3,
-      "totalStructs": 18,
-      "totalEnums": 6
+      "totalTraits": 1,
+      "totalStructs": 11,
+      "totalEnums": 4
     },
     {
       "name": "aequora-side-effects",
-      "layerId": "layer-integrity",
+      "version": "0.1.0",
+      "layerId": "layer-control",
       "description": "Transactional side-effect intent, idempotency, and reconciliation contracts for Aequora",
       "docHeader": "Typed transactional-outbox and external side-effect contracts.  Domain decisions commit immutable [`SideEffectIntent`] records in their authoritative transaction. Provider execution is at-least-once and any business-state change is represented as a new authoritative operation rather than a direct worker mutation.",
       "dependencies": [
@@ -2823,42 +2673,191 @@ window.AEQUORA_CRATES_DATA = {
         "uuid"
       ],
       "traits": [
+        "SideEffectProvider",
         "AuthoritativeOperationSink",
         "SideEffectIntentWrite",
-        "SideEffectProvider",
         "SideEffectStore"
       ],
       "structs": [
-        "AuthoritativeResultOperation",
-        "ExternalIdempotencyKey",
-        "ExternalOutcome",
-        "ProviderCapabilities",
-        "SideEffectExecution",
-        "SideEffectIntent",
         "SideEffectIntentId",
         "SideEffectKind",
-        "SideEffectPayload"
+        "ExternalIdempotencyKey",
+        "SideEffectPayload",
+        "SideEffectIntent",
+        "ExternalOutcome",
+        "SideEffectExecution",
+        "ProviderCapabilities",
+        "AuthoritativeResultOperation"
       ],
       "enums": [
         "AmbiguousRecoveryPolicy",
-        "ExternalOutcomeKind",
-        "ProviderError",
-        "ReconciliationResult",
-        "RecoveryAction",
-        "SideEffectError",
         "SideEffectExecutionState",
-        "SideEffectStoreError"
+        "ExternalOutcomeKind",
+        "ReconciliationResult",
+        "ProviderError",
+        "RecoveryAction",
+        "SideEffectStoreError",
+        "SideEffectError"
       ],
       "totalTraits": 4,
       "totalStructs": 9,
       "totalEnums": 8
     },
     {
-      "name": "aequora-store",
+      "name": "aequora-storage-backup",
+      "version": "0.1.0",
       "layerId": "layer-storage",
-      "description": {
-        "workspace": true
-      },
+      "description": "Local backup and restore classification contracts for Aequora",
+      "docHeader": "Transactionally consistent backup manifests and restore decisions.",
+      "dependencies": [
+        "aequora-storage-core",
+        "serde"
+      ],
+      "traits": [],
+      "structs": [
+        "LocalBackupManifest",
+        "RestoreContext"
+      ],
+      "enums": [
+        "PendingOperationState",
+        "RestoreDecision",
+        "RestoreCheck"
+      ],
+      "totalTraits": 0,
+      "totalStructs": 2,
+      "totalEnums": 3
+    },
+    {
+      "name": "aequora-storage-conformance",
+      "version": "0.1.0",
+      "layerId": "layer-storage",
+      "description": "Cross-platform local storage certification matrix for Aequora",
+      "docHeader": "Certification claims are bound to an adapter, target platform, and complete test matrix.",
+      "dependencies": [
+        "aequora-storage-core",
+        "serde",
+        "thiserror"
+      ],
+      "traits": [],
+      "structs": [
+        "CertificationRecord"
+      ],
+      "enums": [
+        "StorageCertificationTest",
+        "CertificationProfile",
+        "Observation",
+        "CertificationError"
+      ],
+      "totalTraits": 0,
+      "totalStructs": 1,
+      "totalEnums": 4
+    },
+    {
+      "name": "aequora-storage-core",
+      "version": "0.1.0",
+      "layerId": "layer-storage",
+      "description": "Platform-neutral local storage contracts for Aequora",
+      "docHeader": "Platform-neutral local-storage classification, layout, durability, and recovery contracts.",
+      "dependencies": [
+        "serde",
+        "thiserror"
+      ],
+      "traits": [],
+      "structs": [
+        "PlatformPathPolicy",
+        "LocalStoreFormatVersion",
+        "DeviceBinding",
+        "LocalStorageCapabilities"
+      ],
+      "enums": [
+        "StorageClass",
+        "DurabilityClass",
+        "StoragePressure",
+        "StorageAdmission",
+        "Platform",
+        "PathClass",
+        "BindingDisposition",
+        "PublicationState"
+      ],
+      "totalTraits": 0,
+      "totalStructs": 4,
+      "totalEnums": 9
+    },
+    {
+      "name": "aequora-storage-encryption",
+      "version": "0.1.0",
+      "layerId": "layer-storage",
+      "description": "OS-backed local encryption key lifecycle contracts for Aequora",
+      "docHeader": "Database-encryption key indirection, resumable rotation, and cryptographic erase contracts.",
+      "dependencies": [
+        "aequora-storage-core",
+        "serde"
+      ],
+      "traits": [],
+      "structs": [
+        "WrappedKeyRef",
+        "RotationCheckpoint"
+      ],
+      "enums": [
+        "SecureProvider",
+        "RotationPhase",
+        "EraseDisposition"
+      ],
+      "totalTraits": 0,
+      "totalStructs": 2,
+      "totalEnums": 3
+    },
+    {
+      "name": "aequora-storage-maintenance",
+      "version": "0.1.0",
+      "layerId": "layer-storage",
+      "description": "Bounded local storage maintenance and migration contracts for Aequora",
+      "docHeader": "Bounded, checkpointed maintenance that preserves critical local intent.",
+      "dependencies": [
+        "aequora-storage-core",
+        "serde",
+        "thiserror"
+      ],
+      "traits": [],
+      "structs": [
+        "MaintenanceContext",
+        "MigrationCheckpoint"
+      ],
+      "enums": [
+        "MaintenanceKind",
+        "MaintenanceOpportunity"
+      ],
+      "totalTraits": 0,
+      "totalStructs": 2,
+      "totalEnums": 2
+    },
+    {
+      "name": "aequora-storage-profile",
+      "version": "0.1.0",
+      "layerId": "layer-storage",
+      "description": "Mobile and desktop local storage policy profiles for Aequora",
+      "docHeader": "Policy presets and low-storage admission decisions; policy never changes sync semantics.",
+      "dependencies": [
+        "aequora-storage-core",
+        "serde"
+      ],
+      "traits": [],
+      "structs": [
+        "StorageProfile"
+      ],
+      "enums": [
+        "ProfileKind",
+        "MaintenancePolicy"
+      ],
+      "totalTraits": 0,
+      "totalStructs": 1,
+      "totalEnums": 2
+    },
+    {
+      "name": "aequora-store",
+      "version": "0.1.0",
+      "layerId": "layer-storage",
+      "description": "Official Aequora Sync component: aequora-store",
       "docHeader": "Capability-based persistence contracts.  Implementations must preserve the atomicity requirements on each method. No database transaction type appears in this public API.",
       "dependencies": [
         "aequora-authority",
@@ -2875,57 +2874,35 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [
         "AdapterManifestProvider",
-        "AuditLog",
-        "AuthoritativeIntegritySource",
-        "AuthoritativeStore",
-        "ChangeJournal",
-        "ConflictInbox",
-        "CorrelationLog",
-        "CursorStore",
-        "EntityReader",
+        "TransactionCapabilityProvider",
         "IntegrityCapabilityProvider",
+        "EntityReader",
+        "ChangeJournal",
         "JournalCompactor",
-        "LocalCoordinationStore",
-        "LocalIntegrityStore",
-        "LocalStore",
         "OperationLedger",
-        "OutboxStateStore",
-        "OutboxStore",
-        "ReconciliationStore",
-        "ScopeStateStore",
-        "SnapshotStore"
+        "AuditLog"
       ],
       "structs": [
         "AdapterCapabilities",
         "AdapterManifest",
         "AdapterRequirements",
-        "AuditOffset",
-        "AuditPage",
-        "AuditRecord",
-        "ChangePage",
-        "CommitOperation",
-        "ConflictRecord",
-        "EntitySnapshot",
-        "OutboxStats",
         "ProductionAdapterPair",
-        "ReplicaRepairReport",
-        "RetryMetadata",
-        "SnapshotDescriptor",
-        "SnapshotPage",
-        "SnapshotProgress",
-        "StoreError",
         "TransactionCapabilities",
-        "TransactionGuarantees"
+        "TransactionGuarantees",
+        "EntitySnapshot",
+        "CommitOperation",
+        "AuditOffset",
+        "AuditRecord",
+        "AuditPage",
+        "ChangePage"
       ],
       "enums": [
-        "AcidComplianceLevel",
-        "AdapterCompatibilityError",
         "AdapterRole",
         "AdapterTier",
-        "CommitOutcome",
-        "ConflictResolution",
+        "AdapterCompatibilityError",
         "DurabilityMode",
-        "OutboxState",
+        "AcidComplianceLevel",
+        "CommitOutcome",
         "StoreErrorKind",
         "StoreErrorReason"
       ],
@@ -2935,12 +2912,12 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-store-postgres",
+      "version": "0.1.0",
       "layerId": "layer-storage",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-store-postgres",
       "docHeader": "`PostgreSQL` authoritative-store boundary and schema.  The backend contract is deliberately transaction-oriented. A `SQLx` implementation can satisfy it without exposing `sqlx::Transaction` to the rest of Aequora.",
       "dependencies": [
+        "aequora-adapter-sdk",
         "aequora-authority",
         "aequora-executor",
         "aequora-integrity",
@@ -2956,18 +2933,18 @@ window.AEQUORA_CRATES_DATA = {
         "uuid"
       ],
       "traits": [
-        "PostgresBackend",
         "PostgresCommitHook",
-        "PostgresSnapshotHook"
+        "PostgresSnapshotHook",
+        "PostgresBackend"
       ],
       "structs": [
+        "PostgresNotifyHintBroker",
+        "PostgresSchemaStatus",
         "PostgresCommitHookOutcome",
         "PostgresFanoutDelivery",
-        "PostgresNotifyHintBroker",
+        "SqlxPostgresBackend",
         "PostgresPoolConfig",
-        "PostgresSchemaStatus",
-        "PostgresStore",
-        "SqlxPostgresBackend"
+        "PostgresStore"
       ],
       "enums": [
         "PostgresCommitHookError"
@@ -2978,12 +2955,12 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-store-stoolap",
+      "version": "0.1.0",
       "layerId": "layer-storage",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-store-stoolap",
       "docHeader": "Stoolap local-store boundary and schema.  Domain repositories should use the same Stoolap transaction for their optimistic write and `aequora_outbox` insert. Reconciliation similarly remains one backend transaction.",
       "dependencies": [
+        "aequora-adapter-sdk",
         "aequora-coordination",
         "aequora-integrity",
         "aequora-protocol",
@@ -2999,27 +2976,29 @@ window.AEQUORA_CRATES_DATA = {
         "stoolap"
       ],
       "traits": [
-        "StoolapBackend",
-        "StoolapProjectionHook"
+        "StoolapProjectionHook",
+        "StoolapBackend"
       ],
       "structs": [
-        "StoolapDatabase",
         "StoolapSchemaStatus",
+        "StoolapLocalIdentity",
+        "StoolapDatabase",
         "StoolapStore"
       ],
       "enums": [],
       "totalTraits": 2,
-      "totalStructs": 3,
+      "totalStructs": 4,
       "totalEnums": 0
     },
     {
       "name": "aequora-testkit",
+      "version": "0.1.0",
       "layerId": "layer-tooling",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-testkit",
       "docHeader": "Deterministic, database-free stores and transport for synchronization tests.",
       "dependencies": [
+        "blake3",
+        "aequora-adapter-sdk",
         "aequora-admin",
         "aequora-audit",
         "aequora-authority",
@@ -3029,6 +3008,13 @@ window.AEQUORA_CRATES_DATA = {
         "aequora-coordination",
         "aequora-crypto",
         "aequora-diagnostics",
+        "aequora-desktop-runtime",
+        "aequora-agent",
+        "aequora-ipc-protocol",
+        "aequora-platform-linux",
+        "aequora-platform-windows",
+        "aequora-platform-macos",
+        "aequora-update",
         "aequora-clock",
         "aequora-conflict",
         "aequora-compute",
@@ -3043,6 +3029,8 @@ window.AEQUORA_CRATES_DATA = {
         "aequora-legacy-api",
         "aequora-jobs",
         "aequora-migration",
+        "aequora-mobile-bindings",
+        "aequora-mobile-runtime",
         "aequora-observability",
         "aequora-protocol",
         "aequora-profile",
@@ -3059,66 +3047,41 @@ window.AEQUORA_CRATES_DATA = {
         "aequora-transport",
         "aequora-types",
         "aequora-workflow",
+        "aequora-platform-android",
+        "aequora-platform-ios",
+        "aequora-storage-core",
+        "aequora-storage-profile",
+        "aequora-storage-backup",
+        "aequora-storage-conformance",
+        "aequora-blob-store",
         "async-trait",
         "futures-util",
         "postcard",
         "ron",
         "thiserror"
       ],
-      "traits": [
-        "AuthoritativeAdapterContractFactory",
-        "ConformanceSubject",
-        "FaultInjectable",
-        "LocalAdapterContractFactory"
-      ],
+      "traits": [],
       "structs": [
+        "SyncSimulator",
         "AllowAllExecutor",
-        "AuditCommitOutcome",
-        "AuthoritativeAdapterContractFixture",
-        "AuthoritativeAdapterContractReport",
-        "CapturedExternalService",
-        "CommittedPlan",
-        "FakeHintBroker",
-        "FaultInjectingImportSink",
-        "FaultInjectingSnapshotSink",
-        "FaultInjectingTransport",
-        "HarnessConfig",
-        "InMemoryAuditRepository",
         "InMemoryAuthoritativeStore",
         "InMemoryLocalStore",
-        "InMemoryPlanCommitter",
-        "InMemoryReplayRepository",
         "InProcessTransport",
-        "IntegrityAdapterContractReport",
-        "IntegrityContractRequest",
-        "LocalAdapterContractFixture",
-        "LocalAdapterContractReport",
-        "LocalCoordinationContractReport",
-        "ProfileComplianceReport",
-        "ResponseDroppingTransport",
-        "ScopeStateContractReport",
-        "SyncSimulator"
+        "FaultInjectingTransport",
+        "ResponseDroppingTransport"
       ],
       "enums": [
-        "AdapterContractError",
-        "AuditCommitFailPoint",
-        "BootstrapFailpoint",
-        "CommitFailPoint",
-        "FaultPoint",
-        "HarnessError",
-        "ImportFailpoint",
-        "PlanCommitFailPoint"
+        "CommitFailPoint"
       ],
-      "totalTraits": 4,
-      "totalStructs": 26,
-      "totalEnums": 8
+      "totalTraits": 0,
+      "totalStructs": 7,
+      "totalEnums": 1
     },
     {
       "name": "aequora-transport",
+      "version": "0.1.0",
       "layerId": "layer-protocol",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-transport",
       "docHeader": "Transport abstraction. The synchronization engine is not coupled to HTTP.",
       "dependencies": [
         "aequora-protocol",
@@ -3127,9 +3090,9 @@ window.AEQUORA_CRATES_DATA = {
         "thiserror"
       ],
       "traits": [
+        "SyncTransport",
         "SnapshotPageStream",
-        "StreamingSyncTransport",
-        "SyncTransport"
+        "StreamingSyncTransport"
       ],
       "structs": [
         "TransportError"
@@ -3143,10 +3106,9 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-types",
+      "version": "0.1.0",
       "layerId": "layer-core",
-      "description": {
-        "workspace": true
-      },
+      "description": "Official Aequora Sync component: aequora-types",
       "docHeader": "Database-independent primitives used throughout Aequora.",
       "dependencies": [
         "serde",
@@ -3155,18 +3117,18 @@ window.AEQUORA_CRATES_DATA = {
       ],
       "traits": [],
       "structs": [
+        "RegionId",
         "AuthorityEpoch",
         "AuthorityTimeline",
-        "Cursor",
-        "EntityRef",
-        "EntityType",
-        "EntityVersion",
-        "HybridTimestamp",
         "LineageContext",
+        "EntityType",
+        "EntityRef",
+        "EntityVersion",
+        "Sequence",
+        "Cursor",
         "ProtocolVersion",
-        "RegionId",
         "SchemaVersion",
-        "Sequence"
+        "HybridTimestamp"
       ],
       "enums": [
         "LineageRef",
@@ -3178,11 +3140,36 @@ window.AEQUORA_CRATES_DATA = {
       "totalEnums": 3
     },
     {
+      "name": "aequora-update",
+      "version": "0.1.0",
+      "layerId": "layer-tooling",
+      "description": "Signed desktop update planning and local-intent preservation contracts for Aequora",
+      "docHeader": "Provider-neutral desktop update safety contracts.",
+      "dependencies": [
+        "blake3",
+        "serde",
+        "thiserror"
+      ],
+      "traits": [
+        "UpdateVerifier"
+      ],
+      "structs": [
+        "UpdateManifest",
+        "UpdateState"
+      ],
+      "enums": [
+        "UpdateStage",
+        "UpdateError"
+      ],
+      "totalTraits": 1,
+      "totalStructs": 2,
+      "totalEnums": 2
+    },
+    {
       "name": "aequora-validator",
-      "layerId": "layer-protocol",
-      "description": {
-        "workspace": true
-      },
+      "version": "0.1.0",
+      "layerId": "layer-integrity",
+      "description": "Official Aequora Sync component: aequora-validator",
       "docHeader": "Structural validation from untrusted wire DTOs into bounded request types.",
       "dependencies": [
         "aequora-protocol",
@@ -3203,7 +3190,8 @@ window.AEQUORA_CRATES_DATA = {
     },
     {
       "name": "aequora-workflow",
-      "layerId": "layer-integrity",
+      "version": "0.1.0",
+      "layerId": "layer-control",
       "description": "Deterministic durable workflow, checkpoint, and compensation contracts for Aequora",
       "docHeader": "Deterministic, durable workflow planning contracts.  Workflow transition logic is pure. External observations enter as persisted events, and every resulting job or compensation is persisted before a worker may act on it.",
       "dependencies": [
@@ -3220,19 +3208,19 @@ window.AEQUORA_CRATES_DATA = {
         "WorkflowTransaction"
       ],
       "structs": [
-        "WorkflowCheckpoint",
         "WorkflowKind",
+        "WorkflowVersion",
+        "WorkflowCheckpoint",
         "WorkflowRecord",
-        "WorkflowTransition",
-        "WorkflowVersion"
+        "WorkflowTransition"
       ],
       "enums": [
-        "WorkflowAction",
-        "WorkflowError",
-        "WorkflowEvent",
         "WorkflowState",
+        "WorkflowEvent",
+        "WorkflowAction",
+        "WorkflowVersionDisposition",
         "WorkflowStoreError",
-        "WorkflowVersionDisposition"
+        "WorkflowError"
       ],
       "totalTraits": 3,
       "totalStructs": 5,
