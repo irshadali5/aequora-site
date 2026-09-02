@@ -20,7 +20,7 @@ describe("Aequora Sync Portal - Bun Test Suite", () => {
     }
   });
 
-  test("data_crates.js has exactly 90 crates across 9 layers", async () => {
+  test("data_crates.js has exactly 94 crates across 9 layers with public APIs", async () => {
     const content = await Bun.file("./data_crates.js").text();
     const sandbox = {};
     eval(content.replace("window.", "sandbox."));
@@ -28,13 +28,33 @@ describe("Aequora Sync Portal - Bun Test Suite", () => {
 
     expect(crates).toBeDefined();
     expect(crates.layers.length).toBe(9);
-    expect(crates.crates.length).toBe(90);
+    expect(crates.crates.length).toBe(94);
 
+    let totalApis = 0;
     for (const crate of crates.crates) {
       expect(crate.name).toBeDefined();
       expect(crate.layerId).toBeDefined();
       expect(crate.description).toBeDefined();
+      expect(Array.isArray(crate.traits)).toBe(true);
+      expect(Array.isArray(crate.structs)).toBe(true);
+      expect(Array.isArray(crate.enums)).toBe(true);
+      const apiCount = crate.totalTraits + crate.totalStructs + crate.totalEnums + crate.totalFunctions + crate.totalTypes;
+      expect(apiCount).toBeGreaterThan(0);
+      totalApis += apiCount;
     }
+    expect(totalApis).toBeGreaterThan(1500);
+  });
+
+  test("data_wiki.js contains complete official wiki documentation", async () => {
+    const content = await Bun.file("./data_wiki.js").text();
+    const sandbox = {};
+    eval(content.replace("window.", "sandbox."));
+    const wiki = sandbox.AEQUORA_WIKI_DATA;
+
+    expect(wiki).toBeDefined();
+    expect(wiki.home.length).toBeGreaterThan(1000);
+    expect(wiki.sidebar.length).toBeGreaterThan(500);
+    expect(wiki.pages.length).toBe(50);
   });
 
   test("data_invariants.js has exactly 346 normative invariants", async () => {
