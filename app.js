@@ -167,7 +167,7 @@
     const hash = window.location.hash || '#/';
     
     if (hash.startsWith('#/arch')) {
-      let html = '<div class="mobile-nav-group-title">Architecture Specs (44)</div><div style="display:flex;flex-direction:column;gap:0.25rem;">';
+      let html = '<div class="mobile-nav-group-title">Architecture Specs (' + SPECS.docs.length + ')</div><div style="display:flex;flex-direction:column;gap:0.25rem;">';
       SPECS.docs.forEach(function(d) {
         const isCur = hash === '#/arch/' + d.id;
         const shortTitle = d.title.replace(/^Aequora Sync — Part \d+\s*—\s*/, '');
@@ -768,7 +768,7 @@ use ${crate.name.replace(/-/g, "_")}::*;
     if (!searchResultsList) return;
 
     if (!query) {
-      searchResultsList.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text-muted);font-size:0.85rem;">Type to search 44 specs, 90 crates, 346 invariants, and guides...</div>';
+      searchResultsList.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text-muted);font-size:0.85rem;">Type to search 50 specs, 94 crates, 346 invariants, and guides...</div>';
       return;
     }
 
@@ -961,14 +961,14 @@ use ${crate.name.replace(/-/g, "_")}::*;
 
         <div class="hero-cta-group">
           <a href="#/arch/part-01" class="btn-primary">
-            <span>Explore System Architecture (44 Specs)</span>
+            <span>Explore System Architecture (${SPECS.docs.length} Specs)</span>
             <span>→</span>
           </a>
           <a href="#/simulator" class="btn-secondary">
             <span>⚡ Launch Protocol Simulator</span>
           </a>
           <a href="#/crates" class="btn-secondary">
-            <span>📦 Browse 90 Workspace Crates</span>
+            <span>📦 Browse ${CRATES.crates.length} Workspace Crates</span>
           </a>
         </div>
 
@@ -981,11 +981,11 @@ use ${crate.name.replace(/-/g, "_")}::*;
       <!-- Key Metrics Counters Grid -->
       <section class="stats-grid">
         <div class="stat-card">
-          <div class="stat-number">44</div>
+          <div class="stat-number">${SPECS.docs.length}</div>
           <div class="stat-label">System Architecture Specs</div>
         </div>
         <div class="stat-card">
-          <div class="stat-number">90</div>
+          <div class="stat-number">${CRATES.crates.length}</div>
           <div class="stat-label">Production Workspace Crates</div>
         </div>
         <div class="stat-card">
@@ -1112,7 +1112,7 @@ use ${crate.name.replace(/-/g, "_")}::*;
   }
 
   // =========================================================================
-  // VIEW 2: ARCHITECTURE SPECIFICATIONS (44 SPECS)
+  // VIEW 2: ARCHITECTURE SPECIFICATIONS (50 SPECS)
   // =========================================================================
   function renderArchView(partId) {
     setView('arch');
@@ -1176,7 +1176,7 @@ use ${crate.name.replace(/-/g, "_")}::*;
   function renderSidebarForSpecs(activePartId) {
     if (!sidebarNav) return;
     let html = `
-      <div class="sidebar-section-title">System Architecture (44 Specs)</div>
+      <div class="sidebar-section-title">System Architecture (${SPECS.docs.length} Specs)</div>
       <div class="crates-search-input-wrap" style="margin-bottom:1rem;">
         <span class="filter-icon">🔍</span>
         <input type="text" id="spec-sidebar-filter" class="filter-input" placeholder="Filter specs..." style="padding:0.4rem 0.6rem 0.4rem 2rem;font-size:0.8rem;">
@@ -1228,7 +1228,7 @@ use ${crate.name.replace(/-/g, "_")}::*;
   }
 
   // =========================================================================
-  // VIEW 3: CRATES & APIS CATALOG (90 CRATES)
+  // VIEW 3: CRATES & APIS CATALOG (94 CRATES)
   // =========================================================================
   function renderCratesView(selectedLayerId) {
     selectedLayerId = selectedLayerId || "all";
