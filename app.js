@@ -671,6 +671,28 @@ use ${crate.name.replace(/-/g, "_")}::*;
       });
     });
   }
+
+  buildSearchIndex();
+
+  function openSearchModal() {
+    closeMobileDrawer();
+    if (searchModalBackdrop && searchModalInput) {
+      searchModalBackdrop.classList.add("open");
+      searchModalInput.value = "";
+      searchResultsList.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text-muted);font-size:0.85rem;">Type to search 50 specs, 94 crates, 346 invariants, and guides...</div>';
+      activeSelectedSearchIdx = -1;
+      setTimeout(function() { searchModalInput.focus(); }, 50);
+      document.body.style.overflow = "hidden";
+    }
+  }
+
+  function closeSearchModal() {
+    if (searchModalBackdrop) {
+      searchModalBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+  }
+
   if (searchTriggerBtn) searchTriggerBtn.addEventListener('click', openSearchModal);
   if (mobileDrawerSearchBtn) mobileDrawerSearchBtn.addEventListener('click', openSearchModal);
   if (searchModalClose) searchModalClose.addEventListener('click', closeSearchModal);

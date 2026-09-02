@@ -108,6 +108,77 @@ describe("Aequora Sync Portal - Bun Test Suite", () => {
     sim.reset();
   });
 
+  test("app.js loads and executes router without reference errors", async () => {
+    const appCode = await Bun.file("./app.js").text();
+    const dataSpecsCode = await Bun.file("./data_specs.js").text();
+    const dataCratesCode = await Bun.file("./data_crates.js").text();
+    const dataInvsCode = await Bun.file("./data_invariants.js").text();
+    const dataGuidesCode = await Bun.file("./data_guides.js").text();
+    const dataWikiCode = await Bun.file("./data_wiki.js").text();
+
+    const eventListeners = {};
+    const mockEl = () => ({
+      addEventListener: (ev, fn) => {
+        eventListeners[ev] = eventListeners[ev] || [];
+        eventListeners[ev].push(fn);
+      },
+      querySelectorAll: () => [],
+      querySelector: () => null,
+      classList: { add: () => {}, remove: () => {}, contains: () => false },
+      setAttribute: () => {},
+      getAttribute: () => null,
+      style: {},
+      innerHTML: ""
+    });
+
+    const sandbox = {
+      window: {
+        addEventListener: (ev, fn) => {
+          eventListeners[ev] = eventListeners[ev] || [];
+          eventListeners[ev].push(fn);
+        },
+        scrollTo: () => {}
+      },
+      document: {
+        documentElement: mockEl(),
+        getElementById: (id) => mockEl(),
+        querySelectorAll: () => [],
+        querySelector: () => null,
+        body: mockEl(),
+        addEventListener: (ev, fn) => {
+          eventListeners[ev] = eventListeners[ev] || [];
+          eventListeners[ev].push(fn);
+        }
+      },
+      localStorage: {
+        getItem: () => "dark",
+        setItem: () => {}
+      },
+      navigator: { clipboard: { writeText: () => {} } },
+      location: { hash: "" },
+      history: { replaceState: () => {} }
+    };
+    sandbox.window.document = sandbox.document;
+    sandbox.window.location = sandbox.location;
+    sandbox.window.history = sandbox.history;
+    sandbox.window.localStorage = sandbox.localStorage;
+
+    eval(dataSpecsCode.replace("window.", "sandbox."));
+    eval(dataCratesCode.replace("window.", "sandbox."));
+    eval(dataInvsCode.replace("window.", "sandbox."));
+    eval(dataGuidesCode.replace("window.", "sandbox."));
+    eval(dataWikiCode.replace("window.", "sandbox."));
+
+    const runner = new Function("window", "document", "localStorage", "navigator", "location", "history", appCode);
+    expect(() => runner(sandbox.window, sandbox.document, sandbox.localStorage, sandbox.navigator, sandbox.location, sandbox.history)).not.toThrow();
+
+    if (eventListeners["load"]) {
+      for (const fn of eventListeners["load"]) {
+        expect(() => fn()).not.toThrow();
+      }
+    }
+  });
+
   test("index.html and styles.css exist and are valid", async () => {
     const indexHtml = await Bun.file("./index.html").text();
     expect(indexHtml.includes('data-theme="dark"')).toBe(true);
