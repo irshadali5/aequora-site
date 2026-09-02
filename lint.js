@@ -6,7 +6,8 @@ const files = [
   "data_specs.js",
   "data_crates.js",
   "data_invariants.js",
-  "data_guides.js"
+  "data_guides.js",
+  "data_wiki.js"
 ];
 
 for (const file of files) {
