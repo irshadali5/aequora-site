@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="theme-color" content="#060911" id="meta-theme-color">
   <title>Aequora Sync — Official System Architecture & API Platform</title>
-  <meta name="description" content="Official technical platform: 50 system architecture specifications, 90 workspace crates API reference, 346 normative invariants, and interactive protocol simulator for Aequora Sync in Rust.">
+  <meta name="description" content="Official technical platform: 50 system architecture specifications, 94 workspace crates public API reference, official wiki, 346 normative invariants, and interactive protocol simulator for Aequora Sync in Rust.">
   <meta name="keywords" content="Aequora, Rust, Offline-First, Distributed Systems, Merkle Anti-Entropy, CRDT, ACID, Stoolap, PostgreSQL, Sync Protocol">
   
   <!-- Open Graph / Meta -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Aequora Sync — System Architecture & Developer Platform">
-  <meta property="og:description" content="50 specifications, 90 workspace crates, 346 formal invariants, and interactive offline sync simulator.">
+  <meta property="og:description" content="50 specifications, 94 workspace crates, official wiki, 346 formal invariants, and interactive offline sync simulator.">
   
   <!-- Preconnect and Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +50,8 @@
     <nav class="header-nav" aria-label="Main Navigation">
       <a href="#/" class="nav-item active" data-tab="overview">Overview</a>
       <a href="#/arch/part-01" class="nav-item" data-tab="arch">Architecture <span class="nav-count-badge">50</span></a>
-      <a href="#/crates" class="nav-item" data-tab="crates">Crates & APIs <span class="nav-count-badge">90</span></a>
+      <a href="#/crates" class="nav-item" data-tab="crates">Crates & APIs <span class="nav-count-badge">94</span></a>
+      <a href="#/wiki" class="nav-item" data-tab="wiki">Wiki</a>
       <a href="#/simulator" class="nav-item" data-tab="simulator">Simulator</a>
       <a href="#/guides" class="nav-item" data-tab="guides">Guides <span class="nav-count-badge">8</span></a>
       <a href="#/invariants" class="nav-item" data-tab="invariants">Invariants <span class="nav-count-badge">346</span></a>
@@ -113,7 +114,11 @@
         <a href="#/crates" class="mobile-nav-item" data-tab="crates">
           <span class="mobile-nav-icon">📦</span>
           <span class="mobile-nav-label">Crates & APIs</span>
-          <span class="nav-count-badge">90</span>
+          <span class="nav-count-badge">94</span>
+        </a>
+        <a href="#/wiki" class="mobile-nav-item" data-tab="wiki">
+          <span class="mobile-nav-icon">📖</span>
+          <span class="mobile-nav-label">Official Wiki</span>
         </a>
         <a href="#/simulator" class="mobile-nav-item" data-tab="simulator">
           <span class="mobile-nav-icon">⚡</span>
@@ -196,13 +201,14 @@
     <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search Documentation">
       <div class="search-input-header">
         <span class="search-input-icon">🔍</span>
-        <input type="text" id="search-modal-input" placeholder="Search 50 specs, 90 crates, 346 invariants, and guides..." autocomplete="off">
+        <input type="text" id="search-modal-input" placeholder="Search 50 specs, 94 crates, APIs, wiki, and 346 invariants..." autocomplete="off">
         <button class="action-btn search-modal-close-btn" id="search-modal-close" aria-label="Close Search">✕</button>
       </div>
       <div class="search-filters-bar" id="search-filters-bar">
         <button class="search-filter-chip active" data-filter="all">All</button>
         <button class="search-filter-chip" data-filter="specs">Specs (50)</button>
-        <button class="search-filter-chip" data-filter="crates">Crates (90)</button>
+        <button class="search-filter-chip" data-filter="crates">Crates & APIs (94)</button>
+        <button class="search-filter-chip" data-filter="wiki">Wiki</button>
         <button class="search-filter-chip" data-filter="invariants">Invariants (346)</button>
         <button class="search-filter-chip" data-filter="guides">Guides (8)</button>
       </div>
@@ -218,6 +224,25 @@
   </div>
 
   <!-- Invariant Detail Tooltip / Modal -->
+  
+  <!-- Crate API Detail Modal -->
+  <div class="crate-modal-backdrop" id="crate-modal-backdrop" aria-hidden="true">
+    <div class="crate-modal" id="crate-modal" role="dialog" aria-modal="true" aria-label="Crate Public APIs">
+      <div class="crate-modal-header" id="crate-modal-header">
+        <div class="crate-modal-title-wrap">
+          <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+            <span class="crate-modal-name" id="crate-modal-name">aequora</span>
+            <span class="crate-modal-version" id="crate-modal-version">v0.1.0</span>
+            <span class="crate-layer-badge" id="crate-modal-layer">Layer 7: Applications</span>
+          </div>
+          <p class="crate-modal-desc" id="crate-modal-desc"></p>
+        </div>
+        <button class="action-btn crate-modal-close-btn" id="crate-modal-close" aria-label="Close Crate Modal">✕</button>
+      </div>
+      <div class="crate-modal-body" id="crate-modal-body"></div>
+    </div>
+  </div>
+
   <div class="inv-modal-backdrop" id="inv-modal-backdrop" aria-hidden="true">
     <div class="inv-modal" id="inv-modal" role="dialog" aria-modal="true" aria-label="Invariant Details">
       <div class="inv-modal-header">
@@ -239,6 +264,7 @@
   <script src="data_crates.js"></script>
   <script src="data_invariants.js"></script>
   <script src="data_guides.js"></script>
+  <script src="data_wiki.js"></script>
   <script src="simulator.js"></script>
   <script src="app.js"></script>
 </body>
