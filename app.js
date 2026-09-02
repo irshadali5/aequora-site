@@ -11,6 +11,7 @@
   const CRATES = window.AEQUORA_CRATES_DATA || { layers: [], crates: [] };
   const INVARIANTS = window.AEQUORA_INVARIANTS_DATA || [];
   const GUIDES = window.AEQUORA_GUIDES_DATA || [];
+  const WIKI = window.AEQUORA_WIKI_DATA || { home: "", sidebar: "", footer: "", pages: [] };
 
   // DOM Elements
   const appContainer = document.getElementById('app-container');
@@ -54,6 +55,15 @@
   const invModalName = document.getElementById('inv-modal-name');
   const invModalBody = document.getElementById('inv-modal-body');
   const invModalClose = document.getElementById('inv-modal-close');
+
+  // Crate Modal Elements
+  const crateModalBackdrop = document.getElementById('crate-modal-backdrop');
+  const crateModalName = document.getElementById('crate-modal-name');
+  const crateModalVersion = document.getElementById('crate-modal-version');
+  const crateModalLayer = document.getElementById('crate-modal-layer');
+  const crateModalDesc = document.getElementById('crate-modal-desc');
+  const crateModalBody = document.getElementById('crate-modal-body');
+  const crateModalClose = document.getElementById('crate-modal-close');
 
   const toastContainer = document.getElementById('toast-container');
 
@@ -302,6 +312,215 @@
     }
   };
 
+  
+  // =========================================================================
+  // Crate API Detail Modal
+  // =========================================================================
+  window.openCrateModal = function(crateName, targetTab) {
+    const crate = CRATES.crates.find(function(c) { return c.name === crateName; });
+    if (!crate) return;
+
+    if (crateModalName) crateModalName.textContent = crate.name;
+    if (crateModalVersion) crateModalVersion.textContent = "v" + crate.version;
+    if (crateModalLayer) crateModalLayer.textContent = crate.layerName || crate.layerId;
+    if (crateModalDesc) crateModalDesc.textContent = crate.description;
+
+    targetTab = targetTab || "overview";
+
+    function renderModalContent(activeTab) {
+      const tabHtml = `
+        <div class="crate-modal-tabs">
+          <button class="crate-tab-btn ${activeTab === "overview" ? "active" : ""}" data-tab="overview">
+            Overview & Cargo.toml
+          </button>
+          <button class="crate-tab-btn ${activeTab === "traits" ? "active" : ""}" data-tab="traits">
+            Traits (${crate.traits.length})
+          </button>
+          <button class="crate-tab-btn ${activeTab === "structs" ? "active" : ""}" data-tab="structs">
+            Structs (${crate.structs.length})
+          </button>
+          <button class="crate-tab-btn ${activeTab === "enums" ? "active" : ""}" data-tab="enums">
+            Enums (${crate.enums.length})
+          </button>
+          <button class="crate-tab-btn ${activeTab === "fns" ? "active" : ""}" data-tab="fns">
+            Functions & Types (${crate.functions.length + crate.types.length})
+          </button>
+          <button class="crate-tab-btn ${activeTab === "deps" ? "active" : ""}" data-tab="deps">
+            Dependencies (${crate.dependencies.length})
+          </button>
+        </div>
+      `;
+
+      let bodyHtml = "";
+      if (activeTab === "overview") {
+        bodyHtml = `
+          <div>
+            <div class="api-section-title"><span>📖</span> Rustdoc Module Overview</div>
+            <p style="color:var(--text-secondary);line-height:1.6;font-size:0.95rem;background:var(--bg-card);padding:1rem 1.25rem;border-radius:var(--radius-md);border:1px solid var(--border-subtle);margin:0;">
+              ${escapeHtml(crate.docHeader || crate.description)}
+            </p>
+          </div>
+
+          <div>
+            <div class="api-section-title"><span>📦</span> Cargo.toml Dependency</div>
+            <div class="api-cargo-box" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
+              <code>${crate.name} = "${crate.version}"</code>
+              <button class="copy-crate-btn" onclick="window.copyCrateDep('${crate.name}', '${crate.version}')">
+                Copy Cargo.toml
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="api-section-title"><span>⚡</span> Quick Usage Snippet</div>
+            <pre class="api-method-sig" style="padding:1rem;border-radius:var(--radius-md);background:var(--bg-card);"><code>// Add to your application Cargo.toml:
+${crate.name} = "${crate.version}"
+
+use ${crate.name.replace(/-/g, "_")}::*;
+
+// Available Public API Symbols:
+// Traits: ${crate.traits.map(function(t) { return t.name; }).slice(0, 5).join(", ") || "None declared directly"}
+// Structs: ${crate.structs.map(function(s) { return s.name; }).slice(0, 5).join(", ") || "None declared directly"}
+// Enums: ${crate.enums.map(function(e) { return e.name; }).slice(0, 5).join(", ") || "None declared directly"}</code></pre>
+          </div>
+        `;
+      } else if (activeTab === "traits") {
+        if (crate.traits.length === 0) {
+          bodyHtml = `<div style="text-align:center;padding:2rem;color:var(--text-muted);">No public traits declared directly in this crate.</div>`;
+        } else {
+          bodyHtml = crate.traits.map(function(t) {
+            return `
+              <div class="api-item-card">
+                <div class="api-item-header">
+                  <span class="api-item-name">pub trait ${escapeHtml(t.name)}</span>
+                  <span class="symbol-badge">${(t.methods||[]).length} methods</span>
+                </div>
+                ${t.docs ? `<div class="api-item-desc">${escapeHtml(t.docs)}</div>` : ""}
+                ${(t.methods||[]).length > 0 ? `
+                  <div style="font-size:0.8rem;color:var(--text-muted);font-weight:600;margin-top:0.5rem;margin-bottom:0.25rem;">Methods:</div>
+                  <div class="api-methods-list">
+                    ${t.methods.map(function(m) { return `<div class="api-method-sig">${escapeHtml(m)}</div>`; }).join("")}
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("");
+        }
+      } else if (activeTab === "structs") {
+        if (crate.structs.length === 0) {
+          bodyHtml = `<div style="text-align:center;padding:2rem;color:var(--text-muted);">No public structs declared directly in this crate.</div>`;
+        } else {
+          bodyHtml = crate.structs.map(function(s) {
+            return `
+              <div class="api-item-card">
+                <div class="api-item-header">
+                  <span class="api-item-name">pub struct ${escapeHtml(s.name)}</span>
+                  ${(s.methods||[]).length > 0 ? `<span class="symbol-badge">${s.methods.length} methods</span>` : ""}
+                </div>
+                ${s.docs ? `<div class="api-item-desc">${escapeHtml(s.docs)}</div>` : ""}
+                ${(s.methods||[]).length > 0 ? `
+                  <div style="font-size:0.8rem;color:var(--text-muted);font-weight:600;margin-top:0.5rem;margin-bottom:0.25rem;">Methods & Constructors:</div>
+                  <div class="api-methods-list">
+                    ${s.methods.map(function(m) { return `<div class="api-method-sig">${escapeHtml(m)}</div>`; }).join("")}
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("");
+        }
+      } else if (activeTab === "enums") {
+        if (crate.enums.length === 0) {
+          bodyHtml = `<div style="text-align:center;padding:2rem;color:var(--text-muted);">No public enums declared directly in this crate.</div>`;
+        } else {
+          bodyHtml = crate.enums.map(function(e) {
+            return `
+              <div class="api-item-card">
+                <div class="api-item-header">
+                  <span class="api-item-name">pub enum ${escapeHtml(e.name)}</span>
+                  <span class="symbol-badge">${(e.variants||[]).length} variants</span>
+                </div>
+                ${e.docs ? `<div class="api-item-desc">${escapeHtml(e.docs)}</div>` : ""}
+                ${(e.variants||[]).length > 0 ? `
+                  <div style="font-size:0.8rem;color:var(--text-muted);font-weight:600;margin-top:0.5rem;margin-bottom:0.25rem;">Variants:</div>
+                  <div class="api-variants-wrap">
+                    ${e.variants.map(function(v) { return `<span class="api-variant-badge">${escapeHtml(v)}</span>`; }).join("")}
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("");
+        }
+      } else if (activeTab === "fns") {
+        const allFns = [].concat(crate.functions, crate.types);
+        if (allFns.length === 0) {
+          bodyHtml = `<div style="text-align:center;padding:2rem;color:var(--text-muted);">No top-level functions or type aliases declared in this crate.</div>`;
+        } else {
+          bodyHtml = allFns.map(function(f) {
+            return `
+              <div class="api-item-card">
+                <div class="api-item-header">
+                  <span class="api-item-name">${escapeHtml(f.name)}</span>
+                  <span class="symbol-badge">${f.signature ? "function" : "type alias"}</span>
+                </div>
+                ${f.docs ? `<div class="api-item-desc">${escapeHtml(f.docs)}</div>` : ""}
+                ${f.signature ? `<div class="api-method-sig">${escapeHtml(f.signature)}</div>` : ""}
+                ${f.definition ? `<div class="api-method-sig">${escapeHtml(f.definition)}</div>` : ""}
+              </div>
+            `;
+          }).join("");
+        }
+      } else if (activeTab === "deps") {
+        if (crate.dependencies.length === 0) {
+          bodyHtml = `<div style="text-align:center;padding:2rem;color:var(--text-muted);">This crate has no dependencies (Layer 0 Foundation root).</div>`;
+        } else {
+          bodyHtml = `
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+              ${crate.dependencies.map(function(dep) {
+                const isWorkspace = CRATES.crates.some(function(c) { return c.name === dep; });
+                if (isWorkspace) {
+                  return `<button class="crate-explore-btn" onclick="window.openCrateModal('${dep}')">📦 ${dep}</button>`;
+                } else {
+                  return `<span class="symbol-badge" style="padding:0.4rem 0.75rem;font-size:0.85rem;">📦 ${dep}</span>`;
+                }
+              }).join("")}
+            </div>
+          `;
+        }
+      }
+
+      crateModalBody.innerHTML = tabHtml + `<div style="margin-top:1rem;">${bodyHtml}</div>`;
+
+      crateModalBody.querySelectorAll(".crate-tab-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          renderModalContent(btn.getAttribute("data-tab"));
+        });
+      });
+    }
+
+    renderModalContent(targetTab);
+
+    if (crateModalBackdrop) {
+      crateModalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+  };
+
+  window.closeCrateModal = function() {
+    if (crateModalBackdrop) {
+      crateModalBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+  };
+
+  if (crateModalClose) {
+    crateModalClose.addEventListener("click", window.closeCrateModal);
+  }
+  if (crateModalBackdrop) {
+    crateModalBackdrop.addEventListener("click", function(e) {
+      if (e.target === crateModalBackdrop) window.closeCrateModal();
+    });
+  }
+
   window.closeInvariantModal = function() {
     if (invModalBackdrop) {
       invModalBackdrop.classList.remove('open');
@@ -315,6 +534,7 @@
   if (invModalBackdrop) {
     invModalBackdrop.addEventListener('click', function(e) {
       if (e.target === invModalBackdrop) window.closeInvariantModal();
+      window.closeCrateModal();
     });
   }
 
@@ -324,80 +544,133 @@
   const SEARCH_INDEX = [];
 
   function buildSearchIndex() {
+    SEARCH_INDEX.length = 0;
+
     SPECS.docs.forEach(function(doc) {
       SEARCH_INDEX.push({
-        type: 'specs',
-        typeLabel: 'Architecture Spec',
+        type: "specs",
+        typeLabel: "Architecture Spec",
         id: doc.id,
-        url: '#/arch/' + doc.id,
+        url: "#/arch/" + doc.id,
         title: doc.title,
-        subtitle: 'Part ' + doc.partNumStr + ' — ' + doc.summary,
-        content: (doc.title + ' ' + doc.summary + ' ' + doc.content).toLowerCase(),
+        subtitle: "Part " + doc.partNumStr + " — " + doc.summary,
+        content: (doc.title + " " + doc.summary + " " + doc.content).toLowerCase(),
         rawContent: doc.content
       });
     });
 
     CRATES.crates.forEach(function(crate) {
+      const traitNames = (crate.traits || []).map(function(t) { return t.name; }).join(" ");
+      const structNames = (crate.structs || []).map(function(s) { return s.name; }).join(" ");
+      const enumNames = (crate.enums || []).map(function(e) { return e.name; }).join(" ");
+      const fnNames = (crate.functions || []).map(function(f) { return f.name; }).join(" ");
+
       SEARCH_INDEX.push({
-        type: 'crates',
-        typeLabel: 'Workspace Crate',
+        type: "crates",
+        typeLabel: "Workspace Crate",
         id: crate.name,
-        url: '#/crates',
-        title: crate.name + ' (v' + crate.version + ')',
-        subtitle: crate.description,
-        content: (crate.name + ' ' + crate.description + ' ' + crate.docHeader + ' ' + (crate.traits||[]).join(' ') + ' ' + (crate.structs||[]).join(' ')).toLowerCase(),
+        url: "#/crates/" + crate.name,
+        title: crate.name + " (v" + crate.version + ")",
+        subtitle: (crate.layerName || crate.layerId) + " — " + crate.description,
+        content: (crate.name + " " + crate.description + " " + crate.docHeader + " " + traitNames + " " + structNames + " " + enumNames + " " + fnNames).toLowerCase(),
         rawContent: crate.docHeader
+      });
+
+      // Index public traits
+      (crate.traits || []).forEach(function(t) {
+        SEARCH_INDEX.push({
+          type: "crates",
+          typeLabel: "Public Trait",
+          id: t.name,
+          url: "#/crates/" + crate.name,
+          title: "trait " + t.name,
+          subtitle: "In crate " + crate.name + " — " + (t.docs || "Public extension trait"),
+          content: (t.name + " trait " + crate.name + " " + (t.docs || "") + " " + (t.methods || []).join(" ")).toLowerCase(),
+          rawContent: t.docs || ""
+        });
+      });
+
+      // Index public structs
+      (crate.structs || []).forEach(function(s) {
+        SEARCH_INDEX.push({
+          type: "crates",
+          typeLabel: "Public Struct",
+          id: s.name,
+          url: "#/crates/" + crate.name,
+          title: "struct " + s.name,
+          subtitle: "In crate " + crate.name + " — " + (s.docs || "Public struct"),
+          content: (s.name + " struct " + crate.name + " " + (s.docs || "") + " " + (s.methods || []).join(" ")).toLowerCase(),
+          rawContent: s.docs || ""
+        });
+      });
+
+      // Index public enums
+      (crate.enums || []).forEach(function(e) {
+        SEARCH_INDEX.push({
+          type: "crates",
+          typeLabel: "Public Enum",
+          id: e.name,
+          url: "#/crates/" + crate.name,
+          title: "enum " + e.name,
+          subtitle: "In crate " + crate.name + " — " + (e.docs || "Public enum"),
+          content: (e.name + " enum " + crate.name + " " + (e.docs || "") + " " + (e.variants || []).join(" ")).toLowerCase(),
+          rawContent: e.docs || ""
+        });
       });
     });
 
+    if (WIKI && WIKI.pages) {
+      SEARCH_INDEX.push({
+        type: "wiki",
+        typeLabel: "Official Wiki",
+        id: "wiki-home",
+        url: "#/wiki/Home",
+        title: "Wiki: Architecture Portal & Directory",
+        subtitle: "Table of contents, tiers, and governance",
+        content: ("wiki home portal " + WIKI.home).toLowerCase(),
+        rawContent: WIKI.home
+      });
+
+      WIKI.pages.forEach(function(p) {
+        SEARCH_INDEX.push({
+          type: "wiki",
+          typeLabel: "Official Wiki",
+          id: "wiki-" + p.id,
+          url: "#/wiki/" + p.id,
+          title: "Wiki: " + p.title,
+          subtitle: "Specification & Architecture Wiki",
+          content: (p.title + " " + p.content).toLowerCase(),
+          rawContent: p.content
+        });
+      });
+    }
+
     INVARIANTS.forEach(function(inv) {
       SEARCH_INDEX.push({
-        type: 'invariants',
-        typeLabel: 'Invariant Registry',
+        type: "invariants",
+        typeLabel: "Invariant Registry",
         id: inv.code,
-        url: '#/invariants',
-        title: inv.code + ': ' + inv.name,
-        subtitle: inv.category + ' — ' + inv.description,
-        content: (inv.code + ' ' + inv.name + ' ' + inv.category + ' ' + inv.description + ' ' + inv.modelAssertion + ' ' + inv.propertyTest).toLowerCase(),
+        url: "#/invariants",
+        title: inv.code + ": " + inv.name,
+        subtitle: inv.category + " — " + inv.description,
+        content: (inv.code + " " + inv.name + " " + inv.category + " " + inv.description + " " + inv.modelAssertion + " " + inv.propertyTest).toLowerCase(),
         rawContent: inv.description
       });
     });
 
     GUIDES.forEach(function(guide) {
       SEARCH_INDEX.push({
-        type: 'guides',
-        typeLabel: 'Guide & Tutorial',
+        type: "guides",
+        typeLabel: "Engineering Guide",
         id: guide.id,
-        url: '#/guides/' + guide.id,
+        url: "#/guides/" + guide.id,
         title: guide.title,
         subtitle: guide.subtitle,
-        content: (guide.title + ' ' + guide.subtitle + ' ' + guide.content).toLowerCase(),
+        content: (guide.title + " " + guide.subtitle + " " + guide.content).toLowerCase(),
         rawContent: guide.content
       });
     });
   }
-
-  buildSearchIndex();
-
-  function openSearchModal() {
-    closeMobileDrawer();
-    if (searchModalBackdrop && searchModalInput) {
-      searchModalBackdrop.classList.add('open');
-      searchModalInput.value = '';
-      searchResultsList.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text-muted);font-size:0.85rem;">Type to search 44 specs, 90 crates, 346 invariants, and guides...</div>';
-      activeSelectedSearchIdx = 0;
-      setTimeout(function() { searchModalInput.focus(); }, 50);
-      document.body.style.overflow = 'hidden';
-    }
-  }
-
-  function closeSearchModal() {
-    if (searchModalBackdrop) {
-      searchModalBackdrop.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-  }
-
   if (searchTriggerBtn) searchTriggerBtn.addEventListener('click', openSearchModal);
   if (mobileDrawerSearchBtn) mobileDrawerSearchBtn.addEventListener('click', openSearchModal);
   if (searchModalClose) searchModalClose.addEventListener('click', closeSearchModal);
@@ -511,6 +784,16 @@
         window.location.hash = url;
       });
     });
+  }
+
+  function escapeHtml(str) {
+    if (!str) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function highlightMatches(text, query) {
@@ -926,37 +1209,37 @@
   // VIEW 3: CRATES & APIS CATALOG (90 CRATES)
   // =========================================================================
   function renderCratesView(selectedLayerId) {
-    selectedLayerId = selectedLayerId || 'all';
-    setView('crates');
+    selectedLayerId = selectedLayerId || "all";
+    setView("crates");
 
     mainContent.innerHTML = `
       <div class="crates-catalog-header">
         <div class="section-pill-tag">Workspace Crates & APIs</div>
-        <h1 class="section-title">90 Modular Rust Crates</h1>
+        <h1 class="section-title">94 Modular Rust Crates & Public APIs</h1>
         <p style="color:var(--text-secondary);margin-top:0.5rem;font-size:0.95rem;">
-          Aequora adheres to zero-leakage crate boundaries. Browse all 90 production crates across 9 architecture layers.
+          Aequora strictly adheres to zero-leakage crate boundaries. Browse all 94 production crates across 9 architecture layers with complete public trait, struct, enum, and method signatures.
         </p>
 
         <div class="crates-filter-bar" id="crates-layer-filter-bar">
-          <button class="layer-chip ${selectedLayerId === 'all' ? 'active' : ''}" data-layer="all">
+          <button class="layer-chip ${selectedLayerId === "all" ? "active" : ""}" data-layer="all">
             <span>All Layers</span>
-            <span class="nav-count-badge">90</span>
+            <span class="nav-count-badge">${CRATES.crates.length}</span>
           </button>
           ${CRATES.layers.map(function(l) {
             const count = CRATES.crates.filter(function(c) { return c.layerId === l.id; }).length;
             return `
-              <button class="layer-chip ${selectedLayerId === l.id ? 'active' : ''}" data-layer="${l.id}">
+              <button class="layer-chip ${selectedLayerId === l.id ? "active" : ""}" data-layer="${l.id}">
                 <span>${l.name}</span>
                 <span class="nav-count-badge">${count}</span>
               </button>
             `;
-          }).join('')}
+          }).join("")}
         </div>
 
         <div class="crates-search-row">
           <div class="crates-search-input-wrap">
             <span class="filter-icon">🔍</span>
-            <input type="text" id="crate-filter-input" class="filter-input" placeholder="Search 90 crates by name, description, traits, or structs...">
+            <input type="text" id="crate-filter-input" class="filter-input" placeholder="Search 94 crates by name, description, traits, structs, enums, or methods...">
           </div>
           <div style="font-size:0.85rem;color:var(--text-muted);" id="crates-count-display">
             Showing ${CRATES.crates.length} crates
@@ -967,26 +1250,26 @@
       <div class="crates-grid" id="crates-grid-container"></div>
     `;
 
-    renderCratesGrid(selectedLayerId, '');
+    renderCratesGrid(selectedLayerId, "");
 
-    const layerFilterBar = document.getElementById('crates-layer-filter-bar');
+    const layerFilterBar = document.getElementById("crates-layer-filter-bar");
     if (layerFilterBar) {
-      layerFilterBar.querySelectorAll('.layer-chip').forEach(function(chip) {
-        chip.addEventListener('click', function() {
-          layerFilterBar.querySelectorAll('.layer-chip').forEach(function(c) { c.classList.remove('active'); });
-          chip.classList.add('active');
-          const layerId = chip.getAttribute('data-layer');
-          const q = document.getElementById('crate-filter-input') ? document.getElementById('crate-filter-input').value : '';
+      layerFilterBar.querySelectorAll(".layer-chip").forEach(function(chip) {
+        chip.addEventListener("click", function() {
+          layerFilterBar.querySelectorAll(".layer-chip").forEach(function(c) { c.classList.remove("active"); });
+          chip.classList.add("active");
+          const layerId = chip.getAttribute("data-layer");
+          const q = document.getElementById("crate-filter-input") ? document.getElementById("crate-filter-input").value : "";
           renderCratesGrid(layerId, q);
         });
       });
     }
 
-    const searchInput = document.getElementById('crate-filter-input');
+    const searchInput = document.getElementById("crate-filter-input");
     if (searchInput) {
-      searchInput.addEventListener('input', function(e) {
-        const activeChip = layerFilterBar ? layerFilterBar.querySelector('.layer-chip.active') : null;
-        const layerId = activeChip ? activeChip.getAttribute('data-layer') : 'all';
+      searchInput.addEventListener("input", function(e) {
+        const activeChip = layerFilterBar ? layerFilterBar.querySelector(".layer-chip.active") : null;
+        const layerId = activeChip ? activeChip.getAttribute("data-layer") : "all";
         renderCratesGrid(layerId, e.target.value);
       });
     }
@@ -995,21 +1278,29 @@
   }
 
   function renderCratesGrid(layerId, query) {
-    const grid = document.getElementById('crates-grid-container');
-    const countDisplay = document.getElementById('crates-count-display');
+    const grid = document.getElementById("crates-grid-container");
+    const countDisplay = document.getElementById("crates-count-display");
     if (!grid) return;
 
-    query = (query || '').trim().toLowerCase();
+    query = (query || "").trim().toLowerCase();
 
     const filtered = CRATES.crates.filter(function(crate) {
-      if (layerId !== 'all' && crate.layerId !== layerId) return false;
+      if (layerId !== "all" && crate.layerId !== layerId) return false;
       if (!query) return true;
-      const haystack = (crate.name + ' ' + crate.description + ' ' + crate.docHeader + ' ' + (crate.traits||[]).join(' ') + ' ' + (crate.structs||[]).join(' ')).toLowerCase();
+      const haystack = (
+        crate.name + " " +
+        crate.description + " " +
+        crate.docHeader + " " +
+        (crate.traits||[]).map(function(t){return t.name + " " + (t.docs||"");}).join(" ") + " " +
+        (crate.structs||[]).map(function(s){return s.name + " " + (s.docs||"");}).join(" ") + " " +
+        (crate.enums||[]).map(function(e){return e.name + " " + (e.docs||"");}).join(" ") + " " +
+        (crate.functions||[]).map(function(f){return f.name + " " + (f.signature||"");}).join(" ")
+      ).toLowerCase();
       return haystack.includes(query);
     });
 
     if (countDisplay) {
-      countDisplay.textContent = 'Showing ' + filtered.length + ' of 90 crates';
+      countDisplay.textContent = "Showing " + filtered.length + " of " + CRATES.crates.length + " crates";
     }
 
     if (filtered.length === 0) {
@@ -1018,9 +1309,9 @@
     }
 
     grid.innerHTML = filtered.map(function(crate) {
-      const layer = CRATES.layers.find(function(l) { return l.id === crate.layerId; }) || { name: 'Tooling' };
+      const layer = CRATES.layers.find(function(l) { return l.id === crate.layerId; }) || { name: "Tooling" };
       return `
-        <div class="crate-card">
+        <div class="crate-card" onclick="window.openCrateModal('${crate.name}')">
           <div class="crate-card-top">
             <span class="crate-name-link">${crate.name}</span>
             <span class="crate-version-tag">v${crate.version}</span>
@@ -1028,24 +1319,28 @@
 
           <span class="crate-layer-badge">${layer.name}</span>
 
-          <p class="crate-desc">${crate.description}</p>
+          <p class="crate-desc">${escapeHtml(crate.description)}</p>
 
           <div class="crate-symbols-row">
-            ${crate.totalTraits > 0 ? `<span class="symbol-badge">${crate.totalTraits} traits</span>` : ''}
-            ${crate.totalStructs > 0 ? `<span class="symbol-badge">${crate.totalStructs} structs</span>` : ''}
-            ${crate.totalEnums > 0 ? `<span class="symbol-badge">${crate.totalEnums} enums</span>` : ''}
+            ${crate.totalTraits > 0 ? `<span class="symbol-badge">${crate.totalTraits} traits</span>` : ""}
+            ${crate.totalStructs > 0 ? `<span class="symbol-badge">${crate.totalStructs} structs</span>` : ""}
+            ${crate.totalEnums > 0 ? `<span class="symbol-badge">${crate.totalEnums} enums</span>` : ""}
+            ${crate.totalFunctions > 0 ? `<span class="symbol-badge">${crate.totalFunctions} fns</span>` : ""}
           </div>
 
           <div class="crate-card-bottom">
-            <span class="crate-deps-count">📦 ${crate.dependencies.length} deps</span>
-            <button class="copy-crate-btn" onclick="window.copyCrateDep('${crate.name}', '${crate.version}')" title="Copy Cargo.toml snippet">
+            <button class="crate-explore-btn" onclick="event.stopPropagation(); window.openCrateModal('${crate.name}')">
+              Explore APIs & Docs →
+            </button>
+            <button class="copy-crate-btn" onclick="event.stopPropagation(); window.copyCrateDep('${crate.name}', '${crate.version}')" title="Copy Cargo.toml snippet">
               + Cargo.toml
             </button>
           </div>
         </div>
       `;
-    }).join('');
+    }).join("");
   }
+
 
   // =========================================================================
   // VIEW 4: INTERACTIVE PROTOCOL SIMULATOR
@@ -1341,6 +1636,84 @@
       </div>
     `;
     sidebarNav.innerHTML = html;
+  }
+
+  
+  // =========================================================================
+  // VIEW: OFFICIAL WIKI
+  // =========================================================================
+  function renderWikiView(pageId) {
+    setView("wiki");
+    pageId = pageId || "Home";
+
+    let pageTitle = "Aequora Architecture Wiki";
+    let mdContent = "";
+
+    if (pageId.toLowerCase() === "home") {
+      pageTitle = "Aequora Architecture Wiki";
+      mdContent = WIKI.home;
+    } else {
+      const found = WIKI.pages.find(function(p) { return p.id.toLowerCase() === pageId.toLowerCase(); });
+      if (found) {
+        pageTitle = found.title;
+        mdContent = found.content;
+      } else {
+        pageTitle = pageId;
+        mdContent = "# " + pageId + "\n\nPage not found in official wiki.";
+      }
+    }
+
+    // Convert WikiLinks [[Label|Target]] and [[Target]]
+    function parseWikiLinks(text) {
+      if (!text) return "";
+      return text
+        .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, function(match, label, target) {
+          target = target.trim();
+          if (/^\d{2}-/.test(target)) {
+            const m = target.match(/^(\d{2})/);
+            return "[" + label + "](#/arch/part-" + m[1] + ")";
+          }
+          return "[" + label + "](#/wiki/" + target + ")";
+        })
+        .replace(/\[\[([^\]]+)\]\]/g, function(match, target) {
+          target = target.trim();
+          if (/^\d{2}-/.test(target)) {
+            const m = target.match(/^(\d{2})/);
+            return "[" + target + "](#/arch/part-" + m[1] + ")";
+          }
+          return "[" + target + "](#/wiki/" + target + ")";
+        });
+    }
+
+    const parsedMd = parseWikiLinks(mdContent);
+    const parsedSidebar = parseWikiLinks(WIKI.sidebar || "");
+    const parsedFooter = parseWikiLinks(WIKI.footer || "");
+
+    mainContent.innerHTML = `
+      <div class="wiki-container">
+        <div class="wiki-header">
+          <div class="section-pill-tag">Official Documentation</div>
+          <h1 class="wiki-header-title">${escapeHtml(pageTitle)}</h1>
+          <p class="wiki-header-desc">
+            Complete authoritative architecture wiki, formal specifications, and developer governance rules.
+          </p>
+        </div>
+
+        <div class="wiki-layout">
+          <aside class="wiki-sidebar-box" aria-label="Wiki Navigation">
+            <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.75rem;color:var(--text-primary);">📖 Wiki Navigation</div>
+            ${renderMarkdown(parsedSidebar)}
+          </aside>
+
+          <article class="wiki-content-box markdown-body">
+            ${renderMarkdown(parsedMd)}
+            ${parsedFooter ? '<div class="wiki-footer-box">' + renderMarkdown(parsedFooter) + '</div>' : ""}
+          </article>
+        </div>
+      </div>
+    `;
+
+    window.scrollTo(0, 0);
   }
 
   // =========================================================================
