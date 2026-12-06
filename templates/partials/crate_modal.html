@@ -35,6 +35,17 @@
       </div>
       {% endif %}
 
+      {% if !dependents.is_empty() %}
+      <div class="modal-section">
+        <h4>Used By ({{ dependents.len() }})</h4>
+        <div class="dep-chips">
+          {% for dep in dependents %}
+          <button type="button" class="dep-chip" hx-get="/partials/crate/{{ dep }}" hx-target="#modal-root" hx-swap="innerHTML">{{ dep }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
       {% if !krate.traits.is_empty() %}
       <div class="modal-section">
         <h4>Traits ({{ krate.traits.len() }})</h4>

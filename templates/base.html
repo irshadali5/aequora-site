@@ -116,30 +116,25 @@
 
   <!-- Global Search Modal (HTMX-powered) -->
   <div class="modal-backdrop" id="search-modal-backdrop" style="display:none;" onclick="if(event.target===this) closeSearchModal();">
-    <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search Documentation">
+    <form class="search-modal" role="dialog" aria-modal="true" aria-label="Search Documentation"
+          hx-get="/partials/search" hx-trigger="change, input changed delay:150ms from:#search-modal-input" hx-target="#search-results-list" hx-boost="false">
       <div class="search-modal-header">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="search" id="search-modal-input" name="q" placeholder="Search 50 specs, 94 crates, 346 invariants, wiki, guides..."
-               hx-get="/partials/search"
-               hx-trigger="input changed delay:150ms, search"
-               hx-target="#search-results-list"
-               hx-include="#search-filter-input"
-               autocomplete="off">
-        <input type="hidden" id="search-filter-input" name="filter" value="all">
+        <input type="search" id="search-modal-input" name="q" placeholder="Search 50 specs, 94 crates, 346 invariants, wiki, guides..." autocomplete="off">
         <button type="button" class="action-btn" onclick="closeSearchModal()" aria-label="Close Search">✕</button>
       </div>
-      <div class="search-filters-bar" id="search-filters-bar">
-        <button type="button" class="search-filter-chip active" onclick="setSearchFilter(this, 'all')">All</button>
-        <button type="button" class="search-filter-chip" onclick="setSearchFilter(this, 'specs')">Specs</button>
-        <button type="button" class="search-filter-chip" onclick="setSearchFilter(this, 'crates')">Crates</button>
-        <button type="button" class="search-filter-chip" onclick="setSearchFilter(this, 'invariants')">Invariants</button>
-        <button type="button" class="search-filter-chip" onclick="setSearchFilter(this, 'wiki')">Wiki</button>
-        <button type="button" class="search-filter-chip" onclick="setSearchFilter(this, 'guides')">Guides</button>
+      <div class="search-filters-bar">
+        <label class="search-filter-chip"><input type="radio" name="filter" value="all" hidden checked><span>All</span></label>
+        <label class="search-filter-chip"><input type="radio" name="filter" value="specs" hidden><span>Specs</span></label>
+        <label class="search-filter-chip"><input type="radio" name="filter" value="crates" hidden><span>Crates</span></label>
+        <label class="search-filter-chip"><input type="radio" name="filter" value="invariants" hidden><span>Invariants</span></label>
+        <label class="search-filter-chip"><input type="radio" name="filter" value="wiki" hidden><span>Wiki</span></label>
+        <label class="search-filter-chip"><input type="radio" name="filter" value="guides" hidden><span>Guides</span></label>
       </div>
       <div class="search-results-list" id="search-results-list">
         <div class="search-empty-state">Type to search across all 50 architecture specs, 94 crates, 346 invariants, wiki pages, and guides.</div>
       </div>
-    </div>
+    </form>
   </div>
 
   <!-- Dynamic Modal Root for HTMX Crate & Invariant Modals -->
@@ -147,35 +142,24 @@
 
   <script>
     (function() {
-      function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('aequora-theme', theme);
-        var isDark = theme === 'dark';
-        var icon = document.getElementById('theme-icon');
-        var mIcon = document.getElementById('mobile-theme-icon');
-        var mText = document.getElementById('mobile-theme-text');
-        var meta = document.getElementById('meta-theme-color');
-        if (icon) icon.textContent = isDark ? '☀️' : '🌙';
-        if (mIcon) mIcon.textContent = isDark ? '☀️' : '🌙';
-        if (mText) mText.textContent = isDark ? 'Light Mode' : 'Dark Mode';
-        if (meta) meta.setAttribute('content', isDark ? '#060911' : '#f8fafc');
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        localStorage.setItem('aequora-theme', t);
+        var i = document.getElementById('theme-icon');
+        if (i) i.textContent = t === 'dark' ? '☀️' : '🌙';
       }
       applyTheme(localStorage.getItem('aequora-theme') || 'dark');
       window.toggleTheme = function() {
-        var cur = document.documentElement.getAttribute('data-theme') || 'dark';
-        applyTheme(cur === 'dark' ? 'light' : 'dark');
+        applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
       };
       window.toggleMobileDrawer = function(open) {
-        var d = document.getElementById('mobile-drawer');
-        var b = document.getElementById('mobile-drawer-backdrop');
-        if (d) d.classList.toggle('open', open);
-        if (b) b.classList.toggle('open', open);
+        document.getElementById('mobile-drawer')?.classList.toggle('open', open);
+        document.getElementById('mobile-drawer-backdrop')?.classList.toggle('open', open);
       };
       window.openSearchModal = function() {
-        var b = document.getElementById('search-modal-backdrop');
-        var inp = document.getElementById('search-modal-input');
+        var b = document.getElementById('search-modal-backdrop'), i = document.getElementById('search-modal-input');
         if (b) b.style.display = 'flex';
-        if (inp) { inp.focus(); inp.select(); }
+        if (i) { i.focus(); i.select(); }
       };
       window.closeSearchModal = function() {
         var b = document.getElementById('search-modal-backdrop');
@@ -185,23 +169,9 @@
         var r = document.getElementById('modal-root');
         if (r) r.innerHTML = '';
       };
-      window.setSearchFilter = function(btn, val) {
-        document.querySelectorAll('.search-filter-chip').forEach(function(c) { c.classList.remove('active'); });
-        btn.classList.add('active');
-        var f = document.getElementById('search-filter-input');
-        if (f) f.value = val;
-        var inp = document.getElementById('search-modal-input');
-        if (inp && window.htmx) htmx.trigger(inp, 'search');
-      };
       document.addEventListener('keydown', function(e) {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          openSearchModal();
-        } else if (e.key === 'Escape') {
-          closeSearchModal();
-          closeDetailModal();
-          toggleMobileDrawer(false);
-        }
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearchModal(); }
+        else if (e.key === 'Escape') { closeSearchModal(); closeDetailModal(); toggleMobileDrawer(false); }
       });
       window.addEventListener('scroll', function() {
         var bar = document.getElementById('reading-progress-bar');

@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use once_cell::sync::Lazy;
 
 use crate::models::{CratesData, Guide, Invariant, SpecsData, WikiData};
@@ -10,6 +12,17 @@ pub struct SiteData {
     pub guides: Vec<Guide>,
     pub total_crate_apis: usize,
     pub invariant_categories: Vec<String>,
+    pub crate_dependents: HashMap<String, Vec<String>>,
+}
+
+impl SiteData {
+    /// Returns workspace crates that directly depend on `name`.
+    pub fn crate_dependents(&self, name: &str) -> &[String] {
+        self.crate_dependents
+            .get(name)
+            .map(Vec::as_slice)
+            .unwrap_or(&[])
+    }
 }
 
 pub static DATA: Lazy<SiteData> = Lazy::new(|| {
@@ -34,6 +47,19 @@ pub static DATA: Lazy<SiteData> = Lazy::new(|| {
         }
     }
 
+    let mut crate_dependents: HashMap<String, Vec<String>> = HashMap::new();
+    for krate in &crates.crates {
+        for dep in &krate.dependencies {
+            crate_dependents
+                .entry(dep.clone())
+                .or_default()
+                .push(krate.name.clone());
+        }
+    }
+    for list in crate_dependents.values_mut() {
+        list.sort();
+    }
+
     SiteData {
         specs,
         crates,
@@ -42,5 +68,6 @@ pub static DATA: Lazy<SiteData> = Lazy::new(|| {
         guides,
         total_crate_apis,
         invariant_categories,
+        crate_dependents,
     }
 });

@@ -3,9 +3,9 @@ use axum::{
     extract::{Path, Query},
     http::StatusCode,
     response::{Html, IntoResponse, Response},
-    Form,
+    Form, Json,
 };
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 use crate::{
     data::DATA,
@@ -198,11 +198,16 @@ pub async fn crates_partial(Query(params): Query<CratesQuery>) -> impl IntoRespo
 #[template(path = "partials/crate_modal.html")]
 pub struct CrateModalPartial<'a> {
     pub krate: &'a CrateInfo,
+    pub dependents: &'a [String],
 }
 
 pub async fn crate_modal(Path(name): Path<String>) -> impl IntoResponse {
     match DATA.crates.crates.iter().find(|c| c.name == name) {
-        Some(krate) => HtmlTemplate(CrateModalPartial { krate }).into_response(),
+        Some(krate) => HtmlTemplate(CrateModalPartial {
+            krate,
+            dependents: DATA.crate_dependents(&krate.name),
+        })
+        .into_response(),
         None => (StatusCode::NOT_FOUND, "Crate not found").into_response(),
     }
 }
@@ -544,4 +549,59 @@ pub async fn search_partial(Query(params): Query<SearchQuery>) -> impl IntoRespo
     }
 
     HtmlTemplate(SearchResultsPartial { query, results })
+}
+
+
+#[derive(Serialize)]
+pub struct ApiStats {
+    pub specs: usize,
+    pub tiers: usize,
+    pub crates: usize,
+    pub layers: usize,
+    pub invariants: usize,
+    pub guides: usize,
+    pub wiki_pages: usize,
+    pub total_apis: usize,
+}
+
+#[derive(Serialize)]
+pub struct ApiCrateDetail<'a> {
+    #[serde(flatten)]
+    pub krate: &'a CrateInfo,
+    pub dependents: &'a [String],
+}
+
+pub async fn api_stats() -> Json<ApiStats> {
+    Json(ApiStats {
+        specs: DATA.specs.docs.len(),
+        tiers: DATA.specs.tiers.len(),
+        crates: DATA.crates.crates.len(),
+        layers: DATA.crates.layers.len(),
+        invariants: DATA.invariants.len(),
+        guides: DATA.guides.len(),
+        wiki_pages: DATA.wiki.pages.len(),
+        total_apis: DATA.total_crate_apis,
+    })
+}
+
+pub async fn api_crate_detail(Path(name): Path<String>) -> Response {
+    match DATA.crates.crates.iter().find(|c| c.name == name) {
+        Some(krate) => Json(ApiCrateDetail {
+            krate,
+            dependents: DATA.crate_dependents(&krate.name),
+        })
+        .into_response(),
+        None => (StatusCode::NOT_FOUND, "Crate not found").into_response(),
+    }
+}
+
+pub async fn api_invariant_detail(Path(code): Path<String>) -> Response {
+    match DATA
+        .invariants
+        .iter()
+        .find(|i| i.code.eq_ignore_ascii_case(&code))
+    {
+        Some(inv) => Json(inv).into_response(),
+        None => (StatusCode::NOT_FOUND, "Invariant not found").into_response(),
+    }
 }

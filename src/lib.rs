@@ -27,6 +27,9 @@ pub fn build_router() -> Router {
         .route("/simulator", get(routes::simulator_index))
         .route("/simulator/action", post(routes::simulator_action))
         .route("/partials/search", get(routes::search_partial))
+        .route("/api/stats", get(routes::api_stats))
+        .route("/api/crates/{name}", get(routes::api_crate_detail))
+        .route("/api/invariants/{code}", get(routes::api_invariant_detail))
         .route("/health", get(|| async { "ok" }))
 }
 
@@ -84,12 +87,27 @@ mod tests {
             "/partials/invariants?q=Idempotent",
             "/partials/invariant/AEQ-INV-001",
             "/partials/search?q=Merkle",
+            "/api/stats",
+            "/api/crates/aequora",
+            "/api/invariants/AEQ-INV-001",
             "/health",
         ] {
             let req = Request::builder().uri(path).body(Body::empty()).unwrap();
             let resp = app.call(req).await.unwrap();
             assert_eq!(resp.status(), StatusCode::OK, "failed on {path}");
         }
+
+        for missing in ["/api/crates/nonexistent-crate", "/api/invariants/AEQ-INV-999999"] {
+            let req = Request::builder().uri(missing).body(Body::empty()).unwrap();
+            let resp = app.call(req).await.unwrap();
+            assert_eq!(resp.status(), StatusCode::NOT_FOUND, "expected 404 on {missing}");
+        }
+    }
+
+    #[test]
+    fn reverse_dependencies_index_is_populated() {
+        assert!(!data::DATA.crate_dependents.is_empty());
+        assert!(data::DATA.crate_dependents("nonexistent-crate").is_empty());
     }
 
     #[test]
