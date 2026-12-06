@@ -1,6 +1,11 @@
 name = "aequora-site"
 main = "build/worker/shim.mjs"
 compatibility_date = "2025-04-01"
+workers_dev = true
+
+[[routes]]
+pattern = "aequora.irshadlab.org"
+custom_domain = true
 
 [build]
 command = "worker-build --release"
