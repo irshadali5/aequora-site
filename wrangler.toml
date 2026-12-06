@@ -1,7 +1,7 @@
 name = "aequora-site"
 main = "build/worker/shim.mjs"
 compatibility_date = "2025-04-01"
-workers_dev = true
+workers_dev = false
 
 [[routes]]
 pattern = "aequora.irshadlab.org"
