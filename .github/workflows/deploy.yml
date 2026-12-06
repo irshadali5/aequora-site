@@ -22,7 +22,7 @@ jobs:
         run: cargo test
 
       - name: Install worker-build
-        run: cargo install worker-build --version "^0.1"
+        run: cargo install worker-build
 
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
