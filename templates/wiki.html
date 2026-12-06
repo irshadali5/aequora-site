@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} — Aequora Sync Wiki{% endblock %}
+
+{% block content %}
+<aside class="sidebar-left" id="sidebar-left">
+  <div class="sidebar-header">
+    <span>Official Wiki</span>
+  </div>
+  <nav class="sidebar-nav" aria-label="Wiki Pages">
+    <a href="/wiki" class="sidebar-link {% if active_id == "home" %}active{% endif %}">
+      <span class="sidebar-num">🏠</span>
+      <span class="sidebar-text">Wiki Home</span>
+    </a>
+    {% for page in pages %}
+    <a href="/wiki/{{ page.id }}" class="sidebar-link {% if page.id == active_id %}active{% endif %}">
+      <span class="sidebar-text">{{ page.title }}</span>
+    </a>
+    {% endfor %}
+  </nav>
+</aside>
+
+<main class="main-content" id="main-content">
+  <article class="doc-article">
+    <div class="doc-meta-header">
+      <div class="doc-breadcrumbs">
+        <a href="/">Home</a> / <a href="/wiki">Wiki</a> / <span>{{ page_title }}</span>
+      </div>
+    </div>
+    <div class="markdown-body">
+      {{ rendered_html|safe }}
+    </div>
+  </article>
+</main>
+
+<aside class="sidebar-right-toc" id="sidebar-right-toc">
+  <div class="toc-title">On This Page</div>
+  <nav class="toc-list">
+    {% for item in toc %}
+    <a href="#{{ item.id }}" class="toc-link toc-lvl-{{ item.level }}" hx-boost="false">{{ item.text }}</a>
+    {% endfor %}
+  </nav>
+</aside>
+{% endblock %}

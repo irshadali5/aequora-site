@@ -1,0 +1,10 @@
+name = "aequora-site"
+main = "build/worker/shim.mjs"
+compatibility_date = "2025-04-01"
+
+[build]
+command = "worker-build --release"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"

@@ -1,0 +1,25 @@
+{% if results.is_empty() %}
+<div class="search-empty-state">No results found for "{{ query }}".</div>
+{% else %}
+{% for r in results %}
+  {% if r.is_modal %}
+  <button type="button" class="search-result-item"
+          hx-get="{{ r.url }}" hx-target="#modal-root" hx-swap="innerHTML"
+          onclick="closeSearchModal()">
+    <span class="search-kind-badge">{{ r.kind }}</span>
+    <div class="search-result-text">
+      <div class="search-result-title">{{ r.title }}</div>
+      <div class="search-result-sub">{{ r.subtitle }}</div>
+    </div>
+  </button>
+  {% else %}
+  <a href="{{ r.url }}" class="search-result-item" onclick="closeSearchModal()">
+    <span class="search-kind-badge">{{ r.kind }}</span>
+    <div class="search-result-text">
+      <div class="search-result-title">{{ r.title }}</div>
+      <div class="search-result-sub">{{ r.subtitle }}</div>
+    </div>
+  </a>
+  {% endif %}
+{% endfor %}
+{% endif %}

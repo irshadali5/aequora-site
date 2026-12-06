@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#060911" id="meta-theme-color">
+  <title>{% block title %}Aequora Sync — Official System Architecture & API Platform{% endblock %}</title>
+  <meta name="description" content="Official technical platform: 50 system architecture specifications, 94 workspace crates public API reference, official wiki, 346 normative invariants, and interactive protocol simulator for Aequora Sync in Rust.">
+  <meta name="keywords" content="Aequora, Rust, Offline-First, Distributed Systems, Merkle Anti-Entropy, CRDT, ACID, Stoolap, PostgreSQL, Sync Protocol">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aequora Sync — System Architecture & Developer Platform">
+  <meta property="og:description" content="50 specifications, 94 workspace crates, official wiki, 346 formal invariants, and interactive offline sync simulator.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+</head>
+<body hx-boost="true">
+
+  <header class="top-header">
+    <div class="reading-progress-track" aria-hidden="true">
+      <div class="reading-progress-fill" id="reading-progress-bar"></div>
+    </div>
+
+    <div class="header-left">
+      <button class="mobile-menu-toggle action-btn" id="mobile-menu-toggle" type="button" aria-label="Open Navigation Menu" title="Menu" onclick="toggleMobileDrawer(true)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+
+      <a href="/" class="brand" aria-label="Aequora Sync Home">
+        <div class="brand-icon-logo">A</div>
+        <div class="brand-title-wrap">
+          <span class="brand-name">Aequora</span>
+          <span class="brand-badge">Sync</span>
+        </div>
+        <span class="brand-version-pill">v0.1.0</span>
+      </a>
+    </div>
+
+    <nav class="header-nav" aria-label="Main Navigation">
+      <a href="/" class="nav-item {% if active_tab == "overview" %}active{% endif %}">Overview</a>
+      <a href="/arch" class="nav-item {% if active_tab == "arch" %}active{% endif %}">Architecture <span class="nav-count-badge">50</span></a>
+      <a href="/crates" class="nav-item {% if active_tab == "crates" %}active{% endif %}">Crates &amp; APIs <span class="nav-count-badge">94</span></a>
+      <a href="/wiki" class="nav-item {% if active_tab == "wiki" %}active{% endif %}">Wiki</a>
+      <a href="/simulator" class="nav-item {% if active_tab == "simulator" %}active{% endif %}">Simulator</a>
+      <a href="/guides" class="nav-item {% if active_tab == "guides" %}active{% endif %}">Guides <span class="nav-count-badge">8</span></a>
+      <a href="/invariants" class="nav-item {% if active_tab == "invariants" %}active{% endif %}">Invariants <span class="nav-count-badge">346</span></a>
+    </nav>
+
+    <div class="header-right">
+      <button class="search-trigger-btn" id="search-trigger-btn" type="button" aria-label="Open Search" onclick="openSearchModal()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <span class="search-btn-text">Search specs, crates, invariants...</span>
+        <span class="search-kbd">⌘K</span>
+      </button>
+
+      <button class="action-btn" id="theme-toggle-btn" type="button" title="Toggle Dark / Light Theme" aria-label="Toggle Theme" onclick="toggleTheme()">
+        <span id="theme-icon">☀️</span>
+      </button>
+
+      <a href="https://github.com/irshadali5/aequora" target="_blank" rel="noopener noreferrer" class="action-btn github-btn" title="GitHub Repository" aria-label="GitHub Repository">
+        <svg height="18" width="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" aria-hidden="true" onclick="toggleMobileDrawer(false)"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation Drawer">
+    <div class="mobile-drawer-header">
+      <a href="/" class="brand">
+        <div class="brand-icon-logo">A</div>
+        <div class="brand-title-wrap">
+          <span class="brand-name">Aequora</span>
+          <span class="brand-badge">Sync</span>
+        </div>
+      </a>
+      <button class="action-btn mobile-drawer-close" type="button" aria-label="Close Navigation Menu" onclick="toggleMobileDrawer(false)">✕</button>
+    </div>
+
+    <div class="mobile-drawer-search">
+      <button class="mobile-search-trigger" type="button" onclick="toggleMobileDrawer(false); openSearchModal();">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <span>Search documentation...</span>
+      </button>
+    </div>
+
+    <div class="mobile-drawer-body">
+      <div class="mobile-nav-group-title">Platform Sections</div>
+      <nav class="mobile-main-nav">
+        <a href="/" class="mobile-nav-item {% if active_tab == "overview" %}active{% endif %}"><span class="mobile-nav-icon">🏠</span><span class="mobile-nav-label">Overview</span></a>
+        <a href="/arch" class="mobile-nav-item {% if active_tab == "arch" %}active{% endif %}"><span class="mobile-nav-icon">🏛️</span><span class="mobile-nav-label">Architecture Specs</span><span class="nav-count-badge">50</span></a>
+        <a href="/crates" class="mobile-nav-item {% if active_tab == "crates" %}active{% endif %}"><span class="mobile-nav-icon">📦</span><span class="mobile-nav-label">Crates &amp; APIs</span><span class="nav-count-badge">94</span></a>
+        <a href="/wiki" class="mobile-nav-item {% if active_tab == "wiki" %}active{% endif %}"><span class="mobile-nav-icon">📖</span><span class="mobile-nav-label">Official Wiki</span></a>
+        <a href="/simulator" class="mobile-nav-item {% if active_tab == "simulator" %}active{% endif %}"><span class="mobile-nav-icon">⚡</span><span class="mobile-nav-label">Protocol Simulator</span><span class="sim-live-pulse"></span></a>
+        <a href="/guides" class="mobile-nav-item {% if active_tab == "guides" %}active{% endif %}"><span class="mobile-nav-icon">📚</span><span class="mobile-nav-label">Guides &amp; Tutorials</span><span class="nav-count-badge">8</span></a>
+        <a href="/invariants" class="mobile-nav-item {% if active_tab == "invariants" %}active{% endif %}"><span class="mobile-nav-icon">🛡️</span><span class="mobile-nav-label">Invariant Registry</span><span class="nav-count-badge">346</span></a>
+      </nav>
+    </div>
+
+    <div class="mobile-drawer-footer">
+      <button class="mobile-theme-btn" type="button" onclick="toggleTheme()">
+        <span id="mobile-theme-icon">☀️</span>
+        <span id="mobile-theme-text">Light Mode</span>
+      </button>
+      <a href="https://github.com/irshadali5/aequora" target="_blank" rel="noopener noreferrer" class="mobile-github-btn">GitHub</a>
+    </div>
+  </aside>
+
+  <div class="app-container {% block container_class %}{% endblock %}" id="app-container">
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- Global Search Modal (HTMX-powered) -->
+  <div class="modal-backdrop" id="search-modal-backdrop" style="display:none;" onclick="if(event.target===this) closeSearchModal();">
+    <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search Documentation">
+      <div class="search-modal-header">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="search" id="search-modal-input" name="q" placeholder="Search 50 specs, 94 crates, 346 invariants, wiki, guides..."
+               hx-get="/partials/search"
+               hx-trigger="input changed delay:150ms, search"
+               hx-target="#search-results-list"
+               hx-include="#search-filter-input"
+               autocomplete="off">
+        <input type="hidden" id="search-filter-input" name="filter" value="all">
+        <button type="button" class="action-btn" onclick="closeSearchModal()" aria-label="Close Search">✕</button>
+      </div>
+      <div class="search-filters-bar" id="search-filters-bar">
+        <button type="button" class="search-filter-chip active" onclick="setSearchFilter(this, 'all')">All</button>
+        <button type="button" class="search-filter-chip" onclick="setSearchFilter(this, 'specs')">Specs</button>
+        <button type="button" class="search-filter-chip" onclick="setSearchFilter(this, 'crates')">Crates</button>
+        <button type="button" class="search-filter-chip" onclick="setSearchFilter(this, 'invariants')">Invariants</button>
+        <button type="button" class="search-filter-chip" onclick="setSearchFilter(this, 'wiki')">Wiki</button>
+        <button type="button" class="search-filter-chip" onclick="setSearchFilter(this, 'guides')">Guides</button>
+      </div>
+      <div class="search-results-list" id="search-results-list">
+        <div class="search-empty-state">Type to search across all 50 architecture specs, 94 crates, 346 invariants, wiki pages, and guides.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Modal Root for HTMX Crate & Invariant Modals -->
+  <div id="modal-root" hx-boost="false"></div>
+
+  <script>
+    (function() {
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('aequora-theme', theme);
+        var isDark = theme === 'dark';
+        var icon = document.getElementById('theme-icon');
+        var mIcon = document.getElementById('mobile-theme-icon');
+        var mText = document.getElementById('mobile-theme-text');
+        var meta = document.getElementById('meta-theme-color');
+        if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+        if (mIcon) mIcon.textContent = isDark ? '☀️' : '🌙';
+        if (mText) mText.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+        if (meta) meta.setAttribute('content', isDark ? '#060911' : '#f8fafc');
+      }
+      applyTheme(localStorage.getItem('aequora-theme') || 'dark');
+      window.toggleTheme = function() {
+        var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      };
+      window.toggleMobileDrawer = function(open) {
+        var d = document.getElementById('mobile-drawer');
+        var b = document.getElementById('mobile-drawer-backdrop');
+        if (d) d.classList.toggle('open', open);
+        if (b) b.classList.toggle('open', open);
+      };
+      window.openSearchModal = function() {
+        var b = document.getElementById('search-modal-backdrop');
+        var inp = document.getElementById('search-modal-input');
+        if (b) b.style.display = 'flex';
+        if (inp) { inp.focus(); inp.select(); }
+      };
+      window.closeSearchModal = function() {
+        var b = document.getElementById('search-modal-backdrop');
+        if (b) b.style.display = 'none';
+      };
+      window.closeDetailModal = function() {
+        var r = document.getElementById('modal-root');
+        if (r) r.innerHTML = '';
+      };
+      window.setSearchFilter = function(btn, val) {
+        document.querySelectorAll('.search-filter-chip').forEach(function(c) { c.classList.remove('active'); });
+        btn.classList.add('active');
+        var f = document.getElementById('search-filter-input');
+        if (f) f.value = val;
+        var inp = document.getElementById('search-modal-input');
+        if (inp && window.htmx) htmx.trigger(inp, 'search');
+      };
+      document.addEventListener('keydown', function(e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openSearchModal();
+        } else if (e.key === 'Escape') {
+          closeSearchModal();
+          closeDetailModal();
+          toggleMobileDrawer(false);
+        }
+      });
+      window.addEventListener('scroll', function() {
+        var bar = document.getElementById('reading-progress-bar');
+        if (!bar) return;
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

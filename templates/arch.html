@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.title }} — Aequora Sync Architecture{% endblock %}
+
+{% block content %}
+<aside class="sidebar-left" id="sidebar-left">
+  <div class="sidebar-header">
+    <span>Architecture Specs (50)</span>
+  </div>
+  <nav class="sidebar-nav" aria-label="Architecture Specifications">
+    {% for tier in tiers %}
+    <div class="sidebar-group">
+      <div class="sidebar-group-title">{{ tier.title }}</div>
+      {% for item in tier.docs %}
+      <a href="/arch/{{ item.id }}" class="sidebar-link {% if item.id == doc.id %}active{% endif %}">
+        <span class="sidebar-num">{{ item.part_num_str }}</span>
+        <span class="sidebar-text">{{ item.slug }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </nav>
+</aside>
+
+<main class="main-content" id="main-content">
+  <article class="doc-article">
+    <div class="doc-meta-header">
+      <div class="doc-breadcrumbs">
+        <a href="/">Home</a> / <a href="/arch">Architecture</a> / <span>Part {{ doc.part_num_str }}</span>
+      </div>
+      <div class="doc-meta-pills">
+        <span class="meta-pill">{{ doc.read_time }}</span>
+        <span class="meta-pill">{{ doc.word_count }} words</span>
+        {% for tag in doc.tags %}
+        <span class="meta-pill tag">{{ tag }}</span>
+        {% endfor %}
+      </div>
+      {% if !doc.invariants.is_empty() %}
+      <div class="doc-invariants-strip">
+        <span class="strip-label">Normative Invariants:</span>
+        {% for code in doc.invariants %}
+        <button type="button" class="inv-inline-badge" hx-get="/partials/invariant/{{ code }}" hx-target="#modal-root" hx-swap="innerHTML" hx-boost="false">{{ code }}</button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="markdown-body">
+      {{ rendered_html|safe }}
+    </div>
+
+    <nav class="doc-prev-next">
+      {% match prev_doc %}
+        {% when Some with (p) %}
+        <a href="/arch/{{ p.id }}" class="prev-next-card prev">
+          <span class="pn-label">← Previous</span>
+          <span class="pn-title">{{ p.title }}</span>
+        </a>
+        {% when None %}
+        <div></div>
+      {% endmatch %}
+      {% match next_doc %}
+        {% when Some with (n) %}
+        <a href="/arch/{{ n.id }}" class="prev-next-card next">
+          <span class="pn-label">Next →</span>
+          <span class="pn-title">{{ n.title }}</span>
+        </a>
+        {% when None %}
+        <div></div>
+      {% endmatch %}
+    </nav>
+  </article>
+</main>
+
+<aside class="sidebar-right-toc" id="sidebar-right-toc">
+  <div class="toc-title">On This Page</div>
+  <nav class="toc-list">
+    {% for item in toc %}
+    <a href="#{{ item.id }}" class="toc-link toc-lvl-{{ item.level }}" hx-boost="false">{{ item.text }}</a>
+    {% endfor %}
+  </nav>
+</aside>
+{% endblock %}

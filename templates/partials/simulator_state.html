@@ -1,0 +1,86 @@
+<input type="hidden" id="sim-state-input" name="state" value="{{ state_json }}">
+
+<div class="sim-toolbar">
+  <button type="button" class="btn-primary"
+          hx-post="/simulator/action" hx-vals='{"action":"mutate"}'
+          hx-include="#sim-state-input" hx-target="#simulator-root" hx-swap="innerHTML">
+    + Mutate Local Entity
+  </button>
+
+  <button type="button" class="btn-secondary"
+          hx-post="/simulator/action" hx-vals='{"action":"toggle_offline"}'
+          hx-include="#sim-state-input" hx-target="#simulator-root" hx-swap="innerHTML">
+    {% if sim.is_offline %}Go Online &amp; Sync{% else %}Go Offline (Disconnect){% endif %}
+  </button>
+
+  <button type="button" class="btn-secondary"
+          hx-post="/simulator/action" hx-vals='{"action":"toggle_drop"}'
+          hx-include="#sim-state-input" hx-target="#simulator-root" hx-swap="innerHTML">
+    {% if sim.network_drop %}Restore Wire Transport{% else %}Simulate Packet Drop{% endif %}
+  </button>
+
+  <button type="button" class="btn-secondary"
+          hx-post="/simulator/action" hx-vals='{"action":"flush"}'
+          hx-include="#sim-state-input" hx-target="#simulator-root" hx-swap="innerHTML">
+    Flush Outbox &amp; Reconcile
+  </button>
+
+  <button type="button" class="btn-secondary"
+          hx-post="/simulator/action" hx-vals='{"action":"merkle_repair"}'
+          hx-include="#sim-state-input" hx-target="#simulator-root" hx-swap="innerHTML">
+    Merkle Anti-Entropy Repair
+  </button>
+
+  <select class="sim-select" name="mode"
+          hx-post="/simulator/action" hx-vals='{"action":"set_mode"}'
+          hx-include="#sim-state-input" hx-target="#simulator-root" hx-swap="innerHTML" aria-label="Conflict Mode">
+    <option value="reject" {% if sim.conflict_mode == "reject" %}selected{% endif %}>Conflict: Reject Stale</option>
+    <option value="lww" {% if sim.conflict_mode == "lww" %}selected{% endif %}>Conflict: Last-Write-Wins</option>
+    <option value="crdt" {% if sim.conflict_mode == "crdt" %}selected{% endif %}>Conflict: CRDT Merge</option>
+  </select>
+
+  <button type="button" class="btn-secondary"
+          hx-post="/simulator/action" hx-vals='{"action":"reset"}'
+          hx-include="#sim-state-input" hx-target="#simulator-root" hx-swap="innerHTML">
+    Reset
+  </button>
+</div>
+
+<div class="sim-stages-grid">
+  <div class="sim-stage-card {% if sim.active_stage == 1 %}active{% endif %}">
+    <div class="sim-stage-header">
+      <span class="sim-stage-title">1. Client Store (Stoolap ACID)</span>
+      <span class="sim-node-status {% if sim.is_offline %}offline{% endif %}">{% if sim.is_offline %}OFFLINE{% else %}ONLINE{% endif %}</span>
+    </div>
+    <pre class="sim-json-box"><code>{{ client_pretty }}</code></pre>
+  </div>
+
+  <div class="sim-stage-card {% if sim.active_stage == 2 %}active{% endif %}">
+    <div class="sim-stage-header">
+      <span class="sim-stage-title">2. Wire Transport (Postcard/QUIC)</span>
+      <span class="sim-node-status {% if sim.is_offline || sim.network_drop %}offline{% endif %}">
+        {% if sim.network_drop %}DROPPING{% else if sim.is_offline %}DISCONNECTED{% else %}HEALTHY{% endif %}
+      </span>
+    </div>
+    <pre class="sim-json-box"><code>{{ transport_pretty }}</code></pre>
+  </div>
+
+  <div class="sim-stage-card {% if sim.active_stage == 3 %}active{% endif %}">
+    <div class="sim-stage-header">
+      <span class="sim-stage-title">3. Authority (Postgres/Neon)</span>
+      <span class="sim-node-status">SEQ #{{ sim.server_seq }}</span>
+    </div>
+    <pre class="sim-json-box"><code>{{ server_pretty }}</code></pre>
+  </div>
+</div>
+
+<div class="sim-logs-panel">
+  <div class="sim-logs-header">Protocol Event Log</div>
+  <div class="sim-logs-body">
+    {% for log in sim.logs %}
+    <div class="sim-log-entry {{ log.level }}">
+      <span class="sim-log-time">[{{ log.seq }}]</span> {{ log.message }}
+    </div>
+    {% endfor %}
+  </div>
+</div>

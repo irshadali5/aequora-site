@@ -1,0 +1,45 @@
+<div class="modal-backdrop" style="display:flex;" onclick="if(event.target===this) closeDetailModal();">
+  <div class="detail-modal" role="dialog" aria-modal="true" aria-label="{{ inv.code }}">
+    <div class="detail-modal-header">
+      <div>
+        <div class="modal-badges">
+          <span class="tier-badge">{{ inv.code }}</span>
+          <span class="part-count">{{ inv.category }}</span>
+        </div>
+        <h2>{{ inv.name }}</h2>
+      </div>
+      <button type="button" class="action-btn" onclick="closeDetailModal()" aria-label="Close">✕</button>
+    </div>
+
+    <div class="detail-modal-body">
+      <p class="modal-desc">{{ inv.description }}</p>
+
+      <div class="inv-verification-grid">
+        {% if !inv.model_assertion.is_empty() %}
+        <div class="api-item-box">
+          <div class="api-item-title">Model Assertion</div>
+          <code>{{ inv.model_assertion }}</code>
+        </div>
+        {% endif %}
+        {% if !inv.property_test.is_empty() %}
+        <div class="api-item-box">
+          <div class="api-item-title">Property Test</div>
+          <code>{{ inv.property_test }}</code>
+        </div>
+        {% endif %}
+        {% if !inv.adapter_test.is_empty() %}
+        <div class="api-item-box">
+          <div class="api-item-title">Adapter Compliance Test</div>
+          <code>{{ inv.adapter_test }}</code>
+        </div>
+        {% endif %}
+        {% if !inv.diagnostic.is_empty() %}
+        <div class="api-item-box">
+          <div class="api-item-title">Diagnostic Counter</div>
+          <code>{{ inv.diagnostic }}</code>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>

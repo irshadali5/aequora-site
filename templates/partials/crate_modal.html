@@ -1,0 +1,117 @@
+<div class="modal-backdrop" style="display:flex;" onclick="if(event.target===this) closeDetailModal();">
+  <div class="detail-modal" role="dialog" aria-modal="true" aria-label="{{ krate.name }}">
+    <div class="detail-modal-header">
+      <div>
+        <div class="modal-badges">
+          <span class="tier-badge">{{ krate.layer_name }}</span>
+          <span class="part-count">v{{ krate.version }}</span>
+        </div>
+        <h2>{{ krate.name }}</h2>
+        <p class="modal-desc">{{ krate.description }}</p>
+      </div>
+      <button type="button" class="action-btn" onclick="closeDetailModal()" aria-label="Close">✕</button>
+    </div>
+
+    <div class="detail-modal-body">
+      {% if !krate.doc_header.is_empty() %}
+      <p class="crate-doc-header">{{ krate.doc_header }}</p>
+      {% endif %}
+
+      {% if !krate.cargo_toml.is_empty() %}
+      <div class="modal-section">
+        <h4>Cargo.toml</h4>
+        <pre><code>{{ krate.cargo_toml }}</code></pre>
+      </div>
+      {% endif %}
+
+      {% if !krate.dependencies.is_empty() %}
+      <div class="modal-section">
+        <h4>Workspace Dependencies ({{ krate.dependencies.len() }})</h4>
+        <div class="dep-chips">
+          {% for dep in krate.dependencies %}
+          <button type="button" class="dep-chip" hx-get="/partials/crate/{{ dep }}" hx-target="#modal-root" hx-swap="innerHTML">{{ dep }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if !krate.traits.is_empty() %}
+      <div class="modal-section">
+        <h4>Traits ({{ krate.traits.len() }})</h4>
+        {% for t in krate.traits %}
+        <div class="api-item-box">
+          <div class="api-item-title">trait <code>{{ t.name }}</code></div>
+          {% if !t.docs.is_empty() %}<p class="api-item-docs">{{ t.docs }}</p>{% endif %}
+          {% if !t.methods.is_empty() %}
+          <pre><code>{% for m in t.methods %}{{ m }}
+{% endfor %}</code></pre>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if !krate.structs.is_empty() %}
+      <div class="modal-section">
+        <h4>Structs ({{ krate.structs.len() }})</h4>
+        {% for s in krate.structs %}
+        <div class="api-item-box">
+          <div class="api-item-title">struct <code>{{ s.name }}</code></div>
+          {% if !s.docs.is_empty() %}<p class="api-item-docs">{{ s.docs }}</p>{% endif %}
+          {% if !s.methods.is_empty() %}
+          <pre><code>{% for m in s.methods %}{{ m }}
+{% endfor %}</code></pre>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if !krate.enums.is_empty() %}
+      <div class="modal-section">
+        <h4>Enums ({{ krate.enums.len() }})</h4>
+        {% for e in krate.enums %}
+        <div class="api-item-box">
+          <div class="api-item-title">enum <code>{{ e.name }}</code></div>
+          {% if !e.docs.is_empty() %}<p class="api-item-docs">{{ e.docs }}</p>{% endif %}
+          {% if !e.variants.is_empty() %}
+          <div class="variant-chips">{% for v in e.variants %}<code>{{ v }}</code> {% endfor %}</div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if !krate.functions.is_empty() %}
+      <div class="modal-section">
+        <h4>Functions ({{ krate.functions.len() }})</h4>
+        {% for f in krate.functions %}
+        <div class="api-item-box">
+          <div class="api-item-title">fn <code>{{ f.name }}</code></div>
+          {% if !f.docs.is_empty() %}<p class="api-item-docs">{{ f.docs }}</p>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if !krate.types.is_empty() %}
+      <div class="modal-section">
+        <h4>Type Aliases ({{ krate.types.len() }})</h4>
+        {% for ty in krate.types %}
+        <div class="api-item-box">
+          <div class="api-item-title">type <code>{{ ty.name }}</code></div>
+          {% if !ty.docs.is_empty() %}<p class="api-item-docs">{{ ty.docs }}</p>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if !krate.example_code.is_empty() %}
+      <div class="modal-section">
+        <h4>Usage Example</h4>
+        <pre><code>{{ krate.example_code }}</code></pre>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+{% if crates.is_empty() %}
+<div class="empty-state">No crates matched your filter.</div>
+{% else %}
+{% for c in crates %}
+<button type="button" class="feature-card crate-card"
+        hx-get="/partials/crate/{{ c.name }}"
+        hx-target="#modal-root"
+        hx-swap="innerHTML">
+  <div class="feature-card-top">
+    <span class="tier-badge">{{ c.layer_name }}</span>
+    <span class="part-count">v{{ c.version }}</span>
+  </div>
+  <h3>{{ c.name }}</h3>
+  <p>{{ c.description }}</p>
+  <div class="crate-stats-row">
+    <span>{{ c.total_traits }} traits</span>
+    <span>{{ c.total_structs }} structs</span>
+    <span>{{ c.total_enums }} enums</span>
+    <span>{{ c.total_functions }} fns</span>
+  </div>
+</button>
+{% endfor %}
+{% endif %}

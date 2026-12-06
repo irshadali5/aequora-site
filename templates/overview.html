@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Aequora Sync — Official System Architecture &amp; API Platform{% endblock %}
+{% block container_class %}full-width{% endblock %}
+
+{% block content %}
+<main class="main-content full-width" id="main-content">
+  <section class="hero-section">
+    <div class="hero-badge-row">
+      <span class="hero-pill">Rust 2021 · Axum + Askama + HTMX</span>
+      <span class="hero-pill secondary">Cloudflare Workers Edge</span>
+    </div>
+    <h1 class="hero-title">Aequora Sync <span class="gradient-text">Architecture &amp; API Platform</span></h1>
+    <p class="hero-subtitle">
+      Local-first, ACID-backed distributed synchronization engine with deterministic replay,
+      framed Postcard wire transport, authoritative PostgreSQL/Neon commits, and Merkle anti-entropy self-repair.
+    </p>
+    <div class="hero-actions">
+      <a href="/arch" class="btn-primary">Explore 50 Architecture Specs</a>
+      <a href="/crates" class="btn-secondary">Browse 94 Workspace Crates</a>
+      <a href="/simulator" class="btn-secondary">Launch Protocol Simulator</a>
+    </div>
+
+    <div class="hero-stats-grid">
+      <a href="/arch" class="stat-card">
+        <div class="stat-value">50</div>
+        <div class="stat-label">Architecture Specs</div>
+        <div class="stat-sub">12 Authoritative Tiers</div>
+      </a>
+      <a href="/crates" class="stat-card">
+        <div class="stat-value">94</div>
+        <div class="stat-label">Workspace Crates</div>
+        <div class="stat-sub">{{ total_apis }} Public API Symbols</div>
+      </a>
+      <a href="/invariants" class="stat-card">
+        <div class="stat-value">346</div>
+        <div class="stat-label">Normative Invariants</div>
+        <div class="stat-sub">Executable Verification</div>
+      </a>
+      <a href="/guides" class="stat-card">
+        <div class="stat-value">8</div>
+        <div class="stat-label">Engineering Guides</div>
+        <div class="stat-sub">Tutorials &amp; Blueprints</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-header">
+      <h2>12 Architectural Tiers</h2>
+      <a href="/arch" class="section-link">View All 50 Specs →</a>
+    </div>
+    <div class="cards-grid">
+      {% for tier in tiers %}
+      <a href="/arch/part-{{ tier.first_part }}" class="feature-card">
+        <div class="feature-card-top">
+          <span class="tier-badge">{{ tier.id }}</span>
+          <span class="part-count">{{ tier.parts.len() }} specs</span>
+        </div>
+        <h3>{{ tier.title }}</h3>
+        <p>{{ tier.desc }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-header">
+      <h2>9 Workspace Crate Layers</h2>
+      <a href="/crates" class="section-link">Explore Public APIs →</a>
+    </div>
+    <div class="cards-grid">
+      {% for layer in layers %}
+      <a href="/crates?layer={{ layer.id }}" class="feature-card">
+        <div class="feature-card-top">
+          <span class="tier-badge">{{ layer.id }}</span>
+        </div>
+        <h3>{{ layer.name }}</h3>
+        <p>{{ layer.desc }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

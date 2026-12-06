@@ -1,0 +1,18 @@
+{% if invariants.is_empty() %}
+<div class="empty-state">No invariants matched your filter.</div>
+{% else %}
+{% for inv in invariants %}
+<button type="button" class="feature-card inv-card"
+        hx-get="/partials/invariant/{{ inv.code }}"
+        hx-target="#modal-root"
+        hx-swap="innerHTML">
+  <div class="feature-card-top">
+    <span class="tier-badge">{{ inv.code }}</span>
+    <span class="part-count">#{{ inv.number }}</span>
+  </div>
+  <h3>{{ inv.name }}</h3>
+  <p>{{ inv.description }}</p>
+  <div class="inv-category-tag">{{ inv.category }}</div>
+</button>
+{% endfor %}
+{% endif %}

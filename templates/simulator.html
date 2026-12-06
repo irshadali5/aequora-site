@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}4-Phase Protocol Simulator — Aequora Sync{% endblock %}
+{% block container_class %}full-width{% endblock %}
+
+{% block content %}
+<main class="main-content full-width" id="main-content">
+  <div class="catalog-header">
+    <h1>Interactive 4-Phase Protocol Simulator</h1>
+    <p>Server-driven HTMX simulation of Stoolap ACID local writes, framed Postcard wire transport, authoritative PostgreSQL/Neon commits, and Merkle anti-entropy self-repair.</p>
+  </div>
+
+  <div id="simulator-root" hx-boost="false">
+    {% include "partials/simulator_state.html" %}
+  </div>
+</main>
+{% endblock %}

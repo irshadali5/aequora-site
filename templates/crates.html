@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Workspace Crates &amp; Public APIs (94) — Aequora Sync{% endblock %}
+{% block container_class %}full-width{% endblock %}
+
+{% block content %}
+<main class="main-content full-width" id="main-content">
+  <div class="catalog-header">
+    <h1>Workspace Crates &amp; Public API Reference</h1>
+    <p>94 modular crates across 9 strict dependency layers ({{ total_apis }} public API items).</p>
+
+    <div class="catalog-controls" hx-boost="false">
+      <input type="search" class="catalog-search-input" name="q" value="{{ query }}"
+             placeholder="Filter crates or API symbols (e.g. Outbox, Merkle, Postcard)..."
+             hx-get="/partials/crates"
+             hx-trigger="input changed delay:150ms, search"
+             hx-target="#crates-grid"
+             hx-include="#active-crate-layer">
+      <input type="hidden" id="active-crate-layer" name="layer" value="{{ selected_layer }}">
+
+      <div class="filter-pills">
+        <button type="button" class="filter-pill {% if selected_layer == "all" %}active{% endif %}"
+                onclick="document.getElementById('active-crate-layer').value='all'; document.querySelectorAll('.filter-pill').forEach(b=>b.classList.remove('active')); this.classList.add('active');"
+                hx-get="/partials/crates?layer=all" hx-target="#crates-grid" hx-include="[name='q']">All Layers (94)</button>
+        {% for layer in layers %}
+        <button type="button" class="filter-pill {% if selected_layer == layer.id %}active{% endif %}"
+                onclick="document.getElementById('active-crate-layer').value='{{ layer.id }}'; document.querySelectorAll('.filter-pill').forEach(b=>b.classList.remove('active')); this.classList.add('active');"
+                hx-get="/partials/crates?layer={{ layer.id }}" hx-target="#crates-grid" hx-include="[name='q']">{{ layer.name }}</button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div id="crates-grid" class="cards-grid" hx-boost="false">
+    {% include "partials/crates_grid.html" %}
+  </div>
+</main>
+{% endblock %}

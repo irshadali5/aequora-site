@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Normative Invariants Registry (346) — Aequora Sync{% endblock %}
+{% block container_class %}full-width{% endblock %}
+
+{% block content %}
+<main class="main-content full-width" id="main-content">
+  <div class="catalog-header">
+    <h1>Normative Invariants Registry (346)</h1>
+    <p>Executable correctness invariants with model assertions, QuickCheck properties, adapter compliance suites, and diagnostic counters.</p>
+
+    <div class="catalog-controls" hx-boost="false">
+      <input type="search" class="catalog-search-input" name="q" value="{{ query }}"
+             placeholder="Search invariants by code (AEQ-INV-001), name, or description..."
+             hx-get="/partials/invariants"
+             hx-trigger="input changed delay:150ms, search"
+             hx-target="#invariants-grid"
+             hx-include="#active-inv-category">
+      <input type="hidden" id="active-inv-category" name="category" value="{{ selected_category }}">
+
+      <div class="filter-pills">
+        <button type="button" class="filter-pill {% if selected_category == "all" %}active{% endif %}"
+                onclick="document.getElementById('active-inv-category').value='all'; document.querySelectorAll('.filter-pill').forEach(b=>b.classList.remove('active')); this.classList.add('active');"
+                hx-get="/partials/invariants?category=all" hx-target="#invariants-grid" hx-include="[name='q']">All (346)</button>
+        {% for cat in categories %}
+        <button type="button" class="filter-pill {% if selected_category.as_str() == cat.as_str() %}active{% endif %}"
+                onclick="document.getElementById('active-inv-category').value='{{ cat }}'; document.querySelectorAll('.filter-pill').forEach(b=>b.classList.remove('active')); this.classList.add('active');"
+                hx-get="/partials/invariants?category={{ cat }}" hx-target="#invariants-grid" hx-include="[name='q']">{{ cat }}</button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div id="invariants-grid" class="cards-grid" hx-boost="false">
+    {% include "partials/invariants_grid.html" %}
+  </div>
+</main>
+{% endblock %}
